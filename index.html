@@ -2669,6 +2669,12 @@ const MODULES = [
             meaning: "Both frequency and phase modulation alter the phase angle argument (2πfct + θ) of the carrier sine wave while keeping its peak amplitude Ec constant.",
             matters: "Separates linear modulation (AM, where amplitude varies) from angular modulation (FM/PM) in the continuous-wave classification tree.",
             trap: "On classification questions, AM is 'linear continuous-wave', while FM and PM are 'angular continuous-wave'."
+          },
+          {
+            phrase: "Inside the AM diode envelope detector: RC time constant Goldilocks zone",
+            meaning: "The diode rectifies the positive half-cycles, and the RC network smooths out the high-frequency carrier while still tracking the slower modulating audio.",
+            matters: "Explains why the RC time constant must satisfy 1/fc << RC << 1/fm(max).",
+            trap: "If RC is too large, the capacitor fails to follow rapid drops in the envelope, causing 'diagonal clipping' distortion."
           }
         ],
         identifications: [
@@ -2676,7 +2682,9 @@ const MODULES = [
           { q: "The process of recovering the modulating (intelligence) signal back from the modulated carrier.", a: "Demodulation" },
           { q: "The circuit commonly used to demodulate an AM signal, built from a diode and an RC filter.", a: "Envelope detector" },
           { q: "The collective term for Frequency Modulation (FM) and Phase Modulation (PM), because both vary the angle of the carrier sine wave.", a: "Angular modulation" },
-          { q: "Identify the three carrier characteristics that can be varied: varying Ec gives ____, varying fc gives ____, and varying θ gives ____.", a: "AM (amplitude), FM (frequency), PM (phase)" }
+          { q: "Identify the three carrier characteristics that can be varied: varying Ec gives ____, varying fc gives ____, and varying θ gives ____.", a: "AM (amplitude), FM (frequency), PM (phase)" },
+          { q: "Why can an AM envelope detector demodulate a signal using just a diode and RC filter, without needing a local oscillator?", a: "Because the full carrier is transmitted along with the sidebands, keeping the outer envelope shaped like the original modulating signal" },
+          { q: "In an AM envelope detector, what happens if the RC time constant is (a) too short or (b) too long?", a: "(a) Too short: RF carrier ripple leaks through; (b) Too long: diagonal clipping occurs (capacitor cannot discharge fast enough to follow downward audio slopes)" }
         ],
         enumerations: [
           {
@@ -3610,6 +3618,12 @@ function buildSourceRefHtml(modId) {
 }
 
 const TRUE_FALSE_BANK = [
+  { sec: "m5-s1", q: "In an AM envelope detector, making the RC time constant much too long causes diagonal clipping because the capacitor cannot discharge fast enough.", ans: true, why: "True — the RC time constant must satisfy 1/fc << RC << 1/fm(max) to avoid both RF ripple and diagonal clipping." },
+  { sec: "m5-s3", q: "A conventional AM wave consists of three spectral components for a single modulating tone: the carrier fc, the USB (fc + fm), and the LSB (fc − fm).", ans: true, why: "True — nonlinear mixing produces the carrier plus upper and lower side frequencies." },
+  { sec: "m6-s1", q: "In conventional AM, increasing the modulation index m from 0.5 to 1.0 leaves the unmodulated carrier power Pc completely unchanged.", ans: true, why: "True — Pc is fixed; only the sideband power (Pcm²/2) grows with m." },
+  { sec: "m6-s2", q: "At 100% modulation, the Peak Envelope Power (PEP) equals the average transmitted power PT = 1.5 Pc.", ans: false, why: "False — average power is 1.5 Pc, whereas Peak Envelope Power at the crest is 4 Pc = Pc(1 + m)²." },
+  { sec: "m6-s2", q: "Modulating an AM carrier to 100% increases the antenna RMS current by 50% (1.5×).", ans: false, why: "False — power rises by 1.5×, so current rises by √1.5 = 1.225× (a 22.5% increase)." },
+  { sec: "m6-s3", q: "In a high-level collector-modulated Class C AM transmitter at 100% modulation, the audio modulator must supply power equal to 50% of the unmodulated carrier power Pc.", ans: true, why: "True — all sideband power (Pcm²/2 = Pc/2 at m = 1) comes from the audio modulator." },
   { sec: "m3-s1", q: "Intermodulation cross products (such as 2f₁ − f₂) are often more troublesome than pure harmonics because they can fall inside the receiver's passband.", ans: true, why: "True — while harmonics (2f, 3f) sit far out of band, difference products like 2f₁ − f₂ can land right on the desired channel." },
   { sec: "m3-s1", q: "Increasing transmitter power, narrowing receiver bandwidth, and using a low-noise amplifier are three standard ways to reduce the effect of noise.", ans: true, why: "True — these are the three noise-reduction methods in Section 3.1.1." },
   { sec: "m3-s2", q: "Thermal noise power Pn = kTB doubles when you double the resistor value R while keeping T and B constant.", ans: false, why: "False — Pn = kTB depends only on temperature T and bandwidth B, not on resistance R." },
