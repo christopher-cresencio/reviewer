@@ -1208,10 +1208,20 @@
   }
   .focus-nav {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 12px;
+  }
+  .focus-kbd-hint {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  @media (max-width: 640px) {
+    .focus-kbd-hint { display: none; }
   }
   .focus-complete-card {
     text-align: center;
@@ -4592,8 +4602,9 @@ function renderAll() {
           <div class="focus-track"><div class="focus-fill"></div></div>
           <div class="focus-stage"></div>
           <div class="focus-nav">
-            <button type="button" class="focus-prev">&larr; Prev</button>
             <button type="button" class="primary focus-next">Next Card &rarr;</button>
+            <button type="button" class="focus-prev">&larr; Prev</button>
+            <span class="focus-kbd-hint">Space: reveal &middot; &larr;/&rarr;: prev/next</span>
           </div>
         </div>
         ${buildSourceRefHtml(mod.id)}
@@ -5211,11 +5222,25 @@ function renderRapidFireCard() {
 }
 
 document.addEventListener("keydown", (e) => {
+  const inInput = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
   const box = document.getElementById("rapidFireBox");
   const masterActive = document.getElementById("panel-master")?.classList.contains("active");
-  if (e.code === "Space" && masterActive && box && !box.classList.contains("hidden") && document.activeElement.tagName !== "INPUT") {
+  if (e.code === "Space" && masterActive && box && !box.classList.contains("hidden") && !inInput) {
     e.preventDefault();
     document.getElementById("rfAnswer").classList.toggle("visible");
+    return;
+  }
+  const focusPanel = document.querySelector(".module-panel.active.is-focus-mode");
+  if (!focusPanel || inInput) return;
+  if (e.code === "Space") {
+    const btn = focusPanel.querySelector(".focus-stage .toggle-id, .focus-stage .reveal-enum, .focus-stage .toggle-formula");
+    if (btn) { e.preventDefault(); btn.click(); }
+  } else if (e.code === "ArrowRight") {
+    const nextBtn = focusPanel.querySelector(".focus-next");
+    if (nextBtn && nextBtn.offsetParent !== null) { e.preventDefault(); nextBtn.click(); }
+  } else if (e.code === "ArrowLeft") {
+    const prevBtn = focusPanel.querySelector(".focus-prev");
+    if (prevBtn && !prevBtn.disabled && prevBtn.offsetParent !== null) { e.preventDefault(); prevBtn.click(); }
   }
 });
 
