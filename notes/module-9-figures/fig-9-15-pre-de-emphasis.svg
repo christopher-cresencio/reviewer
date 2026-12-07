@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 290" width="700" height="290" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="350" y="24" text-anchor="middle" class="title">Pre-Emphasis &amp; De-Emphasis Networks (τ = RC = 75 μs, f_c ≈ 2.12 kHz)</text>
+  <!-- Pre-emphasis RC circuit (HPF) -->
+  <g transform="translate(25,45)">
+    <rect x="0" y="0" width="205" height="105" class="box"/>
+    <text x="102" y="18" text-anchor="middle" class="subtitle">Pre-Emphasis (TX — HPF)</text>
+    <line x1="20" y1="45" x2="55" y2="45" stroke="#334155" stroke-width="1.8"/>
+    <!-- Parallel R and C -->
+    <line x1="55" y1="33" x2="55" y2="57" stroke="#334155" stroke-width="1.5"/>
+    <rect x="70" y="26" width="35" height="14" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="87" y="37" text-anchor="middle" class="small">R₁</text>
+    <line x1="55" y1="33" x2="70" y2="33" stroke="#334155" stroke-width="1.5"/>
+    <line x1="105" y1="33" x2="120" y2="33" stroke="#334155" stroke-width="1.5"/>
+    <line x1="55" y1="57" x2="82" y2="57" stroke="#334155" stroke-width="1.5"/>
+    <line x1="82" y1="49" x2="82" y2="65" stroke="#2563eb" stroke-width="2"/>
+    <line x1="90" y1="49" x2="90" y2="65" stroke="#2563eb" stroke-width="2"/>
+    <text x="86" y="77" text-anchor="middle" class="small">C</text>
+    <line x1="90" y1="57" x2="120" y2="57" stroke="#334155" stroke-width="1.5"/>
+    <line x1="120" y1="33" x2="120" y2="57" stroke="#334155" stroke-width="1.5"/>
+    <line x1="120" y1="45" x2="175" y2="45" stroke="#334155" stroke-width="1.8"/>
+    <rect x="135" y="60" width="14" height="28" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="142" y1="45" x2="142" y2="60" stroke="#334155" stroke-width="1.5"/>
+    <line x1="142" y1="88" x2="142" y2="96" stroke="#334155" stroke-width="1.5"/>
+    <text x="162" y="78" class="small">R₂</text>
+    <text x="15" y="96" class="small">Boosts highs +6 dB/oct</text>
+  </g>
+  <!-- De-emphasis RC circuit (LPF) -->
+  <g transform="translate(25,165)">
+    <rect x="0" y="0" width="205" height="105" class="box"/>
+    <text x="102" y="18" text-anchor="middle" class="subtitle">De-Emphasis (RX — LPF)</text>
+    <line x1="20" y1="48" x2="60" y2="48" stroke="#334155" stroke-width="1.8"/>
+    <rect x="60" y="40" width="40" height="16" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="80" y="52" text-anchor="middle" class="small">R</text>
+    <line x1="100" y1="48" x2="175" y2="48" stroke="#334155" stroke-width="1.8"/>
+    <line x1="135" y1="48" x2="135" y2="68" stroke="#334155" stroke-width="1.5"/>
+    <line x1="123" y1="68" x2="147" y2="68" stroke="#dc2626" stroke-width="2"/>
+    <line x1="123" y1="75" x2="147" y2="75" stroke="#dc2626" stroke-width="2"/>
+    <line x1="135" y1="75" x2="135" y2="92" stroke="#334155" stroke-width="1.5"/>
+    <text x="155" y="76" class="small">C</text>
+    <text x="20" y="96" class="small">Attenuates −6 dB/oct</text>
+  </g>
+  <!-- Combined Frequency Response -->
+  <g transform="translate(255,45)">
+    <rect x="0" y="0" width="420" height="225" class="box"/>
+    <text x="210" y="22" text-anchor="middle" class="subtitle">Combined Emphasis Frequency Response</text>
+    <line x1="50" y1="120" x2="395" y2="120" class="axis" marker-end="url(#arrow)"/>
+    <line x1="50" y1="200" x2="50" y2="40" class="axis" marker-end="url(#arrow)"/>
+    <text x="42" y="124" text-anchor="end" class="small">0 dB</text>
+    <text x="42" y="65" text-anchor="end" class="small">+dB</text>
+    <text x="42" y="185" text-anchor="end" class="small">−dB</text>
+    <!-- f_c = 2.12 kHz at x=170 -->
+    <line x1="170" y1="45" x2="170" y2="195" class="dashed"/>
+    <text x="170" y="212" text-anchor="middle" class="small">f_c ≈ 2.12 kHz</text>
+    <!-- Pre-emphasis -->
+    <path d="M 50 120 L 150 120 Q 175 118 200 100 L 370 50" class="blue"/>
+    <text x="355" y="46" text-anchor="end" class="small" fill="#2563eb">Pre-emphasis (+6 dB/oct)</text>
+    <!-- De-emphasis -->
+    <path d="M 50 120 L 150 120 Q 175 122 200 140 L 370 190" class="red"/>
+    <text x="355" y="204" text-anchor="end" class="small" fill="#dc2626">De-emphasis (−6 dB/oct)</text>
+    <!-- Flat sum -->
+    <line x1="50" y1="120" x2="380" y2="120" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <text x="375" y="112" text-anchor="end" class="small" fill="#059669">Net Combined Response (0 dB)</text>
+  </g>
+
+</svg>

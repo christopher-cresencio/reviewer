@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECEN 202 — Chapter 10: Radio Receivers</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: 75896, right: 75896, display: true},
+        {left: , right: , display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc; --paper: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --accent: #1d4ed8; --accent-soft: #eff6ff;
+      --tip-bg: #f0fdf4; --tip-border: #16a34a; --imp-bg: #fff7ed; --imp-border: #ea580c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Georgia", "Times New Roman", serif; line-height: 1.72; font-size: 16.5px; }
+    .layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+    aside.sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #0f172a; color: #e2e8f0; padding: 24px 18px; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+    .sidebar-brand { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; font-weight: 700; margin-bottom: 4px; }
+    .sidebar-title { font-size: 1.08rem; font-weight: 700; color: #ffffff; margin: 0 0 14px; line-height: 1.3; }
+    .print-btn { width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 0.84rem; font-weight: 600; cursor: pointer; margin-bottom: 16px; }
+    .print-btn:hover { background: #334155; }
+    nav.toc { display: flex; flex-direction: column; gap: 4px; }
+    nav.toc a { text-decoration: none; color: #cbd5e1; font-size: 0.82rem; line-height: 1.35; padding: 4px 6px; border-radius: 4px; }
+    nav.toc a:hover { background: #1e293b; color: #ffffff; }
+    nav.toc a.toc-h2 { font-weight: 600; color: #f8fafc; margin-top: 8px; }
+    nav.toc a.toc-h3 { padding-left: 16px; color: #94a3b8; font-size: 0.78rem; }
+    main.book-page { max-width: 880px; margin: 32px auto; background: var(--paper); padding: 52px 64px; border-radius: 10px; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06); border: 1px solid var(--border); }
+    h1, h2, h3, h4 { font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #0f172a; line-height: 1.28; }
+    h1 { font-size: 2rem; border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-top: 0; }
+    h2 { font-size: 1.45rem; margin-top: 2.4rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: #1e3a8a; }
+    h3 { font-size: 1.18rem; margin-top: 1.7rem; color: #0f172a; }
+    h4 { font-size: 1.03rem; margin-top: 1.3rem; color: #1d4ed8; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 0.88rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure.tb-figure { margin: 1.6rem 0; padding: 16px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; text-align: center; box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04); }
+    figure.tb-figure svg { max-width: 100%; height: auto; }
+    figure.tb-figure figcaption { margin-top: 10px; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    .callout { margin: 1.3rem 0; padding: 14px 18px; border-radius: 6px; border-left: 4px solid; font-family: "Inter", "Segoe UI", system-ui, sans-serif; font-size: 0.94rem; }
+    .callout-tip { background: var(--tip-bg); border-color: var(--tip-border); }
+    .callout-imp { background: var(--imp-bg); border-color: var(--imp-border); }
+    .callout-note { background: var(--accent-soft); border-color: var(--accent); }
+    .callout-badge { display: inline-block; font-weight: 700; text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.05em; margin-right: 6px; }
+    .callout-badge.tip { color: #15803d; }
+    .callout-badge.imp { color: #c2410c; }
+    .callout-badge.note { color: #1d4ed8; }
+    .katex-display { overflow-x: auto; padding: 6px 0; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } aside.sidebar { position: static; height: auto; } main.book-page { margin: 12px; padding: 24px 20px; } }
+    @media print { body { background: #fff; font-size: 11pt; } aside.sidebar { display: none; } .layout { display: block; } main.book-page { max-width: none; margin: 0; padding: 0; border: none; box-shadow: none; } figure.tb-figure, .callout { break-inside: avoid; } h2, h3, h4 { break-after: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">ECEN 202 · Digital Textbook</div>
+      <div class="sidebar-title">Module 10: Radio Receivers</div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+      <nav class="toc">
+        <a href="#learning-objectives" class="toc-h2">Learning Objectives</a>
+<a href="#101-introduction-to-radio-receivers-amplifier-fundamentals" class="toc-h2">10.1 Introduction to Radio Receivers &amp; Amplifier Fundamentals</a>
+<a href="#1011-role-of-the-radio-receiver-in-a-communication-system" class="toc-h3">10.1.1 Role of the Radio Receiver in a Communication System</a>
+<a href="#1012-review-of-bjt-amplifier-configurations" class="toc-h3">10.1.2 Review of BJT Amplifier Configurations</a>
+<a href="#1013-common-emitter-voltage-divider-bias-ce-vdb-amplifier" class="toc-h3">10.1.3 Common-Emitter Voltage-Divider Bias (CE-VDB) Amplifier</a>
+<a href="#1014-motivation-for-tuned-rf-and-if-amplifiers" class="toc-h3">10.1.4 Motivation for Tuned RF and IF Amplifiers</a>
+<a href="#102-receiver-functions-and-performance-parameters" class="toc-h2">10.2 Receiver Functions and Performance Parameters</a>
+<a href="#1021-the-four-basic-functions-of-a-radio-receiver" class="toc-h3">10.2.1 The Four Basic Functions of a Radio Receiver</a>
+<a href="#1022-overview-of-receiver-performance-parameters" class="toc-h3">10.2.2 Overview of Receiver Performance Parameters</a>
+<a href="#1023-selectivity-quality-factor-math_202-and-bandwidth-math_203" class="toc-h3">10.2.3 Selectivity, Quality Factor ($Q$), and Bandwidth ($\text{BW}$)</a>
+<a href="#1024-shape-factor-math_257" class="toc-h3">10.2.4 Shape Factor ($SF$)</a>
+<a href="#1025-sensitivity" class="toc-h3">10.2.5 Sensitivity</a>
+<a href="#1026-bandwidth-improvement-math_278-and-noise-figure-improvement-math_279" class="toc-h3">10.2.6 Bandwidth Improvement ($BI$) and Noise Figure Improvement ($NFI$)</a>
+<a href="#1027-dynamic-range-math_298" class="toc-h3">10.2.7 Dynamic Range ($DR$)</a>
+<a href="#1028-fidelity-insertion-loss-math_312-and-equivalent-noise-temperature-math_313" class="toc-h3">10.2.8 Fidelity, Insertion Loss ($IL$), and Equivalent Noise Temperature ($T_{\text{eq}}$)</a>
+<a href="#103-tuned-radio-frequency-trf-receivers" class="toc-h2">10.3 Tuned Radio Frequency (TRF) Receivers</a>
+<a href="#1031-architecture-and-the-ardas-block-diagram" class="toc-h3">10.3.1 Architecture and the ARDAS Block Diagram</a>
+<a href="#1032-simplified-circuit-implementation" class="toc-h3">10.3.2 Simplified Circuit Implementation</a>
+<a href="#1033-advantages-and-disadvantages-of-the-trf-receiver" class="toc-h3">10.3.3 Advantages and Disadvantages of the TRF Receiver</a>
+<a href="#1034-worked-examples-math_357-factor-selectivity-and-bandwidth-variation" class="toc-h3">10.3.4 Worked Examples: $Q$-Factor, Selectivity, and Bandwidth Variation</a>
+<a href="#104-superheterodyne-receivers" class="toc-h2">10.4 Superheterodyne Receivers</a>
+<a href="#1041-am-armidas-and-fm-armildas-block-diagrams" class="toc-h3">10.4.1 AM (ARMIDAS) and FM (ARMILDAS) Block Diagrams</a>
+<a href="#1042-heterodyning-mixer-operation-and-ganged-tuning" class="toc-h3">10.4.2 Heterodyning, Mixer Operation, and Ganged Tuning</a>
+<a href="#1043-local-oscillator-injection-and-popular-if-values" class="toc-h3">10.4.3 Local Oscillator Injection and Popular IF Values</a>
+<a href="#1044-worked-examples-and-seatwork-solutions" class="toc-h3">10.4.4 Worked Examples and Seatwork Solutions</a>
+<a href="#105-image-frequency-ifrr-and-double-spotting" class="toc-h2">10.5 Image Frequency, IFRR, and Double Spotting</a>
+<a href="#derivation-of-image-frequency-high-side-vs-low-side-injection" class="toc-h3">Derivation of Image Frequency: High-Side vs. Low-Side Injection</a>
+<a href="#tuned-circuit-bandwidth-and-front-end-preselection" class="toc-h3">Tuned-Circuit Bandwidth and Front-End Preselection</a>
+<a href="#worked-examples-image-frequency-and-station-identification" class="toc-h3">Worked Examples: Image Frequency and Station Identification</a>
+<a href="#standard-intermediate-frequencies" class="toc-h3">Standard Intermediate Frequencies</a>
+<a href="#image-frequency-rejection-ratio-math_608" class="toc-h3">Image Frequency Rejection Ratio ($IFRR$)</a>
+<a href="#selection-of-if-and-remedies-for-image-interference" class="toc-h3">Selection of IF and Remedies for Image Interference</a>
+<a href="#double-spotting" class="toc-h3">Double Spotting</a>
+<a href="#106-receiver-sections-control-circuits-fm-ssb-receivers" class="toc-h2">10.6 Receiver Sections, Control Circuits, FM &amp; SSB Receivers</a>
+<a href="#the-if-section" class="toc-h3">The IF Section</a>
+<a href="#detector-and-am-diode-envelope-detection" class="toc-h3">Detector and AM Diode Envelope Detection</a>
+<a href="#audio-section" class="toc-h3">Audio Section</a>
+<a href="#receiver-control-circuits" class="toc-h3">Receiver Control Circuits</a>
+<a href="#superheterodyne-fm-receiver-armildas" class="toc-h3">Superheterodyne FM Receiver (ARMILDAS)</a>
+<a href="#basic-ssb-receiver-and-transceiver" class="toc-h3">Basic SSB Receiver and Transceiver</a>
+<a href="#seatwork-module-10-practice-problems" class="toc-h3">Seatwork: Module 10 Practice Problems</a>
+<a href="#107-master-formula-sheet-quick-reference" class="toc-h2">10.7 Master Formula Sheet &amp; Quick Reference</a>
+<a href="#1071-ce-vdb-amplifier-tuned-circuit-formulas" class="toc-h3">10.7.1 CE-VDB Amplifier &amp; Tuned-Circuit Formulas</a>
+<a href="#1072-receiver-performance-parameters-sss-band-fin" class="toc-h3">10.7.2 Receiver Performance Parameters (SSS-BAND-FIN)</a>
+<a href="#1073-superheterodyne-image-frequency-ifrr-formulas" class="toc-h3">10.7.3 Superheterodyne, Image Frequency &amp; IFRR Formulas</a>
+<a href="#1074-receiver-architectures-standard-intermediate-frequencies" class="toc-h3">10.7.4 Receiver Architectures &amp; Standard Intermediate Frequencies</a>
+<a href="#108-end-of-chapter-review-self-check-questions" class="toc-h2">10.8 End-of-Chapter Review &amp; Self-Check Questions</a>
+<a href="#conceptual-questions" class="toc-h3">Conceptual Questions</a>
+<a href="#quantitative-practice-problems" class="toc-h3">Quantitative Practice Problems</a>
+<a href="#answer-key" class="toc-h3">Answer Key</a>
+      </nav>
+    </aside>
+    <main class="book-page">
+      <h1 id="module-10-radio-receivers">Module 10: Radio Receivers</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>Upon completing this module, the student should be able to:</p>
+<ol>
+<li><strong>Define</strong> a radio receiver and explain its role in recovering baseband intelligence from modulated radio-frequency (RF) carriers within an electronic communication system.</li>
+<li><strong>Analyze</strong> the DC biasing, quiescent operating point ($Q$-point), coupling/bypass capacitor behavior, and midband AC voltage gain of a Common-Emitter Voltage-Divider Bias (CE-VDB) amplifier, and explain the transition from wideband audio amplification to tuned RF/IF amplification.</li>
+<li><strong>Describe</strong> the four fundamental functions of a radio receiver in chronological order: <em>Selection</em>, <em>Reception</em>, <em>Detection</em>, and <em>Reproduction</em>.</li>
+<li><strong>Define and compute</strong> key radio receiver performance parameters: <em>Selectivity</em>, <em>Quality Factor</em> ($Q$), <em>Bandwidth</em> ($\text{BW}$), <em>Shape Factor</em> ($SF$), <em>Sensitivity</em>, <em>Bandwidth Improvement</em> ($BI$), <em>Noise Figure Improvement</em> ($NFI$), <em>Dynamic Range</em> ($DR$), <em>Fidelity</em>, <em>Insertion Loss</em> ($IL$), and <em>Equivalent Noise Temperature</em> ($T_{\text{eq}}$).</li>
+<li><strong>Compare</strong> Tuned Radio Frequency (TRF) and Superheterodyne receiver architectures, explain the principle of superheterodyne frequency conversion, and identify the stages of AM and FM superheterodyne receivers.</li>
+</ol>
+<hr />
+<h2 id="101-introduction-to-radio-receivers-amplifier-fundamentals">10.1 Introduction to Radio Receivers &amp; Amplifier Fundamentals</h2>
+<h3 id="1011-role-of-the-radio-receiver-in-a-communication-system">10.1.1 Role of the Radio Receiver in a Communication System</h3>
+<p>An electronic communication system consists of three primary subsystems: a <strong>transmitter (Tx)</strong>, a <strong>communication channel (CC)</strong>, and a <strong>receiver (Rx)</strong>. At the transmitter, a low-frequency baseband intelligence signal $e_m(t)$ (such as speech, music, text, or video) is impressed onto a high-frequency carrier $e_c(t)$ through modulation—producing an Amplitude Modulated (AM), Frequency Modulated (FM), or Phase Modulated (PM) waveform suitable for electromagnetic propagation. As this modulated wave traverses the communication channel, it suffers attenuation and picks up unwanted electrical disturbances (<strong>noise</strong>).</p>
+<p>A <strong>radio receiver</strong> is an electronic equipment—or collection of interconnected electronic circuits—designed to intercept modulated radio waves from the channel and convert them back into their original intelligence in a form understandable by a human listener or end-user device.</p>
+<p>To appreciate the receiver's task, it is helpful to recall how intelligence is encoded in the two major broadcast modulation schemes:</p>
+<ul>
+<li><strong>Amplitude Modulation (AM):</strong> The intelligence is carried in the <strong>amplitude envelope</strong> of the carrier. A standard AM spectrum consists of a carrier $f_c$ and two sidebands ($f_c - f_m$ and $f_c + f_m$). In commercial AM broadcasting ($535\text{–}1605\text{ kHz}$), channel bandwidth is $9\text{ kHz}$ under Philippine National Telecommunications Commission (NTC) allocations (with $36\text{ kHz}$ or four-channel spacing between adjacent local stations, e.g., $630\text{ kHz}$, $666\text{ kHz}$, $702\text{ kHz}$) and $10\text{ kHz}$ under international/FCC standards.</li>
+<li><strong>Frequency Modulation (FM):</strong> The intelligence is carried in <strong>instantaneous frequency variations</strong> ($\pm \Delta f$) around the center carrier frequency $f_c$, while the carrier amplitude remains constant ($P_T = \text{constant}$). Under commercial FM broadcasting ($88\text{–}108\text{ MHz}$), each channel occupies $200\text{ kHz}$, comprising $\pm 75\text{ kHz}$ maximum frequency deviation ($150\text{ kHz}$ total swing) plus $25\text{ kHz}$ guard bands on both sides to minimize adjacent-channel interference, with $800\text{ kHz}$ ($0.8\text{ MHz}$, or four channels) separating adjacent Philippine stations (e.g., $90.7\text{ MHz}$, $91.5\text{ MHz}$, $92.3\text{ MHz}$).</li>
+</ul>
+<p>Because the electromagnetic waves arriving at a receiving antenna are typically only a few microvolts in amplitude and coexist with many competing stations and broadband noise, <strong>amplification</strong> is one of the most critical building blocks inside any radio receiver.</p>
+<hr />
+<h3 id="1012-review-of-bjt-amplifier-configurations">10.1.2 Review of BJT Amplifier Configurations</h3>
+<p>Bipolar Junction Transistors (BJTs) are configured in one of three fundamental topologies depending on which terminal is common to both the input and output AC signal paths: <strong>Common-Base (CB)</strong>, <strong>Common-Collector (CC)</strong>, and <strong>Common-Emitter (CE)</strong>. Table 10.1 summarizes their small-signal performance characteristics.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: center;">Common-Base (CB)</th>
+<th style="text-align: center;">Common-Collector (CC)</th>
+<th style="text-align: center;">Common-Emitter (CE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Voltage Gain ($A_V$)</strong></td>
+<td style="text-align: center;"><strong>High (H)</strong></td>
+<td style="text-align: center;">Low (L)</td>
+<td style="text-align: center;">Moderate (M)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Current Gain ($A_I$)</strong></td>
+<td style="text-align: center;">Low (L)</td>
+<td style="text-align: center;"><strong>High (H)</strong></td>
+<td style="text-align: center;">Moderate (M)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Power Gain ($A_P$)</strong></td>
+<td style="text-align: center;">Moderate (M)</td>
+<td style="text-align: center;">Low (L)</td>
+<td style="text-align: center;"><strong>High (H)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Input Impedance ($Z_{\text{in}}$)</strong></td>
+<td style="text-align: center;">Low (L)</td>
+<td style="text-align: center;">High (H)</td>
+<td style="text-align: center;">Moderate (M)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Output Impedance ($Z_{\text{out}}$)</strong></td>
+<td style="text-align: center;">High (H)</td>
+<td style="text-align: center;">Low (L)</td>
+<td style="text-align: center;">Moderate (M)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase Shift</strong></td>
+<td style="text-align: center;">$0^\circ$</td>
+<td style="text-align: center;">$0^\circ$</td>
+<td style="text-align: center;">$180^\circ$</td>
+</tr>
+</tbody>
+</table>
+<p>Among the three configurations, the <strong>Common-Emitter (CE)</strong> amplifier is the workhorse of general-purpose and receiver amplifier stages because it provides the <strong>highest power gain ($A_P$)</strong> along with balanced, moderate voltage gain, current gain, input impedance, and output impedance. Its only notable characteristic is a $180^\circ$ phase inversion between input and output signals.</p>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note — Memorizing the BJT Configuration Table
+Notice the dominant parameter for each configuration using the first letter of its common terminal:
+- <strong>C</strong>ommon <strong>B</strong>ase (<code>B</code> $\to$ <em>Boltahe</em> / Voltage): highest <strong>voltage gain ($A_V$)</strong>.
+- <strong>C</strong>ommon <strong>C</strong>ollector (<code>C</code> $\to$ <em>Current</em>): highest <strong>current gain ($A_I$)</strong>.
+- <strong>C</strong>ommon <strong>E</strong>mitter (<code>E</code> $\to$ <em>Enerhiya</em> / Power): highest <strong>power gain ($A_P$)</strong>.</p>
+<p>Arrange the columns alphabetically (<strong>CB</strong>, <strong>CC</strong>, <strong>CE</strong>) and read down the diagonal for the dominant gains ($H, H, H$), while recalling the impedance/gain symmetry (<code>H</code> opposite <code>L</code>, <code>M</code> filling the remaining slots) and the phase shifts ($0^\circ$, $0^\circ$, $180^\circ$).</p>
+</div>
+<hr />
+<h3 id="1013-common-emitter-voltage-divider-bias-ce-vdb-amplifier">10.1.3 Common-Emitter Voltage-Divider Bias (CE-VDB) Amplifier</h3>
+<p>To operate reliably in a receiver, a CE amplifier must be properly biased so that its gain remains stable against transistor $\beta$ variations and temperature changes. The <strong>Voltage-Divider Bias (VDB)</strong> topology, shown in Figure 10.1, is the standard circuit used to achieve this stability.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">Common-Emitter Voltage-Divider Bias (VDB) Amplifier</text>
+  <!-- VCC rail -->
+  <line x1="180" y1="48" x2="460" y2="48" stroke="#dc2626" stroke-width="2"/>
+  <text x="470" y="52" class="subtitle" fill="#dc2626">+V_CC</text>
+  <!-- Ground rail -->
+  <line x1="180" y1="225" x2="460" y2="225" stroke="#334155" stroke-width="2"/>
+  <text x="470" y="229" class="small">GND (0 V)</text>
+  <!-- R1, R2 -->
+  <line x1="220" y1="48" x2="220" y2="75" stroke="#334155" stroke-width="1.6"/>
+  <rect x="212" y="75" width="16" height="36" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="204" y="97" text-anchor="end" class="small">R₁</text>
+  <line x1="220" y1="111" x2="220" y2="155" stroke="#334155" stroke-width="1.6"/>
+  <rect x="212" y="155" width="16" height="36" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="204" y="177" text-anchor="end" class="small">R₂</text>
+  <line x1="220" y1="191" x2="220" y2="225" stroke="#334155" stroke-width="1.6"/>
+  <!-- Coupling C_in -->
+  <line x1="90" y1="133" x2="145" y2="133" stroke="#334155" stroke-width="1.6"/>
+  <line x1="145" y1="121" x2="145" y2="145" stroke="#059669" stroke-width="2"/>
+  <line x1="153" y1="121" x2="153" y2="145" stroke="#059669" stroke-width="2"/>
+  <text x="149" y="114" text-anchor="middle" class="small">C_in</text>
+  <line x1="153" y1="133" x2="220" y2="133" stroke="#334155" stroke-width="1.6"/>
+  <text x="84" y="137" text-anchor="end" class="math">v_in</text>
+  <!-- Base to BJT -->
+  <line x1="220" y1="133" x2="315" y2="133" stroke="#334155" stroke-width="1.8"/>
+  <circle cx="330" cy="133" r="22" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <line x1="318" y1="119" x2="318" y2="147" stroke="#334155" stroke-width="2.5"/>
+  <line x1="318" y1="127" x2="340" y2="112" stroke="#334155" stroke-width="1.8"/>
+  <line x1="318" y1="139" x2="340" y2="154" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- RC -->
+  <line x1="340" y1="48" x2="340" y2="68" stroke="#334155" stroke-width="1.6"/>
+  <rect x="332" y="68" width="16" height="32" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="355" y="88" class="small">R_C</text>
+  <line x1="340" y1="100" x2="340" y2="112" stroke="#334155" stroke-width="1.6"/>
+  <!-- RE & CE -->
+  <line x1="340" y1="154" x2="340" y2="168" stroke="#334155" stroke-width="1.6"/>
+  <rect x="332" y="168" width="16" height="32" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+  <text x="325" y="188" text-anchor="end" class="small">R_E</text>
+  <line x1="340" y1="200" x2="340" y2="225" stroke="#334155" stroke-width="1.6"/>
+  <!-- Bypass C_E -->
+  <line x1="340" y1="160" x2="395" y2="160" stroke="#334155" stroke-width="1.4"/>
+  <line x1="395" y1="160" x2="395" y2="180" stroke="#334155" stroke-width="1.4"/>
+  <line x1="383" y1="180" x2="407" y2="180" stroke="#059669" stroke-width="2"/>
+  <line x1="383" y1="187" x2="407" y2="187" stroke="#059669" stroke-width="2"/>
+  <line x1="395" y1="187" x2="395" y2="225" stroke="#334155" stroke-width="1.4"/>
+  <text x="414" y="187" class="small">C_E (Bypass)</text>
+  <!-- Coupling C_out -->
+  <line x1="340" y1="106" x2="415" y2="106" stroke="#334155" stroke-width="1.6"/>
+  <line x1="415" y1="94" x2="415" y2="118" stroke="#059669" stroke-width="2"/>
+  <line x1="423" y1="94" x2="423" y2="118" stroke="#059669" stroke-width="2"/>
+  <text x="419" y="88" text-anchor="middle" class="small">C_out</text>
+  <line x1="423" y1="106" x2="475" y2="106" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="485" y="110" class="math">v_out</text>
+
+</svg><figcaption>Figure 10.1: Common-Emitter Voltage-Divider Bias (VDB) Amplifier</figcaption></figure>
+<h4 id="dc-biasing-and-math_145-point-placement">DC Biasing and $Q$-Point Placement</h4>
+<p>In <strong>DC analysis</strong>, all capacitors act as <strong>open circuits</strong>, isolating the DC biasing core ($V_{CC}$, $R_1$, $R_2$, $R_C$, $R_E$, and the NPN transistor) from the AC input source $V_{\text{in}}$ and load resistor $R_L$. The voltage divider formed by $R_1$ and $R_2$ sets a fixed base voltage $V_B$, provided the stiff voltage-divider condition is satisfied:</p>
+<p>$$\beta R_E \ge 10 R_2$$</p>
+<p>When this condition holds, the base current loading is negligible, and the DC currents are determined sequentially:</p>
+<p>$$I_C = \beta I_B, \qquad I_E = I_C + I_B \approx I_C$$</p>
+<p>Once the DC emitter current $I_E$ is known, the transistor's <strong>dynamic AC emitter resistance</strong> $r&#x27;_e$ is calculated as:</p>
+<p>$$r&#x27;_e = \frac{26\text{ mV}}{I_E}$$</p>
+<p>The DC biasing network establishes the <strong>quiescent operating point ($Q$-point)</strong> along the DC load line plotted on the collector characteristic curves ($I_C$ vs. $V_{CE}$). The DC load line spans from <strong>cutoff</strong> ($V_{CE,\text{cutoff}}$, where $I_C \approx 0$ and the transistor is <strong>OFF</strong>) to <strong>saturation</strong> ($I_{C,\text{sat}}$, where $V_{CE} \approx 0\text{ V}$ and the transistor is fully <strong>ON</strong>). Between these extremes lies the <strong>active region</strong>, where linear amplification occurs.</p>
+<div class="callout callout-imp">
+<p><span class="callout-badge imp">Important</span> Centering the $Q$-Point to Prevent Distortion
+For undistorted linear amplification, the $Q$-point must be placed near the <strong>center of the active region</strong> along the DC load line. If the $Q$-point is placed too high (near $I_{C,\text{sat}}$), the positive half-cycle of the collector current clips at saturation; if placed too low (near $V_{CE,\text{cutoff}}$), the negative half-cycle clips at cutoff. Both cases introduce severe nonlinear distortion to the signal.</p>
+</div>
+<h4 id="coupling-and-bypass-capacitors-in-ac-analysis">Coupling and Bypass Capacitors in AC Analysis</h4>
+<p>In <strong>AC analysis</strong> at midband operating frequencies, the DC supply $V_{CC}$ is treated as an AC ground, and all three capacitors act as <strong>short circuits</strong>:</p>
+<ol>
+<li><strong>Input Coupling Capacitor ($C_1$):</strong> Passes the AC input signal $V_{\text{in}}$ into the base while blocking DC bias voltages from leaking back into the signal source.</li>
+<li><strong>Output Coupling Capacitor ($C_2$):</strong> Passes the amplified AC collector signal to the load $R_L$ while blocking the collector's DC voltage from reaching the load.</li>
+<li><strong>Emitter Bypass Capacitor ($C_3$):</strong> Connected in parallel with $R_E$, $C_3$ shorts the emitter to AC ground. Without $C_3$, $R_E$ would remain in the AC path and severely reduce voltage gain; with $C_3$ bypassing $R_E$, the emitter is effectively common to both input and output, yielding the midband voltage gain:</li>
+</ol>
+<p>$$A_V = \frac{R_C \parallel R_L}{r&#x27;_e}$$</p>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note — The "Giant vs. Dwarf" Analogy for Capacitors and Inductors
+A simple way to remember how reactive components treat AC versus DC is to picture <strong>AC as a giant</strong> and <strong>DC as a dwarf</strong>:
+- <strong>Capacitor ("River" Analogy):</strong> Think of the gap between capacitor plates as a wide <em>river</em>. The <strong>AC giant</strong> can step right across the river (<strong>allows AC</strong>), whereas the <strong>DC dwarf</strong> cannot cross (<strong>blocks DC</strong>).
+- <strong>Inductor ("Tunnel" Analogy):</strong> Think of a coiled inductor as a low <em>tunnel</em>. The <strong>DC dwarf</strong> walks easily through the tunnel (<strong>allows DC</strong>), whereas the <strong>AC giant</strong> cannot fit inside (<strong>blocks AC</strong>).</p>
+</div>
+<hr />
+<h3 id="1014-motivation-for-tuned-rf-and-if-amplifiers">10.1.4 Motivation for Tuned RF and IF Amplifiers</h3>
+<p>A standard RC-coupled CE-VDB amplifier exhibits a broad, flat-topped bandpass frequency response designed to amplify a wide range of audio or low-frequency (LF) signals uniformly. While ideal for audio stages, a wideband amplifier is unsuitable at the front end of a radio receiver.</p>
+<p>A receiving antenna intercepts electromagnetic waves from <strong>all</strong> transmitters operating across the spectrum simultaneously, along with atmospheric and thermal noise. If the front-end amplifier has a wide, unselective passband, it will amplify desired and undesired stations alike, causing severe interference and overloading subsequent stages. Therefore, RF and IF amplifier stages in radio receivers replace or supplement broadband resistive loads with <strong>tuned $LC$ resonant circuits</strong> (parallel inductor-capacitor networks). By resonating at a specific desired frequency $f_R$, tuned amplifiers selectively boost only the target channel while rejecting out-of-band signals.</p>
+<hr />
+<h2 id="102-receiver-functions-and-performance-parameters">10.2 Receiver Functions and Performance Parameters</h2>
+<h3 id="1021-the-four-basic-functions-of-a-radio-receiver">10.2.1 The Four Basic Functions of a Radio Receiver</h3>
+<p>Every radio receiver, regardless of complexity, performs four fundamental functions in strict chronological order:</p>
+<ol>
+<li><strong>Selection:</strong> The ability of the receiver to select a particular station's carrier frequency from among all other station frequencies simultaneously appearing at the receiving antenna. For example, in the $88\text{–}108\text{ MHz}$ commercial FM band, the receiver must isolate a desired station (e.g., $90.7\text{ MHz}$) while rejecting neighboring broadcasts (e.g., $91.9\text{ MHz}$, $101.1\text{ MHz}$, $101.9\text{ MHz}$).</li>
+<li><strong>Reception:</strong> The physical process that occurs when the transmitted electromagnetic wave (EMW) passes across the receiver antenna and induces a corresponding RF voltage across the antenna terminals.</li>
+<li><strong>Detection (Demodulation):</strong> The action of separating the low-frequency (audio or baseband) intelligence ($f_m$) from the high-frequency RF carrier ($f_c$) and sideband structure.</li>
+<li><strong>Reproduction:</strong> The action of converting the recovered electrical baseband signal (with amplitude $\pm E_m$ and period $T = 1/f_m$) back into acoustic sound waves via a speaker—or into text, images, or video—so that it can be interpreted by the human user.</li>
+</ol>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note — Mnemonic for Receiver Functions (<code>SRDR</code>)
+Remember the four functions in their exact chronological order using <strong>"Senior Doctor" (<code>S-R-D-R</code>)</strong>:
+<strong>S</strong>election $\to$ <strong>R</strong>eception $\to$ <strong>D</strong>etection $\to$ <strong>R</strong>eproduction.
+You cannot reproduce or detect a signal before it is selected and received.</p>
+</div>
+<hr />
+<h3 id="1022-overview-of-receiver-performance-parameters">10.2.2 Overview of Receiver Performance Parameters</h3>
+<p>To evaluate and compare how well a receiver performs its four functions, engineers use nine standard performance parameters, easily remembered by the mnemonic <strong><code>SSS-BAND-FIN</code></strong>:</p>
+<ol>
+<li><strong>S</strong>electivity</li>
+<li><strong>S</strong>hape Factor ($SF$)</li>
+<li><strong>S</strong>ensitivity</li>
+<li><strong>B</strong>andwidth Improvement ($BI$)</li>
+<li><strong>N</strong>oise Figure Improvement ($NFI$)</li>
+<li><strong>D</strong>ynamic Range ($DR$)</li>
+<li><strong>F</strong>idelity</li>
+<li><strong>I</strong>nsertion Loss ($IL$)</li>
+<li><strong>N</strong>oise Temperature Equivalent ($T_{\text{eq}}$)</li>
+</ol>
+<hr />
+<h3 id="1023-selectivity-quality-factor-math_202-and-bandwidth-math_203">10.2.3 Selectivity, Quality Factor ($Q$), and Bandwidth ($\text{BW}$)</h3>
+<p><strong>Selectivity</strong> is the measure of a receiver's ability to accept a given band of frequencies and reject all others—that is, the extent to which it can differentiate between the desired information signal and disturbances or competing signals at other frequencies.</p>
+<p>Selectivity is directly governed by the <strong>Quality Factor ($Q$)</strong> of the tuned $LC$ circuits used in the receiver. By definition, $Q$ is the dimensionless ratio of inductive reactance to circuit resistance at resonance:</p>
+<p>$$Q = \frac{X_L}{R} = \frac{2\pi f_R L}{R}$$</p>
+<p>where $f_R$ is the resonant frequency in hertz ($\text{Hz}$), $L$ is the inductance in henries ($\text{H}$), and $R$ is the total series resistance of the coil/tank in ohms ($\Omega$). For a parallel $LC$ tank circuit, the resonant frequency is given by:</p>
+<p>$$f_R = \frac{1}{2\pi \sqrt{LC}}$$</p>
+<p>The resonant frequency, quality factor, and $-3\text{ dB}$ (half-power) <strong>bandwidth ($\text{BW}$)</strong> are linked by the fundamental relation:</p>
+<p>$$f_R = Q \cdot \text{BW} \qquad \Longleftrightarrow \qquad \text{BW} = \frac{f_R}{Q}$$</p>
+<p>On a tuned circuit's selectivity curve (attenuation vs. frequency), the peak response at $f_R$ is normalized to $0\text{ dB}$, and the $-3\text{ dB}$ half-power points define the lower cutoff frequency $f_1$ ($\text{LSF}$) and upper cutoff frequency $f_2$ ($\text{USF}$):</p>
+<p>$$\text{BW} = f_2 - f_1 = \text{USF} - \text{LSF}$$</p>
+<p>$$\text{LSF} = f_R - \frac{\text{BW}}{2}, \qquad \text{USF} = f_R + \frac{\text{BW}}{2}$$</p>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note — "From Cubao" &amp; High-$Q$ Trade-off
+Memorize $f_R = Q \cdot \text{BW}$ as <strong>"from Cubao"</strong> ($f_R = Q \cdot \text{BW}$). Rearranging gives $\uparrow Q = \frac{f_R}{\text{BW}\downarrow}$:
+- <strong>High-$Q$ tuned circuits</strong> produce a <strong>narrow bandwidth</strong>, making the receiver <strong>highly selective</strong> ("choosy") so only the desired signal passes.
+- <strong>Low-$Q$ tuned circuits</strong> produce a <strong>wide bandwidth</strong>, allowing adjacent stations and excess noise to enter.</p>
+<p>Improved selectivity in practical receivers is achieved either by <strong>cascading tuned circuits</strong> (as in a TRF receiver, where 1, 2, and 3 cascaded tanks progressively narrow the passband) or by using <strong>crystal or mechanical filters</strong>.</p>
+</div>
+<h4 id="worked-example-101-tuned-circuit-resonant-frequency-math_229-bandwidth-lsf-and-usf">Worked Example 10.1: Tuned Circuit Resonant Frequency, $Q$, Bandwidth, LSF, and USF</h4>
+<p><strong>Problem:</strong> Assume that a $10\ \mu\text{H}$ coil with a resistance of $20\ \Omega$ is connected in parallel with a $101.4\text{ pF}$ variable capacitor. Determine: (a) the resonant frequency $f_R$, (b) the quality factor $Q$, (c) the bandwidth $\text{BW}$, (d) the lower side frequency $\text{LSF}$, and (e) the upper side frequency $\text{USF}$.</p>
+<p><strong>Given:</strong>
+- $L = 10\ \mu\text{H} = 10 \times 10^{-6}\text{ H}$
+- $R = 20\ \Omega$
+- $C = 101.4\text{ pF} = 101.4 \times 10^{-12}\text{ F}$</p>
+<p><strong>Solution:</strong></p>
+<p><strong>(a) Resonant Frequency ($f_R$):</strong>
+Notice that $f_R = Q \cdot \text{BW}$ cannot be used yet because both $Q$ and $\text{BW}$ are unknown. Instead, we compute $f_R$ directly from $L$ and $C$:
+$$f_R = \frac{1}{2\pi \sqrt{LC}} = \frac{1}{2\pi \sqrt{(10 \times 10^{-6}\text{ H})(101.4 \times 10^{-12}\text{ F})}}$$
+$$f_R = \frac{1}{2\pi \sqrt{1.014 \times 10^{-15}}} = \frac{1}{2\pi (3.1843 \times 10^{-8})} \approx \mathbf{5.00\text{ MHz}}$$</p>
+<p><strong>(b) Quality Factor ($Q$):</strong>
+Using $f_R = 5\text{ MHz}$:
+$$Q = \frac{X_L}{R} = \frac{2\pi f_R L}{R} = \frac{2\pi (5 \times 10^6\text{ Hz})(10 \times 10^{-6}\text{ H})}{20\ \Omega} = \frac{314.16\ \Omega}{20\ \Omega} = \mathbf{15.71}$$
+<em>(Note: $Q$ is unitless because $Q = f_R / \text{BW}$ is a ratio of $\text{Hz}/\text{Hz}$.)</em></p>
+<p><strong>(c) Bandwidth ($\text{BW}$):</strong>
+$$\text{BW} = \frac{f_R}{Q} = \frac{5 \times 10^6\text{ Hz}}{15.71} = \mathbf{318.27\text{ kHz}}$$</p>
+<p><strong>(d) Lower Side Frequency ($\text{LSF}$):</strong>
+$$\text{LSF} = f_R - \frac{\text{BW}}{2} = 5\text{ MHz} - \frac{318.27\text{ kHz}}{2} = 5\text{ MHz} - 0.1591\text{ MHz} = \mathbf{4.84\text{ MHz}}$$</p>
+<p><strong>(e) Upper Side Frequency ($\text{USF}$):</strong>
+$$\text{USF} = f_R + \frac{\text{BW}}{2} = 5\text{ MHz} + \frac{318.27\text{ kHz}}{2} = 5\text{ MHz} + 0.1591\text{ MHz} = \mathbf{5.16\text{ MHz}}$$</p>
+<p><em>(Check: $\text{USF} - \text{LSF} = 5.16\text{ MHz} - 4.84\text{ MHz} = 0.32\text{ MHz} \approx 318.27\text{ kHz} = \text{BW}$.)</em></p>
+<hr />
+<h3 id="1024-shape-factor-math_257">10.2.4 Shape Factor ($SF$)</h3>
+<p>While the $-3\text{ dB}$ bandwidth indicates the passband width, it does not describe how steeply the filter attenuates frequencies just outside the passband. <strong>Shape Factor ($SF$)</strong> is a measure of the steepness of the selectivity curve's skirts (skirt selectivity). It is defined as the ratio of the $60\text{-dB}$-down bandwidth to the $6\text{-dB}$-down bandwidth of a tuned circuit or filter, as illustrated in Figure 10.2:</p>
+<p>$$SF = \frac{\text{BW}_{60\text{ dB}}}{\text{BW}_{6\text{ dB}}} = \frac{f_4 - f_3}{f_2 - f_1}$$</p>
+<p>where $f_1, f_2$ are the $-6\text{ dB}$ cutoff frequencies and $f_3, f_4$ are the $-60\text{ dB}$ cutoff frequencies.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">Receiver Selectivity Curve and Shape Factor (SF)</text>
+  <line x1="80" y1="205" x2="570" y2="205" class="axis" marker-end="url(#arrow)"/>
+  <line x1="80" y1="205" x2="80" y2="42" class="axis" marker-end="url(#arrow)"/>
+  <text x="72" y="48" text-anchor="end" class="small">Gain (dB)</text>
+  <text x="580" y="209" class="small">f</text>
+  <!-- Bandpass curve centered at x=320 -->
+  <path d="M 130 205 L 210 170 Q 250 140 270 72 Q 320 45 370 72 Q 390 140 430 170 L 510 205" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- -3 dB / -6 dB line -->
+  <line x1="80" y1="78" x2="440" y2="78" class="dashed"/>
+  <text x="74" y="82" text-anchor="end" class="small">−3 dB</text>
+  <line x1="266" y1="78" x2="374" y2="78" stroke="#dc2626" stroke-width="2" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+  <text x="320" y="72" text-anchor="middle" class="small" fill="#dc2626">BW (−3 dB)</text>
+  <!-- -60 dB line -->
+  <line x1="80" y1="170" x2="490" y2="170" class="dashed"/>
+  <text x="74" y="174" text-anchor="end" class="small">−60 dB</text>
+  <line x1="210" y1="170" x2="430" y2="170" stroke="#059669" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="320" y="186" text-anchor="middle" class="small" fill="#059669">BW (−60 dB)</text>
+  <!-- Center f_o -->
+  <line x1="320" y1="48" x2="320" y2="205" class="dashed"/>
+  <text x="320" y="222" text-anchor="middle" class="subtitle">f₀ (Resonant)</text>
+  <text x="480" y="100" class="math">SF = BW(−60 dB) / BW(−3 dB)</text>
+
+</svg><figcaption>Figure 10.2: Receiver Selectivity Curve and Shape Factor (SF)</figcaption></figure>
+<p>An <strong>ideal ("brick-wall") selectivity curve</strong> has vertical skirts, meaning $f_3 = f_1$ and $f_4 = f_2$, which yields an ideal shape factor of <strong>$SF = 1.0$</strong>. Practical receivers exhibit flared skirts with $SF &gt; 1.0$; the closer $SF$ is to $1.0$, the steeper the skirts and the better the adjacent-channel rejection.</p>
+<h4 id="worked-example-102-shape-factor-calculation">Worked Example 10.2: Shape Factor Calculation</h4>
+<p><strong>Problem:</strong> Assume the $60\text{-dB}$ bandwidth of a receiver filter is $12\text{ kHz}$ and the $6\text{-dB}$ bandwidth is $3\text{ kHz}$. Determine the Shape Factor.</p>
+<p><strong>Solution:</strong>
+$$SF = \frac{\text{BW}_{60\text{ dB}}}{\text{BW}_{6\text{ dB}}} = \frac{12\text{ kHz}}{3\text{ kHz}} = \mathbf{4.0}$$</p>
+<hr />
+<h3 id="1025-sensitivity">10.2.5 Sensitivity</h3>
+<p><strong>Sensitivity</strong> is the ability of a receiver to pick up weak input signals and amplify them to produce a usable output. Sensitivity is fundamentally a <strong>function of receiver gain</strong>—higher overall gain allows the receiver to detect weaker antenna voltages. Typical sensitivity benchmarks for commercial broadcast receivers are:</p>
+<ul>
+<li><strong>FM Receivers:</strong> $5\text{ to }10\ \mu\text{V}$ (characterized by high selectivity and strong noise immunity).</li>
+<li><strong>AM Receivers:</strong> $100\ \mu\text{V}$ or more (often described as highly sensitive to weak amplitude changes, though more susceptible to amplitude noise).</li>
+</ul>
+<hr />
+<h3 id="1026-bandwidth-improvement-math_278-and-noise-figure-improvement-math_279">10.2.6 Bandwidth Improvement ($BI$) and Noise Figure Improvement ($NFI$)</h3>
+<p>Thermal noise power generated within a receiver stage is directly proportional to its operating bandwidth:</p>
+<p>$$P_n = k T B$$</p>
+<p>where $k = 1.38 \times 10^{-23}\text{ J/K}$ is Boltzmann's constant, $T$ is absolute temperature in kelvin ($\text{K}$), and $B$ is the receiver bandwidth in hertz ($\text{Hz}$). Reducing the bandwidth as the signal moves from the wideband RF front end to the narrower Intermediate Frequency (IF) stage directly reduces the noise power passed to the detector.</p>
+<p><strong>Bandwidth Improvement ($BI$)</strong> is the noise reduction ratio achieved by narrowing the bandwidth from the RF stage to the IF stage:</p>
+<p>$$BI = \frac{\text{BW}_{\text{RF}}}{\text{BW}_{\text{IF}}}$$</p>
+<p>Expressing this improvement in decibels yields the <strong>Noise Figure Improvement ($NFI$)</strong>:</p>
+<p>$$NFI = NF_{\text{improvement}} = 10 \log_{10}(BI) = 10 \log_{10}\left(\frac{\text{BW}_{\text{RF}}}{\text{BW}_{\text{IF}}}\right)$$</p>
+<div class="callout callout-imp">
+<p><span class="callout-badge imp">Important</span> Noise Figure ($NF$) vs. Noise Figure Improvement ($NFI$)
+Recall that the <strong>Noise Figure ($NF$)</strong> of an amplifier or network is the ratio of input signal-to-noise ratio to output signal-to-noise ratio, $NF = \frac{(S/N)_{\text{in}}}{(S/N)_{\text{out}}}$, which measures signal degradation.
+- For <strong>Noise Figure ($NF$):</strong> the <strong>lower</strong> the value, the <strong>better</strong> (less degradation).
+- For <strong>Noise Figure Improvement ($NFI$):</strong> the <strong>higher</strong> the value, the <strong>better</strong> (greater noise reduction from bandwidth narrowing).</p>
+</div>
+<h4 id="worked-example-103-noise-figure-improvement">Worked Example 10.3: Noise Figure Improvement</h4>
+<p><strong>Problem:</strong> Determine the noise figure improvement ($NFI$) for a receiver with $\text{BW}_{\text{RF}} = 200\text{ kHz}$ and $\text{BW}_{\text{IF}} = 10\text{ kHz}$.</p>
+<p><strong>Solution:</strong>
+1. Compute the Bandwidth Improvement ($BI$):
+   $$BI = \frac{\text{BW}_{\text{RF}}}{\text{BW}_{\text{IF}}} = \frac{200\text{ kHz}}{10\text{ kHz}} = 20$$
+2. Convert to Noise Figure Improvement ($NFI$) in decibels:
+   $$NFI = 10 \log_{10}(20) = \mathbf{13.01\text{ dB}}$$</p>
+<hr />
+<h3 id="1027-dynamic-range-math_298">10.2.7 Dynamic Range ($DR$)</h3>
+<p><strong>Dynamic Range ($DR$)</strong> is the difference in decibels between the minimum input signal level necessary to discern a signal (the receiver's <strong>sensitivity</strong> or noise-floor threshold) and the maximum input level that will overdrive the receiver, causing nonlinear distortion or blocking. Equivalently, it defines the <strong>useful input power or voltage range</strong> of the receiver, as depicted in Figure 10.3.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">Receiver Dynamic Range (DR)</text>
+  <line x1="60" y1="150" x2="580" y2="150" class="axis" marker-end="url(#arrow)"/>
+  <line x1="60" y1="150" x2="60" y2="45" class="axis" marker-end="url(#arrow)"/>
+  <text x="52" y="52" text-anchor="end" class="small">P_out</text>
+  <text x="588" y="154" class="small">P_in</text>
+  <!-- Linear curve saturating -->
+  <path d="M 100 135 L 410 62 L 540 62" class="blue"/>
+  <line x1="60" y1="135" x2="100" y2="135" class="dashed"/>
+  <text x="100" y="168" text-anchor="middle" class="small" fill="#059669">MDS (Noise Floor)</text>
+  <line x1="100" y1="135" x2="100" y2="150" class="dashed"/>
+  <line x1="410" y1="62" x2="410" y2="150" class="dashed"/>
+  <text x="410" y="168" text-anchor="middle" class="small" fill="#dc2626">1 dB Compression / Overload</text>
+  <line x1="105" y1="115" x2="405" y2="115" stroke="#7c3aed" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="255" y="106" text-anchor="middle" class="subtitle" fill="#7c3aed">Dynamic Range (DR in dB)</text>
+
+</svg><figcaption>Figure 10.3: Receiver Dynamic Range (DR)</figcaption></figure>
+<p>In terms of voltage and power, dynamic range is given by:</p>
+<p>$$DR_{\text{dB}} = 20 \log_{10}\left(\frac{V_{\max,\text{input}}}{\text{Sensitivity}_{\text{Volts}}}\right), \qquad DR_{\text{dB}} = 10 \log_{10}\left(\frac{P_{\max}}{P_{\min}}\right)$$</p>
+<h4 id="worked-example-104-maximum-allowable-input-power">Worked Example 10.4: Maximum Allowable Input Power</h4>
+<p><strong>Problem:</strong> A receiver has a dynamic range of $85\text{ dB}$ and a sensitivity (threshold) of $1.5\text{ nW}$. Determine the maximum allowable input signal power $P_{\max}$.</p>
+<p><strong>Given:</strong>
+- $DR_{\text{dB}} = 85\text{ dB}$
+- $P_{\min} = 1.5\text{ nW} = 1.5 \times 10^{-9}\text{ W}$</p>
+<p><strong>Solution:</strong>
+$$DR_{\text{dB}} = 10 \log_{10}\left(\frac{P_{\max}}{P_{\min}}\right)$$
+$$85 = 10 \log_{10}\left(\frac{P_{\max}}{1.5 \times 10^{-9}\text{ W}}\right)$$
+$$8.5 = \log_{10}\left(\frac{P_{\max}}{1.5 \times 10^{-9}\text{ W}}\right)$$
+$$P_{\max} = (1.5 \times 10^{-9}\text{ W}) \times 10^{8.5} = (1.5 \times 10^{-9})(3.1623 \times 10^{8}) = 0.47434\text{ W} = \mathbf{474.34\text{ mW}}$$</p>
+<p>Thus, the receiver operates linearly without distortion for input powers between $1.5\text{ nW}$ and $474.34\text{ mW}$.</p>
+<h4 id="worked-example-105-blocking-dynamic-range-in-voltage">Worked Example 10.5: Blocking Dynamic Range in Voltage</h4>
+<p><strong>Problem:</strong> A receiver has a sensitivity of $0.6\ \mu\text{V}$ and a blocking dynamic range of $60\text{ dB}$. What is the strongest signal that can be present along with a $0.6\ \mu\text{V}$ signal without blocking taking place?</p>
+<p><strong>Given:</strong>
+- $\text{Sensitivity}_{\text{Volts}} = V_{\min} = 0.6\ \mu\text{V}$
+- $DR_{\text{dB}} = 60\text{ dB}$</p>
+<p><strong>Solution:</strong>
+$$DR_{\text{dB}} = 20 \log_{10}\left(\frac{V_{\max}}{V_{\min}}\right)$$
+$$60 = 20 \log_{10}\left(\frac{V_{\max}}{0.6\ \mu\text{V}}\right)$$
+$$3 = \log_{10}\left(\frac{V_{\max}}{0.6\ \mu\text{V}}\right)$$
+$$V_{\max} = (0.6\ \mu\text{V}) \times 10^3 = 600\ \mu\text{V} = \mathbf{0.6\text{ mV}}$$</p>
+<hr />
+<h3 id="1028-fidelity-insertion-loss-math_312-and-equivalent-noise-temperature-math_313">10.2.8 Fidelity, Insertion Loss ($IL$), and Equivalent Noise Temperature ($T_{\text{eq}}$)</h3>
+<ul>
+<li><strong>Fidelity:</strong> The measure of a communication system's ability to produce, at the receiver output, an <strong>exact replica of the original source information</strong>. For example, if a $1\text{ kHz}$, $5\text{ V}_{\text{pp}}$ audio tone is transmitted, high fidelity requires that the demodulated output reproduce that same $1\text{ kHz}$ waveform without amplitude, frequency, or phase distortion.</li>
+<li><strong>Insertion Loss ($IL$):</strong> The ratio of the power transferred to the load ($P_{\text{out}}$) to the power at the source ($P_{\text{in}}$), expressed in decibels:
+  $$IL = 10 \log_{10}\left(\frac{P_{\text{out}}}{P_{\text{in}}}\right)$$
+  Because practical transmission lines, filters, and coupling networks dissipate power ($P_{\text{out}} &lt; P_{\text{in}}$), $10 \log_{10}(P_{\text{out}}/P_{\text{in}})$ yields a negative decibel value representing signal attenuation along the path.</li>
+<li><strong>Equivalent Noise Temperature ($T_{\text{eq}}$):</strong> A parameter commonly used in low-noise RF and satellite receivers to express the internal noise contribution of a receiver or amplifier as an equivalent thermal noise temperature referenced to standard room temperature $T_0 = 290\text{ K}$:
+  $$T_{\text{eq}} = 290(F - 1) \qquad \Longleftrightarrow \qquad F = \frac{T_{\text{eq}}}{290} + 1$$
+  where $F$ is the linear noise factor ($F = 10^{NF_{\text{dB}}/10}$). A lower $T_{\text{eq}}$ corresponds to a quieter, higher-performance receiver front end.</li>
+</ul>
+<hr />
+<h2 id="103-tuned-radio-frequency-trf-receivers">10.3 Tuned Radio Frequency (TRF) Receivers</h2>
+<p>Before the widespread adoption of frequency-conversion architectures, early radio reception relied on the <strong>Tuned Radio Frequency (TRF)</strong> receiver. A TRF receiver amplifies and filters the incoming radio-frequency (RF) signal directly at its transmitted carrier frequency prior to demodulation, without performing any intermediate frequency translation.</p>
+<h3 id="1031-architecture-and-the-ardas-block-diagram">10.3.1 Architecture and the ARDAS Block Diagram</h3>
+<p>The functional architecture of a TRF receiver is compactly remembered through the mnemonic <strong>ARDAS</strong>: <strong>A</strong>ntenna, <strong>R</strong>F Amplifier, <strong>D</strong>etector, <strong>A</strong>udio Amplifier, and <strong>S</strong>peaker.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 175" width="680" height="175" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">Tuned Radio Frequency (TRF) Receiver Block Diagram (ARDAS)</text>
+  <!-- Antenna -->
+  <line x1="55" y1="55" x2="55" y2="105" stroke="#334155" stroke-width="2"/>
+  <line x1="40" y1="55" x2="55" y2="72" stroke="#334155" stroke-width="2"/>
+  <line x1="70" y1="55" x2="55" y2="72" stroke="#334155" stroke-width="2"/>
+  <line x1="55" y1="105" x2="105" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="55" y="125" text-anchor="middle" class="small">Antenna</text>
+  <!-- RF Amp -->
+  <rect x="112" y="75" width="110" height="60" class="accent-box"/>
+  <text x="167" y="102" text-anchor="middle" class="subtitle">RF Amp</text>
+  <text x="167" y="118" text-anchor="middle" class="small">(Tuned Stages)</text>
+  <line x1="222" y1="105" x2="262" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Detector -->
+  <rect x="270" y="75" width="110" height="60" class="green-box"/>
+  <text x="325" y="102" text-anchor="middle" class="subtitle">Detector</text>
+  <text x="325" y="118" text-anchor="middle" class="small">(Demodulator)</text>
+  <line x1="380" y1="105" x2="420" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Audio Amp -->
+  <rect x="428" y="75" width="110" height="60" class="amber-box"/>
+  <text x="483" y="102" text-anchor="middle" class="subtitle">Audio Amp</text>
+  <text x="483" y="118" text-anchor="middle" class="small">(AF Stages)</text>
+  <line x1="538" y1="105" x2="578" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Speaker -->
+  <polygon points="585,90 605,90 625,74 625,136 605,120 585,120" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  <text x="605" y="152" text-anchor="middle" class="small">Speaker</text>
+  <!-- Ganged tuning dashed -->
+  <line x1="167" y1="60" x2="167" y2="75" class="dashed"/>
+  <text x="167" y="54" text-anchor="middle" class="small" fill="#2563eb">Ganged Tuning</text>
+
+</svg><figcaption>Figure 10.4: Tuned Radio Frequency (TRF) Receiver Block Diagram (ARDAS)</figcaption></figure>
+<p>Each stage in Figure 10.4 performs a distinct signal-processing role:</p>
+<ol>
+<li><strong>Antenna (A):</strong> Intercepts radiated electromagnetic waves across the RF spectrum and converts them into weak induced voltages fed to the receiver input.</li>
+<li><strong>RF Amplifier (R):</strong> Consists of one or more cascaded tuned amplifier stages (e.g., 1st RF Amplifier, 2nd RF Amplifier) that select the desired carrier frequency $f_r$ and boost the weak signal amplitude above the noise floor. All tuned stages share a <strong>ganged tuning</strong> mechanism so they track the same resonant frequency simultaneously.</li>
+<li><strong>Detector (D):</strong> Demodulates the amplified RF carrier to recover the original baseband modulating signal (audio or intelligence).</li>
+<li><strong>Audio Amplifier (A):</strong> Amplifies the low-level baseband audio signal to a power level sufficient to drive the output transducer.</li>
+<li><strong>Speaker (S):</strong> Converts the amplified electrical audio signal back into acoustic waves.</li>
+</ol>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note
+Use the <strong>ARDAS</strong> mnemonic (<strong>A</strong>ntenna $\rightarrow$ <strong>R</strong>F Amp $\rightarrow$ <strong>D</strong>etector $\rightarrow$ <strong>A</strong>udio Amp $\rightarrow$ <strong>S</strong>peaker) to anchor the signal flow of a TRF receiver. Notice that there is <strong>no mixer</strong> and <strong>no local oscillator</strong>—every RF stage operates directly at the incoming station frequency $f_r$.</p>
+</div>
+<h3 id="1032-simplified-circuit-implementation">10.3.2 Simplified Circuit Implementation</h3>
+<p>To improve selectivity, a practical TRF receiver cascades multiple parallel $LC$ tank circuits between successive RF amplifier stages, as illustrated in the simplified schematic of Figure 10.5.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 215" width="680" height="215" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">TRF Receiver Simplified Circuit (Tuned LC Tank + Diode Detector)</text>
+  <!-- Antenna + Tank 1 -->
+  <line x1="55" y1="60" x2="55" y2="135" stroke="#334155" stroke-width="1.8"/>
+  <line x1="42" y1="60" x2="55" y2="76" stroke="#334155" stroke-width="1.8"/>
+  <line x1="68" y1="60" x2="55" y2="76" stroke="#334155" stroke-width="1.8"/>
+  <line x1="55" y1="90" x2="115" y2="90" stroke="#334155" stroke-width="1.6"/>
+  <rect x="105" y="90" width="20" height="50" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="115" y="158" text-anchor="middle" class="small">L₁C₁ (Tuned)</text>
+  <line x1="125" y1="90" x2="175" y2="90" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- RF Amp triangle -->
+  <polygon points="182,68 182,118 232,93" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="200" y="97" text-anchor="middle" class="small">RF</text>
+  <line x1="232" y1="93" x2="285" y2="93" stroke="#334155" stroke-width="1.6"/>
+  <!-- Tank 2 -->
+  <rect x="275" y="93" width="20" height="50" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="285" y="160" text-anchor="middle" class="small">L₂C₂ (Ganged)</text>
+  <line x1="295" y1="93" x2="345" y2="93" stroke="#334155" stroke-width="1.6"/>
+  <!-- Diode Detector -->
+  <polygon points="345,83 345,103 365,93" fill="#059669" stroke="#059669" stroke-width="1.5"/>
+  <line x1="365" y1="81" x2="365" y2="105" stroke="#059669" stroke-width="2"/>
+  <text x="355" y="75" text-anchor="middle" class="small">Detector</text>
+  <line x1="365" y1="93" x2="430" y2="93" stroke="#334155" stroke-width="1.6"/>
+  <!-- RC Filter -->
+  <line x1="395" y1="93" x2="395" y2="115" stroke="#334155" stroke-width="1.5"/>
+  <line x1="383" y1="115" x2="407" y2="115" stroke="#334155" stroke-width="2"/>
+  <line x1="383" y1="122" x2="407" y2="122" stroke="#334155" stroke-width="2"/>
+  <line x1="395" y1="122" x2="395" y2="145" stroke="#334155" stroke-width="1.5"/>
+  <text x="415" y="122" class="small">C_f</text>
+  <!-- AF Amp -->
+  <polygon points="435,68 435,118 485,93" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="453" y="97" text-anchor="middle" class="small">AF</text>
+  <line x1="485" y1="93" x2="545" y2="93" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Speaker -->
+  <polygon points="552,78 572,78 592,62 592,124 572,108 552,108" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  <text x="572" y="142" text-anchor="middle" class="small">Speaker</text>
+  <line x1="115" y1="175" x2="285" y2="175" class="dashed"/>
+  <text x="200" y="192" text-anchor="middle" class="small" fill="#2563eb">Mechanically Ganged Tuning</text>
+
+</svg><figcaption>Figure 10.5: TRF Receiver Simplified Circuit</figcaption></figure>
+<p>In Figure 10.5:
+- The antenna couples into the primary parallel $LC$ tank circuit ($L_1 C_1$), which provides initial band-limiting before the first RF amplifier.
+- Additional $LC$ tank stages ($L_2 C_2$, and up to three or four cascaded tanks in multi-stage designs) are placed after each RF amplifier stage. As more tuned circuits are cascaded, the overall selectivity curve narrows around $f_r$, rejecting adjacent-channel interference.
+- All variable tuning capacitors ($C_1, C_2, \dots$) are <strong>mechanically ganged</strong> on a common shaft so that turning a single tuning knob shifts the resonant frequency of every tank circuit in unison.
+- Following the final RF stage, a semiconductor <strong>diode detector</strong> rectifies the AM envelope, while the shunt filter capacitor $C_f$ (paired with a load resistor) removes the residual RF carrier component, passing only the audio envelope to the <strong>AF amplifier</strong> and <strong>speaker</strong>.</p>
+<h3 id="1033-advantages-and-disadvantages-of-the-trf-receiver">10.3.3 Advantages and Disadvantages of the TRF Receiver</h3>
+<h4 id="advantages">Advantages</h4>
+<ol>
+<li><strong>Good Sensitivity:</strong> Because multiple cascaded RF amplifiers boost the incoming signal directly at the front end, the TRF receiver readily picks up weak signals.</li>
+<li><strong>Simple Circuitry:</strong> Eliminating frequency-conversion stages (no mixer or local oscillator) keeps the hardware architecture straightforward and inexpensive to construct.</li>
+</ol>
+<h4 id="disadvantages">Disadvantages</h4>
+<p>Despite its simplicity, the TRF receiver suffers from three fundamental limitations that restrict its use in modern wideband communications:</p>
+<ol>
+<li><strong>Poor Selectivity (Bandwidth Variation Across the Tuning Band):</strong>
+   The bandwidth of a single tuned $LC$ circuit is governed by its resonant frequency $f_r$ and quality factor $Q$:
+   $$f_r = Q \cdot \text{BW} \implies \text{BW} = \frac{f_r}{Q}$$
+   Because the coil's quality factor $Q = \frac{X_L}{R} = \frac{2\pi f_r L}{R}$ does not remain constant in exact proportion to $f_r$ over a wide frequency range—and because a practical filter is designed around a fixed nominal $Q$—the passband $\text{BW}$ widens substantially at the high end of the band and narrows at the low end. Consequently, a TRF receiver cannot maintain a uniform $10\text{ kHz}$ AM channel bandwidth across the entire commercial broadcast band ($535\text{ kHz}$ to $1605\text{ kHz}$).</li>
+<li><strong>Instability:</strong>
+   Cascading multiple high-gain RF amplifier stages all tuned to the <em>exact same</em> radio frequency creates a high risk of regenerative feedback through parasitic inter-electrode capacitances and stray coupling. This feedback often causes the RF section to break into unwanted <strong>self-oscillation</strong>.</li>
+<li><strong>Requires Multi-Stage Tuning (Tracking):</strong>
+   Tuning to a new station requires adjusting multiple $LC$ tank circuits simultaneously. Achieving exact <strong>tracking</strong>—keeping $L_1 C_1 = L_2 C_2 = \dots$ identical across the entire tuning range—is mechanically and electrically difficult; slight component tolerances cause mistuning, gain loss, and distorted frequency response.</li>
+</ol>
+<div class="callout callout-imp">
+<p><span class="callout-badge imp">Important</span>
+<strong>Why TRF Fails at Wideband Reception:</strong> As $f_r$ increases across a broadcast band, a constant-$Q$ tuned circuit produces a proportionally wider bandwidth ($\text{BW} = f_r / Q$). At the high end of the AM band, the passband spills into adjacent stations; if $Q$ is raised to fix the high end, the low-end passband becomes too narrow and clips the desired audio sidebands.</p>
+</div>
+<h3 id="1034-worked-examples-math_357-factor-selectivity-and-bandwidth-variation">10.3.4 Worked Examples: $Q$-Factor, Selectivity, and Bandwidth Variation</h3>
+<h4 id="example-1031-tuned-circuit-resonant-frequency-math_358-factor-bandwidth-and-side-frequencies">Example 10.3.1: Tuned Circuit Resonant Frequency, $Q$-Factor, Bandwidth, and Side Frequencies</h4>
+<p>Assume that a $10\text{ }\mu\text{H}$ coil with a resistance of $20\text{ }\Omega$ is connected in parallel with a $101.4\text{ pF}$ variable capacitor. Determine:
+1. The resonant frequency $f_R$,
+2. The quality factor $Q$,
+3. The bandwidth $\text{BW}$, and
+4. The lower side frequency ($\text{LSF}$) and upper side frequency ($\text{USF}$).</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Given:</strong>
+$$L = 10\text{ }\mu\text{H} = 10 \times 10^{-6}\text{ H}, \qquad R = 20\text{ }\Omega, \qquad C = 101.4\text{ pF} = 101.4 \times 10^{-12}\text{ F}$$</p>
+<p><strong>Step 1: Resonant Frequency ($f_R$)</strong><br />
+We cannot use $f_R = Q \cdot \text{BW}$ yet because both $Q$ and $\text{BW}$ are unknown. Instead, we compute $f_R$ directly from the $LC$ tank parameters:
+$$f_R = \frac{1}{2\pi\sqrt{LC}} = \frac{1}{2\pi\sqrt{(10 \times 10^{-6}\text{ H})(101.4 \times 10^{-12}\text{ F})}}$$
+$$f_R = \frac{1}{2\pi\sqrt{1.014 \times 10^{-15}}} \approx 5.00\text{ MHz}$$</p>
+<p><strong>Step 2: Quality Factor ($Q$)</strong><br />
+Using the inductive reactance at resonance, $X_L = 2\pi f_R L$:
+$$Q = \frac{X_L}{R} = \frac{2\pi f_R L}{R} = \frac{2\pi(5 \times 10^{6}\text{ Hz})(10 \times 10^{-6}\text{ H})}{20\text{ }\Omega} \approx 15.71$$
+<em>(Note: $Q = \frac{f_R}{\text{BW}}$ is a ratio of two frequencies in $\text{Hz}$, confirming that $Q$ is unitless.)</em></p>
+<p><strong>Step 3: Bandwidth ($\text{BW}$)</strong><br />
+Rearranging $f_R = Q \cdot \text{BW}$:
+$$\text{BW} = \frac{f_R}{Q} = \frac{5 \times 10^{6}\text{ Hz}}{15.71} \approx 318.27\text{ kHz}$$</p>
+<p><strong>Step 4: Lower and Upper Side Frequencies ($\text{LSF}$ and $\text{USF}$)</strong><br />
+The passband is centered at $f_R$, with half of the bandwidth extending below $f_R$ and half above $f_R$:
+$$\text{LSF} = f_R - \frac{\text{BW}}{2} = 5\text{ MHz} - \frac{318.27\text{ kHz}}{2} = 5000\text{ kHz} - 159.135\text{ kHz} \approx 4.84\text{ MHz}$$
+$$\text{USF} = f_R + \frac{\text{BW}}{2} = 5\text{ MHz} + \frac{318.27\text{ kHz}}{2} = 5000\text{ kHz} + 159.135\text{ kHz} \approx 5.16\text{ MHz}$$
+As a verification check: $\text{USF} - \text{LSF} = 5.16\text{ MHz} - 4.84\text{ MHz} = 0.32\text{ MHz} \approx 318.27\text{ kHz} = \text{BW}$.</p>
+<hr />
+<h4 id="example-1032-trf-bandwidth-variation-across-the-am-commercial-broadcast-band-math_386">Example 10.3.2: TRF Bandwidth Variation Across the AM Commercial Broadcast Band ($Q = 54$)</h4>
+<p>For an AM commercial broadcast band receiver with an input filter quality factor of $Q = 54$, determine the bandwidth at the low end and high end of the RF section. Then evaluate the effect of adjusting $Q$ to achieve a standard $10\text{ kHz}$ bandwidth at the high end.</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Given:</strong>
+- AM commercial broadcast band: $535\text{ kHz}$ to $1605\text{ kHz}$
+- Input filter quality factor: $Q = 54$
+- Standard AM channel bandwidth: $\text{BW}_{\text{std}} = 10\text{ kHz}$ (international standard; $9\text{ kHz}$ is used in Philippine AM broadcasting)</p>
+<p><strong>Step 1: Bandwidth at the Low End ($f_R = 540\text{ kHz}$)</strong><br />
+Because a standard $10\text{ kHz}$ AM channel occupies $\pm 5\text{ kHz}$ around its carrier, the lowest valid carrier frequency starting from $535\text{ kHz}$ is $535\text{ kHz} + 5\text{ kHz} = 540\text{ kHz}$ (spanning $535\text{ kHz}$ to $545\text{ kHz}$):
+$$\text{BW}_{\text{low}} = \frac{f_{R,\text{low}}}{Q} = \frac{540\text{ kHz}}{54} = 10\text{ kHz}$$
+At the low end of the band, $Q = 54$ yields the exact $10\text{ kHz}$ standard bandwidth.</p>
+<p><strong>Step 2: Bandwidth at the High End ($f_R = 1600\text{ kHz}$)</strong><br />
+Similarly, stepping $5\text{ kHz}$ inward from the upper band edge of $1605\text{ kHz}$ places the highest carrier at $1605\text{ kHz} - 5\text{ kHz} = 1600\text{ kHz}$:
+$$\text{BW}_{\text{high}} = \frac{f_{R,\text{high}}}{Q} = \frac{1600\text{ kHz}}{54} \approx 29.63\text{ kHz} \approx 30\text{ kHz}$$
+<em>(Note: The lecture notes round this as $29.67\text{ kHz} \cong 30\text{ kHz}$.)</em><br />
+With a $30\text{ kHz}$ passband centered at $1600\text{ kHz}$, the filter passes frequencies from $1585\text{ kHz}$ to $1615\text{ kHz}$ ($15\text{ kHz}$ on each side), admitting adjacent-channel signals and out-of-band noise.</p>
+<p><strong>Step 3: Adjusting $Q$ for the High End and Its Effect on the Low End</strong><br />
+To restore the required $\text{BW} = 10\text{ kHz}$ at $f_{R,\text{high}} = 1600\text{ kHz}$, the quality factor must be increased to:
+$$Q_{\text{new}} = \frac{f_{R,\text{high}}}{\text{BW}_{\text{std}}} = \frac{1600\text{ kHz}}{10\text{ kHz}} = 160$$
+However, if $Q_{\text{new}} = 160$ is used when tuning to the low end ($f_{R,\text{low}} = 540\text{ kHz}$):
+$$\text{BW}_{\text{low,new}} = \frac{f_{R,\text{low}}}{Q_{\text{new}}} = \frac{540\text{ kHz}}{160} = 3.375\text{ kHz} \quad (\text{approx. } 3.33\text{ kHz in lecture notes})$$
+Because $3.375\text{ kHz} \ll 10\text{ kHz}$, the passband becomes far too narrow at the low end, severing the upper and lower sidebands of the desired AM signal and degrading audio fidelity. Thus, a TRF receiver would require continuously varying $Q$ at every station—demonstrating why the TRF architecture is impractical for wideband reception.</p>
+<hr />
+<h2 id="104-superheterodyne-receivers">10.4 Superheterodyne Receivers</h2>
+<p>To overcome the bandwidth variation, instability, and multi-stage tracking problems of the TRF receiver, <strong>Major Edwin Armstrong</strong> invented the <strong>superheterodyne receiver</strong> <em>(note: some slide decks misprint his first name as "Edward")</em>. The defining principle of the superheterodyne architecture is <strong>frequency down-conversion</strong>: regardless of which incoming RF station frequency $f_s$ is selected, the receiver translates it to a <strong>constant, fixed lower frequency</strong>—called the <strong>Intermediate Frequency (IF)</strong>—before performing high-gain amplification and demodulation. Because the IF amplifier operates at a single fixed frequency, its tuned circuits can be optimized once for sharp, uniform selectivity and high stability across the entire tuning band.</p>
+<h3 id="1041-am-armidas-and-fm-armildas-block-diagrams">10.4.1 AM (ARMIDAS) and FM (ARMILDAS) Block Diagrams</h3>
+<p>Superheterodyne receivers are the most widely used receiver architecture across AM/FM broadcasting, television, cellular, satellite, radar, and GPS systems. Their stage-by-stage signal flow is captured by two mnemonics: <strong>ARMIDAS</strong> for AM receivers and <strong>ARMILDAS</strong> for FM receivers.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235" width="720" height="235" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="360" y="24" text-anchor="middle" class="title">AM Superheterodyne Receiver Block Diagram (ARMIDAS)</text>
+  <!-- Antenna -->
+  <line x1="35" y1="52" x2="35" y2="95" stroke="#334155" stroke-width="2"/>
+  <line x1="23" y1="52" x2="35" y2="66" stroke="#334155" stroke-width="2"/>
+  <line x1="47" y1="52" x2="35" y2="66" stroke="#334155" stroke-width="2"/>
+  <line x1="35" y1="95" x2="68" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- RF Amp -->
+  <rect x="75" y="68" width="85" height="54" class="accent-box"/>
+  <text x="117" y="92" text-anchor="middle" class="subtitle">RF Amp</text>
+  <text x="117" y="108" text-anchor="middle" class="small">(f_s)</text>
+  <line x1="160" y1="95" x2="190" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Mixer -->
+  <rect x="197" y="68" width="85" height="54" class="box"/>
+  <text x="239" y="92" text-anchor="middle" class="subtitle">Mixer</text>
+  <text x="239" y="108" text-anchor="middle" class="small">(f_LO ± f_s)</text>
+  <line x1="282" y1="95" x2="312" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Local Oscillator -->
+  <rect x="197" y="155" width="85" height="46" class="box"/>
+  <text x="239" y="176" text-anchor="middle" class="subtitle">Local Osc</text>
+  <text x="239" y="191" text-anchor="middle" class="small">(f_LO)</text>
+  <line x1="239" y1="155" x2="239" y2="128" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Ganged Tuning -->
+  <line x1="117" y1="122" x2="117" y2="215" class="dashed"/>
+  <line x1="117" y1="215" x2="239" y2="215" class="dashed"/>
+  <line x1="239" y1="201" x2="239" y2="215" class="dashed"/>
+  <text x="178" y="228" text-anchor="middle" class="small" fill="#2563eb">Ganged Tuning</text>
+  <!-- IF Amp -->
+  <rect x="319" y="68" width="90" height="54" class="accent-box"/>
+  <text x="364" y="92" text-anchor="middle" class="subtitle">IF Amp</text>
+  <text x="364" y="108" text-anchor="middle" class="small">(455 kHz)</text>
+  <line x1="409" y1="95" x2="439" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Detector -->
+  <rect x="446" y="68" width="85" height="54" class="green-box"/>
+  <text x="488" y="92" text-anchor="middle" class="subtitle">Detector</text>
+  <text x="488" y="108" text-anchor="middle" class="small">(AM Envelope)</text>
+  <line x1="531" y1="95" x2="561" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Audio Amp -->
+  <rect x="568" y="68" width="85" height="54" class="amber-box"/>
+  <text x="610" y="92" text-anchor="middle" class="subtitle">Audio Amp</text>
+  <text x="610" y="108" text-anchor="middle" class="small">(AF)</text>
+  <line x1="653" y1="95" x2="675" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Speaker -->
+  <polygon points="680,82 692,82 706,70 706,120 692,108 680,108" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+  <!-- AGC feedback -->
+  <polyline points="488,122 488,144 364,144 364,128" stroke="#dc2626" stroke-width="1.4" fill="none" marker-end="url(#arrow-red)"/>
+  <polyline points="364,144 135,144 135,128" stroke="#dc2626" stroke-width="1.4" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="426" y="160" text-anchor="middle" class="small" fill="#dc2626">AGC Feedback</text>
+
+</svg><figcaption>Figure 10.6: AM Superheterodyne Receiver Block Diagram (ARMIDAS)</figcaption></figure>
+<h4 id="am-superheterodyne-receiver-armidas">AM Superheterodyne Receiver: ARMIDAS</h4>
+<p>As shown in Figure 10.6, an AM superheterodyne receiver comprises seven stages (<strong>A-R-M-I-D-A-S</strong>):</p>
+<ol>
+<li><strong>Antenna (A):</strong> Picks up all radiated RF signals in the environment and feeds them to the RF section.</li>
+<li><strong>RF Amplifier / Pre-selector (R):</strong> Provides initial band-limiting (pre-selection) to reject unwanted <strong>image frequencies</strong>, amplifies weak incoming signals at $f_s$, and improves the overall signal-to-noise ratio ($\text{SNR}$) and sensitivity.
+   - <em>Advantages of including an RF amplifier:</em> (1) Greater gain and better sensitivity, (2) better signal-to-noise ratio, (3) better selectivity, and (4) improved image-frequency rejection.</li>
+<li><strong>Mixer / Converter (M) with Local Oscillator (LO):</strong> Often referred to as the <strong>1st detector</strong> (even though baseband information is not yet extracted here). The mixer combines the incoming RF signal $f_s$ with the <strong>Local Oscillator</strong> frequency $f_{LO}$ in a nonlinear device to down-convert the carrier to the fixed intermediate frequency $f_{IF}$ ($455\text{ kHz}$ for AM).</li>
+<li><strong>IF Amplifier (I):</strong> A high-gain, fixed-tuned bandpass amplifier centered at $f_{IF}$. Because $f_{IF}$ never changes, the IF section provides the bulk of the receiver's gain and sharp adjacent-channel selectivity without bandwidth variation.</li>
+<li><strong>Detector / Demodulator (D):</strong> Extracts the original baseband modulating signal (envelope) from the amplified IF carrier. In AM receivers, this is typically a diode envelope detector, which also feeds back a DC control voltage for <strong>Automatic Gain Control (AGC)</strong> to prevent strong stations from overloading the IF and RF stages.</li>
+<li><strong>Audio Amplifier (A):</strong> Amplifies the recovered baseband audio signal.</li>
+<li><strong>Speaker (S):</strong> Converts the amplified electrical audio signal into sound.</li>
+</ol>
+<h4 id="fm-superheterodyne-receiver-armildas">FM Superheterodyne Receiver: ARMILDAS</h4>
+<p>An FM superheterodyne receiver follows the same front-end and back-end structure as AM, but inserts a <strong>Limiter (L)</strong> stage between the IF amplifier and the detector, yielding the mnemonic <strong>ARMILDAS</strong>:
+$$\text{Antenna} \rightarrow \text{RF Amp} \rightarrow \text{Mixer (with LO)} \rightarrow \text{IF Amp} \rightarrow \textbf{Limiter} \rightarrow \text{Detector (Discriminator)} \rightarrow \text{Audio Amp} \rightarrow \text{Speaker}$$
+- <strong>Limiter (L):</strong> Clips amplitude variations (such as atmospheric or impulse noise) from the $10.7\text{ MHz}$ FM IF signal before it reaches the FM detector (discriminator), ensuring that only frequency variations are demodulated.
+- <strong>Automatic Frequency Control (AFC):</strong> FM receivers may also include an AFC feedback loop from the discriminator back to the local oscillator to stabilize $f_{LO}$ against frequency drift.</p>
+<h4 id="advantages-and-disadvantages-of-the-superheterodyne-receiver">Advantages and Disadvantages of the Superheterodyne Receiver</h4>
+<ul>
+<li><strong>Advantages:</strong>
+  1. <strong>Good Selectivity:</strong> Fixed-frequency IF stages achieve narrow, uniform passbands with steep skirts across the entire tuning band.
+  2. <strong>Sufficient Image-Frequency Rejection:</strong> Combining an RF pre-selector with a well-chosen IF suppresses unwanted image signals.</li>
+<li><strong>Disadvantages:</strong>
+  1. <strong>Moderate Sensitivity</strong> (compared to specialized direct-RF designs with extreme front-end gain, though still very high in practice).
+  2. <strong>Complex Circuitry:</strong> Requires additional stages—specifically the mixer, local oscillator, IF amplifier chain, and (for FM) a limiter.</li>
+</ul>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note
+Remember the two superheterodyne mnemonics by contrasting them with TRF (<strong>ARDAS</strong>):
+- <strong>AM Superhet:</strong> <strong>ARMIDAS</strong> (inserts <strong>M</strong>ixer and <strong>I</strong>F Amp between R and D).
+- <strong>FM Superhet:</strong> <strong>ARMILDAS</strong> (adds <strong>L</strong>imiter after I, and D is an FM discriminator).</p>
+</div>
+<h3 id="1042-heterodyning-mixer-operation-and-ganged-tuning">10.4.2 Heterodyning, Mixer Operation, and Ganged Tuning</h3>
+<p><strong>Heterodyning</strong> is the process of mixing two frequencies together in a <strong>nonlinear device</strong> (the mixer) to translate a modulated signal from one carrier frequency to another while retaining all originally transmitted information (amplitude, frequency, and phase relationships of the sidebands).</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">Mixer Heterodyning Process (Frequency Translation to IF)</text>
+  <rect x="230" y="60" width="130" height="75" class="accent-box"/>
+  <text x="295" y="92" text-anchor="middle" class="subtitle">Mixer</text>
+  <text x="295" y="110" text-anchor="middle" class="small">(Nonlinear)</text>
+  <line x1="70" y1="97" x2="222" y2="97" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="145" y="84" text-anchor="middle" class="small" fill="#2563eb">Desired RF Signal (f_s)</text>
+  <line x1="295" y1="175" x2="295" y2="142" stroke="#059669" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="295" y="193" text-anchor="middle" class="small" fill="#059669">Local Oscillator (f_LO)</text>
+  <line x1="360" y1="97" x2="430" y2="97" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="438" y="55" width="175" height="90" class="box"/>
+  <text x="525" y="76" text-anchor="middle" class="subtitle">Mixer Outputs:</text>
+  <text x="525" y="94" text-anchor="middle" class="small">• f_s and f_LO</text>
+  <text x="525" y="110" text-anchor="middle" class="small">• Sum: f_LO + f_s</text>
+  <text x="525" y="126" text-anchor="middle" class="small" fill="#dc2626">• Diff: |f_LO − f_s| = f_IF</text>
+
+</svg><figcaption>Figure 10.7: Mixer Heterodyning Process</figcaption></figure>
+<p>As illustrated in Figure 10.7, when the desired RF signal $f_s$ and the local oscillator signal $f_{LO}$ are applied to a nonlinear mixer, four primary frequency components appear at the output:
+1. The original RF signal frequency, $f_s$
+2. The local oscillator frequency, $f_{LO}$
+3. The <strong>sum frequency</strong> (up-conversion), $f_{LO} + f_s$
+4. The <strong>difference frequency</strong> (down-conversion), $|f_{LO} - f_s|$</p>
+<p>In standard superheterodyne receivers, the IF bandpass filter selects only the <strong>difference frequency</strong> $f_{IF} = |f_{LO} - f_s|$ and rejects $f_s$, $f_{LO}$, and $f_{LO} + f_s$.</p>
+<h4 id="ganged-tuning">Ganged Tuning</h4>
+<p>To keep the mixer output locked onto the fixed $f_{IF}$ regardless of which station $f_s$ the user selects, the RF amplifier's tuned circuit and the local oscillator's tuned circuit are <strong>ganged</strong> together via a single mechanical or electronic control (see Figure 10.6). Turning the tuning dial simultaneously shifts both $f_s$ and $f_{LO}$ so that their difference remains constant at $f_{IF}$.</p>
+<h3 id="1043-local-oscillator-injection-and-popular-if-values">10.4.3 Local Oscillator Injection and Popular IF Values</h3>
+<p>Depending on whether the local oscillator frequency $f_{LO}$ is set above or below the desired signal frequency $f_s$, two injection modes are defined:</p>
+<ol>
+<li>
+<p><strong>High-Side Injection ($f_{LO} &gt; f_s$):</strong>
+   $$f_{IF} = f_{LO} - f_s \implies f_{LO} = f_s + f_{IF}$$
+   High-side injection is the standard choice in commercial AM and FM broadcast receivers because it requires a smaller tuning capacitance ratio across the band. For example, in AM broadcasting ($535$–$1605\text{ kHz}$ with $f_{IF} = 455\text{ kHz}$), $f_{LO}$ tunes from $990\text{ kHz}$ to $2060\text{ kHz}$ (a frequency ratio of $\approx 2.08:1$), whereas low-side injection would require $f_{LO}$ to tune from $80\text{ kHz}$ to $1150\text{ kHz}$ (a ratio of $\approx 14.4:1$, which is impractical with a single variable capacitor).</p>
+</li>
+<li>
+<p><strong>Low-Side Injection ($f_{LO} &lt; f_s$):</strong>
+   $$f_{IF} = f_s - f_{LO} \implies f_{LO} = f_s - f_{IF}$$
+   Used in specialized high-frequency or microwave receivers where generating a higher $f_{LO}$ is undesirable.</p>
+</li>
+</ol>
+<h4 id="popular-standard-intermediate-frequencies">Popular Standard Intermediate Frequencies</h4>
+<p>In standard broadcast engineering and board examinations, the intermediate frequency is treated as a known constant determined by the application:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Receiver Type</th>
+<th style="text-align: left;">Standard Intermediate Frequency ($f_{IF}$)</th>
+<th style="text-align: left;">Typical RF Band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AM Commercial Broadcast</strong></td>
+<td style="text-align: left;"><strong>$455\text{ kHz}$</strong></td>
+<td style="text-align: left;">$535\text{ kHz} - 1605\text{ kHz}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FM Commercial Broadcast</strong></td>
+<td style="text-align: left;"><strong>$10.7\text{ MHz}$</strong></td>
+<td style="text-align: left;">$88\text{ MHz} - 108\text{ MHz}$</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-imp">
+<p><span class="callout-badge imp">Important</span>
+Always memorize <strong>$f_{IF,\text{AM}} = 455\text{ kHz}$</strong> and <strong>$f_{IF,\text{FM}} = 10.7\text{ MHz}$</strong>. Problem statements frequently specify only the service (AM or FM) without explicitly stating $f_{IF}$. Unless specified otherwise, standard broadcast receivers use <strong>high-side injection</strong> ($f_{LO} = f_s + f_{IF}$).</p>
+</div>
+<hr />
+<h3 id="1044-worked-examples-and-seatwork-solutions">10.4.4 Worked Examples and Seatwork Solutions</h3>
+<h4 id="example-1041-am-superheterodyne-tuning-process">Example 10.4.1: AM Superheterodyne Tuning Process</h4>
+<p>Select an AM station at $f_s = 640\text{ kHz}$. Tuning the RF amplifier to the lower end of the AM band simultaneously tunes the local oscillator to $f_{LO} = 1095\text{ kHz}$. Determine all four frequency components produced at the output of the mixer and identify which component is passed by the IF amplifier.</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Given:</strong>
+$$f_s = 640\text{ kHz}, \qquad f_{LO} = 1095\text{ kHz} = 1.095\text{ MHz}$$</p>
+<p><strong>Mixer Output Components:</strong>
+1. <strong>Local oscillator frequency:</strong> $f_{LO} = 1095\text{ kHz} = 1.095\text{ MHz}$
+2. <strong>AM station carrier frequency:</strong> $f_s = 640\text{ kHz}$
+3. <strong>Difference frequency (IF):</strong>
+   $$f_{IF} = f_{LO} - f_s = 1095\text{ kHz} - 640\text{ kHz} = 455\text{ kHz}$$
+   <em>(Note: The lecture slide contains a typographical error printing <code>445-kHz</code>; the correct arithmetic difference is $455\text{ kHz}$.)</em>
+4. <strong>Sum frequency:</strong>
+   $$f_{\text{sum}} = f_{LO} + f_s = 1095\text{ kHz} + 640\text{ kHz} = 1735\text{ kHz} = 1.735\text{ MHz}$$</p>
+<p>The IF amplifier is sharply tuned to $455\text{ kHz}$, so it accepts and amplifies the <strong>$455\text{ kHz}$ difference frequency</strong> while rejecting $640\text{ kHz}$, $1.095\text{ MHz}$, and $1.735\text{ MHz}$.</p>
+<hr />
+<h4 id="example-1042-fm-broadcasting-station-local-oscillator-frequency">Example 10.4.2: FM Broadcasting Station Local Oscillator Frequency</h4>
+<p>An FM signal at $f_s = 107.1\text{ MHz}$ is translated by an FM radio receiver to an intermediate frequency of $f_{IF} = 10.7\text{ MHz}$ for amplification and detection. Determine the required output frequency of the local oscillator, $f_{LO}$ (assuming standard high-side injection).</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Given:</strong>
+$$f_s = 107.1\text{ MHz}, \qquad f_{IF} = 10.7\text{ MHz}$$</p>
+<p><strong>Step 1: Set up the high-side injection heterodyne equation</strong>
+$$f_{LO} - f_s = f_{IF}$$</p>
+<p><strong>Step 2: Solve for $f_{LO}$</strong>
+$$f_{LO} = f_{IF} + f_s = 10.7\text{ MHz} + 107.1\text{ MHz} = 117.8\text{ MHz}$$</p>
+<p>Thus, the local oscillator must be tuned to <strong>$117.8\text{ MHz}$</strong> so that mixing $117.8\text{ MHz}$ with $107.1\text{ MHz}$ produces the constant $10.7\text{ MHz}$ IF.</p>
+<hr />
+<h4 id="seatwork-1041-determining-the-tuned-station-frequency-math_490">Seatwork 10.4.1: Determining the Tuned Station Frequency ($f_s$)</h4>
+<p>Determine the desired station frequency $f_s$ to which the receiver is tuned for each of the following local oscillator frequencies (assuming standard high-side injection):
+1. $f_{LO} = 1085\text{ kHz}$
+2. $f_{LO} = 1157\text{ kHz}$
+3. $f_{LO} = 1121\text{ kHz}$
+4. $f_{LO} = 101.4\text{ MHz}$
+5. $f_{LO} = 113.4\text{ MHz}$</p>
+<p><strong>Solutions:</strong></p>
+<p>For high-side injection, $f_{LO} - f_s = f_{IF} \implies f_s = f_{LO} - f_{IF}$.
+- Items 1–3 are in the kilohertz range, indicating <strong>AM broadcast</strong> ($f_{IF} = 455\text{ kHz}$).
+- Items 4–5 are in the megahertz range, indicating <strong>FM broadcast</strong> ($f_{IF} = 10.7\text{ MHz}$).</p>
+<ol>
+<li>
+<p><strong>Item 1 ($f_{LO} = 1085\text{ kHz}$, AM):</strong>
+   $$f_s = 1085\text{ kHz} - 455\text{ kHz} = 630\text{ kHz} \quad (\text{e.g., DZMM})$$</p>
+</li>
+<li>
+<p><strong>Item 2 ($f_{LO} = 1157\text{ kHz}$, AM):</strong>
+   $$f_s = 1157\text{ kHz} - 455\text{ kHz} = 702\text{ kHz}$$</p>
+</li>
+<li>
+<p><strong>Item 3 ($f_{LO} = 1121\text{ kHz}$, AM):</strong>
+   $$f_s = 1121\text{ kHz} - 455\text{ kHz} = 666\text{ kHz}$$</p>
+</li>
+<li>
+<p><strong>Item 4 ($f_{LO} = 101.4\text{ MHz}$, FM):</strong>
+   $$f_s = 101.4\text{ MHz} - 10.7\text{ MHz} = 90.7\text{ MHz}$$</p>
+</li>
+<li>
+<p><strong>Item 5 ($f_{LO} = 113.4\text{ MHz}$, FM):</strong>
+   $$f_s = 113.4\text{ MHz} - 10.7\text{ MHz} = 102.7\text{ MHz}$$</p>
+</li>
+</ol>
+<hr />
+<h4 id="example-1043-am-sideband-down-conversion-through-the-mixer">Example 10.4.3: AM Sideband Down-Conversion Through the Mixer</h4>
+<p>An AM transmitter modulates a $1000\text{ kHz}$ carrier ($f_c$) with a $1\text{ kHz}$ audio tone ($f_m$). At the AM superheterodyne receiver, the local oscillator is tuned to $f_{LO} = 1455\text{ kHz}$. Determine the transmitted RF frequency components, the down-converted IF difference components, and the rejected sum components at the mixer output.</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Step 1: Transmitted AM RF Frequency Components ($f_s$)</strong><br />
+An AM wave consists of the carrier and two symmetrical side frequencies:
+$$\text{LSF}_{\text{RF}} = f_c - f_m = 1000\text{ kHz} - 1\text{ kHz} = 999\text{ kHz}$$
+$$f_{c,\text{RF}} = 1000\text{ kHz}$$
+$$\text{USF}_{\text{RF}} = f_c + f_m = 1000\text{ kHz} + 1\text{ kHz} = 1001\text{ kHz}$$
+The RF signal bandwidth is $1001\text{ kHz} - 999\text{ kHz} = 2\text{ kHz}$.</p>
+<p><strong>Step 2: Mixer Difference Components ($f_{LO} - f_s$, passed to IF Amplifier)</strong><br />
+Subtracting each incoming RF component from $f_{LO} = 1455\text{ kHz}$:
+$$\text{LSF}_{\text{IF}} = 1455\text{ kHz} - 1001\text{ kHz} = 454\text{ kHz}$$
+$$f_{c,\text{IF}} = 1455\text{ kHz} - 1000\text{ kHz} = 455\text{ kHz}$$
+$$\text{USF}_{\text{IF}} = 1455\text{ kHz} - 999\text{ kHz} = 456\text{ kHz}$$
+Notice two key properties of high-side heterodyne down-conversion:
+- <strong>Modulation Preservation:</strong> The IF carrier is translated to $455\text{ kHz}$, and the sidebands remain separated by $1\text{ kHz}$ from the carrier ($\text{BW}_{\text{IF}} = 456\text{ kHz} - 454\text{ kHz} = 2\text{ kHz}$), preserving the original $1\text{ kHz}$ modulating tone.
+- <strong>Spectral Inversion:</strong> Because $f_{LO} &gt; f_s$, the original RF upper side frequency ($1001\text{ kHz}$) maps to the IF lower side frequency ($454\text{ kHz}$), and the original RF lower side frequency ($999\text{ kHz}$) maps to the IF upper side frequency ($456\text{ kHz}$).</p>
+<p><strong>Step 3: Mixer Sum Components ($f_{LO} + f_s$, rejected by IF Filter)</strong><br />
+Adding each incoming RF component to $f_{LO} = 1455\text{ kHz}$ yields:
+$$1455\text{ kHz} + 999\text{ kHz} = 2454\text{ kHz}$$
+$$1455\text{ kHz} + 1000\text{ kHz} = 2455\text{ kHz}$$
+$$1455\text{ kHz} + 1001\text{ kHz} = 2456\text{ kHz}$$
+These sum frequencies ($2454$–$2456\text{ kHz}$) lie far outside the $455\text{ kHz}$ IF passband and are rejected by the IF amplifier's tuned circuits.</p>
+<hr />
+<h2 id="105-image-frequency-ifrr-and-double-spotting">10.5 Image Frequency, IFRR, and Double Spotting</h2>
+<p>One of the defining challenges of the superheterodyne architecture is that mixing is a nonlinear multiplication process that responds to <strong>absolute frequency differences</strong>. Whenever a desired signal $f_s$ mixes with the local oscillator frequency $f_{LO}$ (also written $f_o$) to produce the intermediate frequency $f_{IF}$, there exists a second, undesired frequency—symmetric on the opposite side of $f_{LO}$—that produces the exact same $f_{IF}$. This undesired frequency is called the <strong>image frequency</strong> ($f_i$ or $\text{IM}$). Because it translates to the exact passband of the IF strip, the IF filters cannot distinguish it from the desired station; once an image signal reaches the mixer, it passes through the remainder of the receiver and causes <strong>image-channel interference</strong>.</p>
+<h3 id="derivation-of-image-frequency-high-side-vs-low-side-injection">Derivation of Image Frequency: High-Side vs. Low-Side Injection</h3>
+<p>The location of the image frequency depends on whether the local oscillator is tuned above or below the desired RF signal:</p>
+<ol>
+<li>
+<p><strong>High-Side Injection ($f_{LO} &gt; f_s$):</strong>
+   In standard AM and FM broadcast receivers, the local oscillator operates above the desired signal frequency by an amount equal to $f_{IF}$:
+   $$f_{IF} = f_{LO} - f_s \implies f_{LO} = f_s + f_{IF}$$
+   Now consider an undesired signal $f_i$ located <em>above</em> $f_{LO}$ by the same offset $f_{IF}$. When $f_i$ enters the mixer, the difference frequency is:
+   $$f_i - f_{LO} = f_{IF} \implies f_i = f_{LO} + f_{IF}$$
+   Substituting $f_{LO} = f_s + f_{IF}$ yields the high-side image frequency:
+   $$f_i = f_s + 2f_{IF}$$</p>
+</li>
+<li>
+<p><strong>Low-Side Injection ($f_{LO} &lt; f_s$):</strong>
+   When the local oscillator is tuned below the desired signal frequency (sometimes used at UHF/microwave frequencies to keep oscillator design simpler):
+   $$f_{IF} = f_s - f_{LO} \implies f_{LO} = f_s - f_{IF}$$
+   An undesired signal $f_i$ located <em>below</em> $f_{LO}$ by $f_{IF}$ satisfies:
+   $$f_{LO} - f_i = f_{IF} \implies f_i = f_{LO} - f_{IF}$$
+   Substituting $f_{LO} = f_s - f_{IF}$ yields the low-side image frequency:
+   $$f_i = f_s - 2f_{IF}$$</p>
+</li>
+</ol>
+<p>Combining both injection modes gives the general image-frequency equation:</p>
+<p>$$f_i = f_s \pm 2f_{IF}$$</p>
+<p>where the $+$ sign applies to <strong>high-side injection</strong> and the $-$ sign applies to <strong>low-side injection</strong>. In either case, the desired signal and its image are separated by $2f_{IF}$, with the local oscillator sitting midway between them.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="680" height="220" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">Signal, Local Oscillator, and Image Frequency Relationship (High-Side Injection)</text>
+  <line x1="60" y1="150" x2="620" y2="150" class="axis" marker-end="url(#arrow)"/>
+  <text x="630" y="154" class="small">f</text>
+  <!-- f_s at 170, f_LO at 340, f_si at 510 -->
+  <line x1="170" y1="150" x2="170" y2="62" stroke="#2563eb" stroke-width="3"/>
+  <text x="170" y="52" text-anchor="middle" class="subtitle" fill="#2563eb">Desired Signal (f_s)</text>
+  <line x1="340" y1="150" x2="340" y2="52" stroke="#059669" stroke-width="3"/>
+  <text x="340" y="44" text-anchor="middle" class="subtitle" fill="#059669">Local Osc (f_LO)</text>
+  <line x1="510" y1="150" x2="510" y2="62" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+  <text x="510" y="52" text-anchor="middle" class="subtitle" fill="#dc2626">Image Signal (f_si)</text>
+  <!-- f_IF spans -->
+  <line x1="174" y1="105" x2="336" y2="105" stroke="#334155" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="255" y="98" text-anchor="middle" class="small">f_IF</text>
+  <line x1="344" y1="105" x2="506" y2="105" stroke="#334155" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="425" y="98" text-anchor="middle" class="small">f_IF</text>
+  <!-- 2 f_IF span -->
+  <line x1="174" y1="178" x2="506" y2="178" stroke="#7c3aed" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="340" y="198" text-anchor="middle" class="subtitle" fill="#7c3aed">f_si − f_s = 2 f_IF  (High-Side: f_si = f_s + 2 f_IF)</text>
+
+</svg><figcaption>Figure 10.8: Signal, Local Oscillator, and Image Frequency Relationship</figcaption></figure>
+<hr />
+<h3 id="tuned-circuit-bandwidth-and-front-end-preselection">Tuned-Circuit Bandwidth and Front-End Preselection</h3>
+<p>Because the IF amplifier cannot reject an image frequency once it has been converted to $f_{IF}$, the image <strong>must be attenuated before it reaches the mixer</strong>. This is the primary job of the RF preselector (antenna coupling circuit and tuned RF amplifier stages).</p>
+<p>Consider a tuned front-end circuit centered at $f_s = 20\text{ MHz}$ with a $-3\text{ dB}$ (half-power) bandwidth of $BW = 2\text{ MHz}$—spanning from $19\text{ MHz}$ to $21\text{ MHz}$. If the receiver uses $f_{IF} = 500\text{ kHz} = 0.5\text{ MHz}$ with high-side injection ($f_{LO} = 20.5\text{ MHz}$), the image frequency lies at $f_i = 21\text{ MHz}$. Because $21\text{ MHz}$ sits right on the upper $-3\text{ dB}$ edge of the RF passband, the tuned circuit does not adequately reject it; the image passes into the mixer and converts to $21 - 20.5 = 0.5\text{ MHz}$, interfering directly with the desired $20\text{ MHz}$ signal. Narrowing the front-end selectivity curve—for example, by cascading additional tuned RF amplifier stages—pushes the $-3\text{ dB}$ skirt inward so that $f_i$ falls deep in the stopband.</p>
+<hr />
+<h3 id="worked-examples-image-frequency-and-station-identification">Worked Examples: Image Frequency and Station Identification</h3>
+<h4 id="example-101-math_566-signal-with-math_567-if">Example 10.1: $20\text{ MHz}$ Signal with $500\text{ kHz}$ IF</h4>
+<p><strong>Problem:</strong> A receiver is designed to pick up a desired signal at $f_s = 20\text{ MHz}$. If the intermediate frequency is $f_{IF} = 500\text{ kHz}$, determine the image frequency.</p>
+<p><strong>Solution:</strong>
+Convert $f_{IF}$ to megahertz so all terms share consistent units:
+$$f_{IF} = 500\text{ kHz} = 0.5\text{ MHz}$$
+Applying the general image-frequency formula:
+$$f_i = f_s \pm 2f_{IF} = 20\text{ MHz} \pm 2(0.5\text{ MHz}) = 20 \pm 1\text{ MHz}$$
+- <strong>High-side injection</strong> ($f_{LO} = 20.5\text{ MHz}$):
+  $$f_i = 20 + 1 = \mathbf{21\text{ MHz}}$$
+- <strong>Low-side injection</strong> ($f_{LO} = 19.5\text{ MHz}$):
+  $$f_i = 20 - 1 = \mathbf{19\text{ MHz}}$$</p>
+<p>Thus, the image frequencies occur at <strong>$19\text{ MHz}$</strong> (low-side) and <strong>$21\text{ MHz}$</strong> (high-side).</p>
+<hr />
+<h4 id="example-102-math_575-if-and-math_576-image-interference">Example 10.2: $455\text{ kHz}$ IF and $1570\text{ kHz}$ Image Interference</h4>
+<p><strong>Problem:</strong> A superheterodyne receiver has an IF of $455\text{ kHz}$ and is experiencing image-channel interference at a frequency of $1570\text{ kHz}$. To what station frequency is the receiver tuned?</p>
+<p><strong>Solution:</strong>
+Rearranging $f_i = f_s \pm 2f_{IF}$ to solve for the desired signal $f_s$:
+$$f_s = f_i \mp 2f_{IF}$$
+Substituting $f_i = 1570\text{ kHz}$ and $f_{IF} = 455\text{ kHz}$:
+$$f_s = 1570\text{ kHz} \mp 2(455\text{ kHz}) = 1570\text{ kHz} \mp 910\text{ kHz}$$
+This yields two algebraic candidates:
+- $f_s = 1570 - 910 = \mathbf{660\text{ kHz}}$
+- $f_s = 1570 + 910 = 2480\text{ kHz}$</p>
+<p>Because $f_{IF} = 455\text{ kHz}$ identifies this as a standard <strong>AM broadcast receiver</strong>, its tuning range is $535\text{ kHz}$ to $1605\text{ kHz}$. Since $2480\text{ kHz}$ lies outside the AM broadcast band, the receiver must be tuned to <strong>$660\text{ kHz}$</strong>.</p>
+<hr />
+<h3 id="standard-intermediate-frequencies">Standard Intermediate Frequencies</h3>
+<p>Different radio services standardize on specific intermediate frequencies to balance image rejection, adjacent-channel selectivity, and component availability. Table 10.1 lists the standard IF values commonly encountered in practice and on licensure examinations.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">System / Application</th>
+<th style="text-align: left;">Standard Intermediate Frequency ($f_{IF}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AM Broadcast</strong></td>
+<td style="text-align: left;">$455\text{ kHz}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AM Broadcast (automobiles)</strong></td>
+<td style="text-align: left;">$262.5\text{ kHz}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FM Broadcast</strong></td>
+<td style="text-align: left;">$10.7\text{ MHz}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FM Two-Way Radios</strong></td>
+<td style="text-align: left;">$21.4\text{ MHz}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Television Picture IF</strong></td>
+<td style="text-align: left;">$41.25\text{ MHz}$ (or $45.75\text{ MHz}$)*</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Television Sound IF</strong></td>
+<td style="text-align: left;">$45.75\text{ MHz}$ (or $41.25\text{ MHz}$)*</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Radar Rx / Tx</strong></td>
+<td style="text-align: left;">$30\text{ MHz}$ or $60\text{ MHz}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Satellite Receiver</strong></td>
+<td style="text-align: left;">$70\text{ MHz}$</td>
+</tr>
+</tbody>
+</table>
+<p><em>*Note: In NTSC television receivers, the picture carrier IF is $45.75\text{ MHz}$ and the sound carrier IF is $41.25\text{ MHz}$ (separated by $4.5\text{ MHz}$); memorize the exact pair for your course reference.</em></p>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note
+Board exam problems frequently state only the <strong>application</strong> (e.g., <em>"An AM broadcast receiver..."</em> or <em>"An FM broadcast receiver..."</em>) without explicitly giving $f_{IF}$. Commit Table 10.1—especially <strong>$455\text{ kHz}$ for AM</strong> and <strong>$10.7\text{ MHz}$ for FM</strong>—to memory so you can supply the missing constant immediately.</p>
+</div>
+<hr />
+<h3 id="image-frequency-rejection-ratio-math_608">Image Frequency Rejection Ratio ($IFRR$)</h3>
+<p>The ability of a receiver's front-end tuned circuits to suppress the image frequency relative to the desired signal is quantified by the <strong>Image Frequency Rejection Ratio ($\text{IFRR}$)</strong>, defined as the <strong>ratio of the gain at the signal frequency to the gain at the image frequency</strong>.</p>
+<p>For a single parallel-tuned RF circuit with loaded quality factor $Q$:</p>
+<p>$$\text{IFRR} = \sqrt{1 + Q^2 \rho^2}$$</p>
+<p>Expressed in decibels:</p>
+<p>$$\text{IFRR}_{\text{dB}} = 20 \log_{10}(\text{IFRR}) = 20 \log_{10}\sqrt{1 + Q^2 \rho^2}$$</p>
+<p>where the fractional detuning factor $\rho$ (rho) is given by:</p>
+<p>$$\rho = \frac{f_i}{f_s} - \frac{f_s}{f_i}$$</p>
+<p>If the front end contains $n$ identical, uncoupled tuned circuits prior to the mixer, the overall rejection ratio is the product of the individual stage ratios: $\text{IFRR}_{\text{total}} = (\sqrt{1 + Q^2 \rho^2})^n$, or $n \times 20\log_{10}\sqrt{1 + Q^2 \rho^2}$ in decibels.</p>
+<div class="callout callout-tip">
+<p><span class="callout-badge tip">Instructor Note</span> Instructor Note
+To remember the order of terms in $\rho = \dfrac{f_i}{f_s} - \dfrac{f_s}{f_i}$, use the <strong>"easy" ($i\text{–}s\text{–}s\text{–}i$) mnemonic</strong>: reading top-to-bottom across the two fractions gives $i, s, s, i$ — <em>"easy!"</em></p>
+</div>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">Effect of Tuned-Circuit Selectivity (Q) and IF on Image Rejection</text>
+  <line x1="70" y1="170" x2="570" y2="170" class="axis" marker-end="url(#arrow)"/>
+  <line x1="70" y1="170" x2="70" y2="48" class="axis" marker-end="url(#arrow)"/>
+  <text x="64" y="54" text-anchor="end" class="small">Gain</text>
+  <text x="580" y="174" class="small">f</text>
+  <!-- Desired peak at 210, image at 450 -->
+  <line x1="210" y1="55" x2="210" y2="170" class="dashed"/>
+  <text x="210" y="186" text-anchor="middle" class="small" fill="#2563eb">f_s (Desired)</text>
+  <line x1="450" y1="55" x2="450" y2="170" class="dashed"/>
+  <text x="450" y="186" text-anchor="middle" class="small" fill="#dc2626">f_si (Image = f_s + 2 f_IF)</text>
+  <!-- Low Q (broad) -->
+  <path d="M 90 168 Q 160 155 210 65 Q 265 130 450 148 L 540 162" class="red" stroke-dasharray="5,3"/>
+  <text x="395" y="132" class="small" fill="#dc2626">Low Q (Poor IFRR)</text>
+  <!-- High Q (sharp) -->
+  <path d="M 120 170 Q 190 165 210 65 Q 230 165 300 170 L 540 170" class="blue"/>
+  <text x="165" y="135" text-anchor="end" class="small" fill="#2563eb">High Q (High IFRR)</text>
+
+</svg><figcaption>Figure 10.9: Effect of Tuned-Circuit Selectivity (Q) and IF on Image Rejection</figcaption></figure>
+<hr />
+<h4 id="example-103-ifrr-at-math_618-vs-math_619">Example 10.3: IFRR at $1000\text{ kHz}$ vs. $25\text{ MHz}$</h4>
+<p><strong>Problem:</strong> In a broadcast superheterodyne receiver having no RF amplifier, the loaded $Q$ of the antenna coupling circuit (at the input to the mixer) is $100$. If the intermediate frequency is $455\text{ kHz}$, calculate:
+- <strong>(a)</strong> the image frequency and its rejection ratio at $1000\text{ kHz}$
+- <strong>(b)</strong> the image frequency and its rejection ratio at $25\text{ MHz}$</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Part (a): $f_s = 1000\text{ kHz}$, $Q = 100$, $f_{IF} = 455\text{ kHz}$</strong>
+1. <strong>Image frequency:</strong>
+   $$f_i = f_s \pm 2f_{IF} = 1000\text{ kHz} \pm 2(455\text{ kHz}) = 1910\text{ kHz} \text{ or } 90\text{ kHz}$$
+   Using standard high-side injection, $f_i = \mathbf{1910\text{ kHz}}$.</p>
+<ol start="2">
+<li>
+<p><strong>Detuning factor $\rho$:</strong>
+   $$\rho = \frac{f_i}{f_s} - \frac{f_s}{f_i} = \frac{1910}{1000} - \frac{1000}{1910} = 1.91 - 0.5236 \approx \mathbf{1.39}$$</p>
+</li>
+<li>
+<p><strong>IFRR in decibels:</strong>
+   $$\text{IFRR}_{\text{dB}} = 20 \log_{10}\sqrt{1 + Q^2 \rho^2} = 20 \log_{10}\sqrt{1 + (100)^2 (1.39)^2} = 20 \log_{10}(139.00) = \mathbf{42.86\text{ dB}}$$</p>
+</li>
+</ol>
+<hr />
+<p><strong>Part (b): $f_s = 25\text{ MHz}$, $Q = 100$, $f_{IF} = 455\text{ kHz} = 0.455\text{ MHz}$</strong>
+1. <strong>Image frequency:</strong>
+   $$f_i = 25\text{ MHz} \pm 2(0.455\text{ MHz}) = 25.910\text{ MHz} \text{ or } 24.09\text{ MHz}$$
+   Using high-side injection, $f_i = \mathbf{25.91\text{ MHz}}$.</p>
+<ol start="2">
+<li>
+<p><strong>Detuning factor $\rho$:</strong>
+   $$\rho = \frac{25.91}{25} - \frac{25}{25.91} = 1.0364 - 0.9649 \approx \mathbf{0.07}$$</p>
+</li>
+<li>
+<p><strong>IFRR in decibels:</strong>
+   $$\text{IFRR}_{\text{dB}} = 20 \log_{10}\sqrt{1 + (100)^2 (0.07)^2} = 20 \log_{10}\sqrt{1 + 49} = 20 \log_{10}(7.071) = \mathbf{16.99\text{ dB}}$$</p>
+</li>
+</ol>
+<p><strong>Comparison:</strong> At $1000\text{ kHz}$, a $455\text{ kHz}$ IF places the image nearly twice as high as the desired signal ($\rho = 1.39$), achieving a strong $42.86\text{ dB}$ rejection even without an RF amplifier. At $25\text{ MHz}$, however, $455\text{ kHz}$ is tiny compared to $f_s$, so $f_i$ sits very close to $f_s$ ($\rho = 0.07$) and rejection collapses to just $16.99\text{ dB}$.</p>
+<hr />
+<h3 id="selection-of-if-and-remedies-for-image-interference">Selection of IF and Remedies for Image Interference</h3>
+<p>Choosing the intermediate frequency involves a fundamental engineering trade-off:
+- <strong>If the IF is too low:</strong> The image frequency $f_s \pm 2f_{IF}$ lies very close to $f_s$, resulting in <strong>poor image rejection</strong> (even though the IF circuitry itself is simple and easy to build).
+- <strong>If the IF is too high:</strong> Image rejection improves, but achieving narrow adjacent-channel selectivity at high frequencies becomes difficult, requiring <strong>complex circuitry</strong> (and if the IF falls inside the RF tuning band, direct IF feedthrough occurs).</p>
+<div class="callout callout-imp">
+<p><span class="callout-badge imp">Important</span> Remedies for Image-Channel Interference
+1. <strong>Choose a medium value of IF</strong> suited to the operating frequency band (or use dual-conversion superheterodyne design: a high first IF for image rejection, followed by a low second IF for sharp adjacent-channel selectivity).
+2. <strong>Improve the front-end selectivity</strong> of the receiver by adding or cascading tuned RF preselector amplifier stages ahead of the mixer.</p>
+</div>
+<hr />
+<h3 id="double-spotting">Double Spotting</h3>
+<p><strong>Double spotting</strong> occurs when a receiver picks up the <strong>same station at two nearby points on the tuning dial</strong>. It is caused by poor front-end selectivity or inadequate image-frequency rejection.</p>
+<p>When the receiver is tuned to the desired station's actual frequency $f_s$, the local oscillator is at $f_{LO} = f_s + f_{IF}$ (assuming high-side injection) and the station is heard normally. However, if the user tunes the dial down to $f_{\text{dial}} = f_s - 2f_{IF}$, the local oscillator shifts to $f_{LO}&#x27; = (f_s - 2f_{IF}) + f_{IF} = f_s - f_{IF}$. The strong station at $f_s$ now acts as the <strong>image</strong> of $f_{\text{dial}}$: if the front end fails to reject $f_s$, it mixes with $f_{LO}&#x27;$ to produce $f_s - (f_s - f_{IF}) = f_{IF}$, causing the same broadcast to appear a second time on the dial.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 175" width="640" height="175" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">Double Spotting on Receiver Tuning Dial</text>
+  <rect x="60" y="55" width="520" height="50" class="box"/>
+  <line x1="90" y1="80" x2="550" y2="80" class="axis"/>
+  <circle cx="195" cy="80" r="6" fill="#2563eb"/>
+  <text x="195" y="128" text-anchor="middle" class="subtitle" fill="#2563eb">True Dial Position (f_s)</text>
+  <circle cx="435" cy="80" r="6" fill="#dc2626"/>
+  <text x="435" y="128" text-anchor="middle" class="subtitle" fill="#dc2626">False Image Position (f_s − 2 f_IF)</text>
+  <line x1="203" y1="80" x2="427" y2="80" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="315" y="72" text-anchor="middle" class="small" fill="#7c3aed">Same station heard twice (2 f_IF apart)</text>
+
+</svg><figcaption>Figure 10.14: Double Spotting on Receiver Tuning Dial</figcaption></figure>
+<hr />
+<h2 id="106-receiver-sections-control-circuits-fm-ssb-receivers">10.6 Receiver Sections, Control Circuits, FM &amp; SSB Receivers</h2>
+<p>Following frequency conversion in the mixer, the signal enters the back half of the superheterodyne receiver, where it is amplified, stabilized by control loops, demodulated, and delivered to the listener.</p>
+<h3 id="the-if-section">The IF Section</h3>
+<p>The <strong>IF section</strong> (often called the <strong>IF strip</strong>) consists of a series of cascaded IF amplifiers and fixed-tuned bandpass filters. Because every received station is translated to the same fixed intermediate frequency, the IF strip can be permanently optimized for maximum gain and selectivity:
+- <strong>Primary Gain Stage:</strong> Most of the receiver's total gain is achieved in the IF section, amplifying the down-converted signal significantly (up to $10^6$ in voltage gain).
+- <strong>Primary Selectivity Stage:</strong> The IF bandpass filters reject adjacent-channel signals and interference; the overall IF bandwidth is matched to the bandwidth of the desired modulated signal (e.g., $\approx 10\text{ kHz}$ for AM broadcast, $\approx 200\text{ kHz}$ for wideband FM).</p>
+<h3 id="detector-and-am-diode-envelope-detection">Detector and AM Diode Envelope Detection</h3>
+<p>The <strong>detector</strong> (demodulator) converts the amplified IF signal back into the original baseband source of information. In standard AM receivers, this is accomplished by an <strong>AM diode envelope detector</strong>.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">AM Diode Envelope Detector Circuit</text>
+  <line x1="70" y1="90" x2="160" y2="90" stroke="#334155" stroke-width="1.8"/>
+  <text x="64" y="94" text-anchor="end" class="small">IF Input</text>
+  <!-- Diode -->
+  <polygon points="160,76 160,104 188,90" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="188" y1="74" x2="188" y2="106" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="188" y1="90" x2="360" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- C_f -->
+  <line x1="235" y1="90" x2="235" y2="115" stroke="#334155" stroke-width="1.6"/>
+  <line x1="220" y1="115" x2="250" y2="115" stroke="#059669" stroke-width="2"/>
+  <line x1="220" y1="123" x2="250" y2="123" stroke="#059669" stroke-width="2"/>
+  <line x1="235" y1="123" x2="235" y2="160" stroke="#334155" stroke-width="1.6"/>
+  <text x="256" y="123" class="small">C</text>
+  <!-- R_L -->
+  <line x1="305" y1="90" x2="305" y2="106" stroke="#334155" stroke-width="1.6"/>
+  <rect x="297" y="106" width="16" height="36" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="305" y1="142" x2="305" y2="160" stroke="#334155" stroke-width="1.6"/>
+  <text x="322" y="128" class="small">R_L</text>
+  <line x1="110" y1="160" x2="340" y2="160" stroke="#334155" stroke-width="1.8"/>
+  <text x="370" y="94" class="small">Audio Envelope Out</text>
+  <!-- Small envelope icon -->
+  <path d="M 485 95 Q 520 55 555 95 Q 580 120 605 95" class="green"/>
+  <text x="545" y="140" text-anchor="middle" class="small">RC filter removes RF/IF</text>
+
+</svg><figcaption>Figure 10.11: AM Diode Envelope Detector Circuit</figcaption></figure>
+<p>In the diode envelope detector:
+1. <strong>Rectification:</strong> The diode conducts only on the positive half-cycles of the modulated IF carrier, stripping away the negative half-cycles.
+2. <strong>Envelope Filtering:</strong> A parallel $RC$ low-pass network ($R_L$ and $C$) charges to the peak of each positive IF cycle and discharges slowly between peaks. The capacitor $C$ bypasses the high-frequency IF carrier ripple to ground while allowing the slower modulating audio envelope to appear across $R_L$.
+3. <strong>DC Blocking:</strong> A coupling capacitor removes the residual DC carrier level, passing only the recovered AC audio signal to the volume control and audio section.</p>
+<h3 id="audio-section">Audio Section</h3>
+<p>The <strong>audio section</strong> comprises several cascaded audio-frequency (AF) voltage and power amplifiers. Its purpose is to boost the low-level baseband signal from the detector to a power level sufficient to drive a loudspeaker or earphones without distortion.</p>
+<hr />
+<h3 id="receiver-control-circuits">Receiver Control Circuits</h3>
+<p>Modern superheterodyne receivers incorporate five key auxiliary control and monitoring circuits to maintain stable, quiet, and user-friendly operation:</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 225" width="680" height="225" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">Receiver Control Circuits: AGC, AFC, and Squelch</text>
+  <!-- AGC -->
+  <g transform="translate(20,45)">
+    <rect x="0" y="0" width="200" height="160" class="box"/>
+    <text x="100" y="20" text-anchor="middle" class="subtitle">AGC (Auto Gain Control)</text>
+    <text x="100" y="42" text-anchor="middle" class="small">Maintains constant output</text>
+    <text x="100" y="56" text-anchor="middle" class="small">despite fading input</text>
+    <line x1="25" y1="135" x2="175" y2="135" class="axis"/>
+    <line x1="25" y1="135" x2="25" y2="75" class="axis"/>
+    <path d="M 25 135 L 70 90 L 165 86" class="blue"/>
+    <text x="100" y="150" text-anchor="middle" class="small">Delayed / Flat AGC</text>
+  </g>
+  <!-- AFC -->
+  <g transform="translate(240,45)">
+    <rect x="0" y="0" width="200" height="160" class="box"/>
+    <text x="100" y="20" text-anchor="middle" class="subtitle">AFC (Auto Freq Control)</text>
+    <text x="100" y="42" text-anchor="middle" class="small">Corrects LO frequency drift</text>
+    <rect x="25" y="70" width="60" height="32" class="accent-box"/>
+    <text x="55" y="90" text-anchor="middle" class="small">Discrim.</text>
+    <line x1="85" y1="86" x2="115" y2="86" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="118" y="70" width="60" height="32" class="green-box"/>
+    <text x="148" y="90" text-anchor="middle" class="small">Varactor</text>
+    <text x="100" y="130" text-anchor="middle" class="small">DC error tunes LO back</text>
+    <text x="100" y="145" text-anchor="middle" class="small">to center IF (10.7 MHz)</text>
+  </g>
+  <!-- Squelch -->
+  <g transform="translate(460,45)">
+    <rect x="0" y="0" width="200" height="160" class="box"/>
+    <text x="100" y="20" text-anchor="middle" class="subtitle">Squelch (Muting)</text>
+    <text x="100" y="42" text-anchor="middle" class="small">Mutes audio speaker when</text>
+    <text x="100" y="56" text-anchor="middle" class="small">no carrier is present</text>
+    <rect x="30" y="75" width="140" height="36" class="amber-box"/>
+    <text x="100" y="97" text-anchor="middle" class="small">Audio Gate (Off if noise)</text>
+    <text x="100" y="136" text-anchor="middle" class="small">Eliminates inter-station hiss</text>
+  </g>
+
+</svg><figcaption>Figure 10.10: Receiver Control Circuits — AGC, AFC, and Squelch</figcaption></figure>
+<ol>
+<li>
+<p><strong>Automatic Gain Control (AGC) / Automatic Volume Control (AVC):</strong>
+   AGC limits unwanted variations in the receiver's audio output caused by fluctuations in received signal strength (such as atmospheric fading or moving toward/away from a transmitter). A DC voltage proportional to the average IF carrier level is extracted from the detector, low-pass filtered, and fed back to adjust the gain of the IF (and sometimes RF) amplifiers—keeping the average output amplitude nearly constant.
+   - <strong>Reverse AGC:</strong> Increases negative bias (or decreases collector/drain current) as signal strength rises, moving the transistor toward cutoff to reduce gain.
+   - <strong>Forward AGC:</strong> Increases bias and collector current as signal strength rises, pushing the transistor toward saturation where its transconductance and gain drop.</p>
+</li>
+<li>
+<p><strong>Automatic Frequency Control (AFC):</strong>
+   AFC senses the frequency difference between the actual local oscillator frequency and the desired tuning frequency, producing a DC control voltage proportional to that error. This voltage is fed back to a voltage-controlled tuning element (such as a varactor diode) in the local oscillator to pull $f_{LO}$ back onto frequency and prevent oscillator drift.</p>
+</li>
+<li>
+<p><strong>Squelch Circuit:</strong>
+   A receiver's sensitivity—and therefore its internal noise gain—is <strong>maximum when no signal is being received</strong>, such as when tuning across empty space between stations (e.g., between $90.7\text{ MHz}$ and $91.5\text{ MHz}$). Without suppression, this produces loud, irritating static ("rushing" noise). The <strong>squelch circuit</strong> monitors the IF carrier or noise level and <strong>quiets (mutes) the audio output in the absence of a received signal</strong> exceeding a preset threshold.</p>
+</li>
+<li>
+<p><strong>Blanking Circuit (Noise Blanker):</strong>
+   A blanking circuit detects the occurrence of high-amplitude, short-duration impulse noise spikes (such as automotive ignition or switching transients) and momentarily <strong>mutes the receiver by shutting off a portion of the signal path</strong> for the brief duration of the pulse.</p>
+</li>
+<li>
+<p><strong>S-Meter (Signal-Strength Meter):</strong>
+   An <strong>S-meter</strong> is a calibrated meter (typically driven by the AGC control voltage) designed to indicate relative <strong>signal strength</strong> for comparison, to aid in fine-tuning the receiver to peak carrier strength, and to assist in aiming directional antennas.</p>
+</li>
+</ol>
+<hr />
+<h3 id="superheterodyne-fm-receiver-armildas">Superheterodyne FM Receiver (<code>ARMILDAS</code>)</h3>
+<p>While an AM superheterodyne receiver follows the <code>ARMIDAS</code> architecture (<strong>A</strong>ntenna, <strong>R</strong>F amp, <strong>M</strong>ixer/LO, <strong>I</strong>F amp, <strong>D</strong>etector, <strong>A</strong>udio amp, <strong>S</strong>peaker), an <strong>FM superheterodyne receiver</strong> adds a <strong>Limiter</strong> stage before the detector (called a <strong>Discriminator</strong>), forming the <strong><code>ARMILDAS</code></strong> architecture.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 235" width="740" height="235" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="370" y="24" text-anchor="middle" class="title">FM Superheterodyne Receiver Block Diagram (ARMILDAS)</text>
+  <!-- Antenna -->
+  <line x1="25" y1="52" x2="25" y2="95" stroke="#334155" stroke-width="2"/>
+  <line x1="15" y1="52" x2="25" y2="66" stroke="#334155" stroke-width="2"/>
+  <line x1="35" y1="52" x2="25" y2="66" stroke="#334155" stroke-width="2"/>
+  <line x1="25" y1="95" x2="48" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- RF -->
+  <rect x="54" y="68" width="72" height="54" class="accent-box"/>
+  <text x="90" y="93" text-anchor="middle" class="subtitle">RF Amp</text>
+  <text x="90" y="108" text-anchor="middle" class="small">(88–108)</text>
+  <line x1="126" y1="95" x2="146" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Mixer -->
+  <rect x="152" y="68" width="68" height="54" class="box"/>
+  <text x="186" y="99" text-anchor="middle" class="subtitle">Mixer</text>
+  <line x1="220" y1="95" x2="240" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- LO -->
+  <rect x="152" y="155" width="68" height="44" class="box"/>
+  <text x="186" y="181" text-anchor="middle" class="small">LO (f_LO)</text>
+  <line x1="186" y1="155" x2="186" y2="128" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- IF -->
+  <rect x="246" y="68" width="78" height="54" class="accent-box"/>
+  <text x="285" y="93" text-anchor="middle" class="subtitle">IF Amp</text>
+  <text x="285" y="108" text-anchor="middle" class="small">(10.7 MHz)</text>
+  <line x1="324" y1="95" x2="344" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Limiter -->
+  <rect x="350" y="68" width="72" height="54" class="green-box"/>
+  <text x="386" y="93" text-anchor="middle" class="subtitle">Limiter</text>
+  <text x="386" y="108" text-anchor="middle" class="small">(Clips AM)</text>
+  <line x1="422" y1="95" x2="442" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Discriminator -->
+  <rect x="448" y="68" width="90" height="54" class="green-box"/>
+  <text x="493" y="93" text-anchor="middle" class="subtitle">Discrim.</text>
+  <text x="493" y="108" text-anchor="middle" class="small">(FM Demod)</text>
+  <line x1="538" y1="95" x2="558" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- De-emphasis + Audio -->
+  <rect x="564" y="68" width="95" height="54" class="amber-box"/>
+  <text x="611" y="93" text-anchor="middle" class="subtitle">De-emph.</text>
+  <text x="611" y="108" text-anchor="middle" class="small">&amp; Audio Amp</text>
+  <line x1="659" y1="95" x2="682" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <polygon points="688,82 700,82 714,70 714,120 700,108 688,108" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+  <!-- AFC -->
+  <polyline points="493,122 493,177 226,177" stroke="#dc2626" stroke-width="1.4" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="360" y="193" text-anchor="middle" class="small" fill="#dc2626">AFC Feedback to Local Oscillator</text>
+
+</svg><figcaption>Figure 10.12: FM Superheterodyne Receiver Block Diagram (ARMILDAS)</figcaption></figure>
+<p>Tracing the signal and waveforms stage by stage:
+1. <strong>Antenna &amp; RF Amplifier:</strong> Captures the weak FM wave (constant amplitude, varying frequency) and amplifies it while providing initial front-end selectivity.
+2. <strong>Mixer &amp; Local Oscillator:</strong> Gang-tuned with the RF amplifier, the LO down-converts the FM signal to the standard <strong>$10.7\text{ MHz}$ IF</strong> while preserving its frequency deviations.
+3. <strong>IF Amplifier:</strong> Provides the bulk of the receiver's gain and adjacent-channel selectivity. By the output of the IF strip, the FM wave has large amplitude, though it may still carry unwanted amplitude variations from noise or fading.
+4. <strong>Limiter:</strong> A circuit unique to FM receivers that <strong>eliminates any amplitude variations on the received signal before demodulation</strong>. By symmetrically clipping the IF waveform to a constant peak-to-peak level, the limiter strips away AM noise while leaving the zero-crossings (and thus the frequency modulation) intact.
+5. <strong>Discriminator (FM Detector):</strong> A circuit designed to <strong>respond to frequency-shift variations</strong> and extract the baseband audio-frequency component from the constant-amplitude IF signal.
+6. <strong>Audio Amplifier &amp; Speaker:</strong> Amplifies the recovered baseband audio and converts it into sound.</p>
+<hr />
+<h3 id="basic-ssb-receiver-and-transceiver">Basic SSB Receiver and Transceiver</h3>
+<p>Single-Sideband (SSB) communication suppresses the carrier at the transmitter using a balanced modulator and removes one sideband with a sharp crystal or mechanical filter. Because no carrier is transmitted, a standard AM diode envelope detector cannot demodulate an SSB signal without severe distortion.</p>
+<figure class="tb-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="350" y="24" text-anchor="middle" class="title">Basic Single-Sideband (SSB) Superheterodyne Receiver</text>
+  <rect x="40" y="65" width="85" height="50" class="accent-box"/>
+  <text x="82" y="94" text-anchor="middle" class="subtitle">RF Amp</text>
+  <line x1="125" y1="90" x2="155" y2="90" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="160" y="65" width="85" height="50" class="box"/>
+  <text x="202" y="94" text-anchor="middle" class="subtitle">Mixer 1</text>
+  <line x1="245" y1="90" x2="275" y2="90" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="280" y="65" width="90" height="50" class="accent-box"/>
+  <text x="325" y="90" text-anchor="middle" class="subtitle">IF Amp</text>
+  <text x="325" y="106" text-anchor="middle" class="small">(Filter)</text>
+  <line x1="370" y1="90" x2="400" y2="90" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="405" y="65" width="105" height="50" class="green-box"/>
+  <text x="457" y="88" text-anchor="middle" class="subtitle">Product</text>
+  <text x="457" y="104" text-anchor="middle" class="subtitle">Detector</text>
+  <line x1="510" y1="90" x2="540" y2="90" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="545" y="65" width="85" height="50" class="amber-box"/>
+  <text x="587" y="94" text-anchor="middle" class="subtitle">Audio Amp</text>
+  <line x1="630" y1="90" x2="655" y2="90" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <polygon points="660,78 670,78 682,66 682,114 670,102 660,102" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+  <!-- LO & BFO -->
+  <rect x="160" y="145" width="85" height="40" class="box"/>
+  <text x="202" y="169" text-anchor="middle" class="small">LO (Tunable)</text>
+  <line x1="202" y1="145" x2="202" y2="122" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="405" y="145" width="105" height="40" class="box"/>
+  <text x="457" y="164" text-anchor="middle" class="small">BFO (Reinserts</text>
+  <text x="457" y="177" text-anchor="middle" class="small">Carrier f_IF)</text>
+  <line x1="457" y1="145" x2="457" y2="122" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+</svg><figcaption>Figure 10.13: Basic Single-Sideband (SSB) Superheterodyne Receiver</figcaption></figure>
+<p>A <strong>basic SSB receiver</strong> modifies the superheterodyne architecture in two essential ways:
+1. <strong>Carrier Reinsertion Oscillator (CRO / BFO):</strong> Injects a locally generated carrier at the exact IF frequency into the detector (a <strong>product detector</strong>) to replace the suppressed carrier and enable coherent demodulation back to baseband audio.
+2. <strong>AFC Circuits:</strong> Because even a small frequency offset (a few tens of hertz) between the suppressed carrier and the reinserted carrier shifts the pitch of recovered speech, tight <strong>AFC</strong> is applied to stabilize the local oscillator.</p>
+<p>In practical two-way communications, the SSB receiver and transmitter are combined into an <strong>SSB Transceiver</strong> that shares expensive components—most notably the <strong>crystal filter</strong> and <strong>local oscillators (<code>LO 1</code>, <code>LO 2</code>, <code>LO 3</code>)</strong>—via <code>RX</code>/<code>TX</code> switching:
+- <strong>Receive (<code>RX</code>) Path:</strong> Antenna $\rightarrow$ <code>RX</code>/<code>TX</code> switch $\rightarrow$ RF amplifier $\rightarrow$ First mixer (<code>LO 3</code>) $\rightarrow$ Second mixer (<code>LO 2</code>) $\rightarrow$ <code>RX</code> switch $\rightarrow$ <strong>Crystal filter</strong> $\rightarrow$ <code>RX</code> switch $\rightarrow$ Cascaded IF amplifiers $\rightarrow$ Product detector (<code>LO 1</code>) $\rightarrow$ Audio amplifier $\rightarrow$ Speaker.
+- <strong>Transmit (<code>TX</code>) Path:</strong> Microphone $\rightarrow$ Audio amplifier $\rightarrow$ Balanced modulator (<code>LO 1</code>) $\rightarrow$ <code>TX</code> switch $\rightarrow$ <strong>Crystal filter</strong> $\rightarrow$ <code>TX</code> switch $\rightarrow$ Amplifier $\rightarrow$ First TX mixer (<code>LO 2</code>) $\rightarrow$ Second TX mixer (<code>LO 3</code>) $\rightarrow$ Driver $\rightarrow$ Linear power amplifier $\rightarrow$ <code>RX</code>/<code>TX</code> switch $\rightarrow$ Antenna.</p>
+<hr />
+<h3 id="seatwork-module-10-practice-problems">Seatwork: Module 10 Practice Problems</h3>
+<p>Solve the following problems completely. Show all substitutions and state the assumed standard intermediate frequency where applicable.</p>
+<ol>
+<li>The local FM stereo rock station is at $96.5\text{ MHz}$. What must be the local oscillator frequency?</li>
+<li>A superheterodyne receiver is tuned to $2738\text{ kHz}$. The IF is $475\text{ kHz}$. What is the image frequency?</li>
+<li>What might cause a $120\text{ MHz}$ aircraft transmission to be received on an FM broadcast band receiver with a $10.7\text{ MHz}$ IF?</li>
+<li>An AM receiver is tuned to a broadcast station at $600\text{ kHz}$. Calculate the image rejection ratio in $\text{dB}$ if the input filter consists of one tuned circuit with a $Q$ of $60$. <em>(ECE Board Exam, Nov 2004)</em></li>
+<li>A receiver has two uncoupled tuned circuits before the mixer, each with a $Q$ of $75$. The signal frequency is $100.1\text{ MHz}$. The IF is $10.7\text{ MHz}$. The local oscillator uses high-side injection. Calculate the image rejection ratio in $\text{dB}$. <em>(ECE Board Exam, Nov 2004)</em></li>
+</ol>
+<h4 id="answers-key-steps">Answers &amp; Key Steps</h4>
+<ol>
+<li>Using $f_{IF} = 10.7\text{ MHz}$ (FM broadcast) and high-side injection: $f_{LO} = 96.5 + 10.7 = \mathbf{107.2\text{ MHz}}$ (or $85.8\text{ MHz}$ for low-side injection).</li>
+<li>$f_i = 2738 \pm 2(475) = \mathbf{3688\text{ kHz}}$ (high-side) or $\mathbf{1788\text{ kHz}}$ (low-side).</li>
+<li><strong>Image-channel interference</strong> due to poor front-end selectivity. With $f_{IF} = 10.7\text{ MHz}$ and high-side injection, $120\text{ MHz}$ is the image of $f_s = 120 - 2(10.7) = \mathbf{98.6\text{ MHz}}$ ($f_{LO} = 109.3\text{ MHz}$). When tuned to $98.6\text{ MHz}$, the $120\text{ MHz}$ aircraft signal reaches the mixer and mixes with $109.3\text{ MHz}$ to produce $10.7\text{ MHz}$.</li>
+<li>With $f_{IF} = 455\text{ kHz}$ and high-side injection: $f_i = 600 + 2(455) = 1510\text{ kHz}$; $\rho = \frac{1510}{600} - \frac{600}{1510} = 2.119$; $\text{IFRR}_{\text{dB}} = 20\log_{10}\sqrt{1 + 60^2(2.119)^2} = \mathbf{42.09\text{ dB}}$.</li>
+<li>$f_i = 100.1 + 2(10.7) = 121.5\text{ MHz}$; $\rho = \frac{121.5}{100.1} - \frac{100.1}{121.5} = 0.3899$. For one circuit: $\text{IFRR}_{1,\text{dB}} = 20\log_{10}\sqrt{1 + 75^2(0.3899)^2} = 29.33\text{ dB}$. For two uncoupled circuits: $\text{IFRR}_{\text{total, dB}} = 2 \times 29.33\text{ dB} = \mathbf{58.65\text{ dB}}$.</li>
+</ol>
+<hr />
+<hr />
+<h2 id="107-master-formula-sheet-quick-reference">10.7 Master Formula Sheet &amp; Quick Reference</h2>
+<h3 id="1071-ce-vdb-amplifier-tuned-circuit-formulas">10.7.1 CE-VDB Amplifier &amp; Tuned-Circuit Formulas</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>VDB Stiffness Condition</strong></td>
+<td style="text-align: left;">$\beta R_E \ge 10 R_2$</td>
+<td style="text-align: left;">Ensures $V_B \approx V_{CC} \dfrac{R_2}{R_1 + R_2}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dynamic Emitter Resistance</strong></td>
+<td style="text-align: left;">$r&#x27;_e \approx \dfrac{26\text{ mV}}{I_E}$</td>
+<td style="text-align: left;">Room-temperature small-signal resistance</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Midband AC Voltage Gain</strong></td>
+<td style="text-align: left;">$A_V \approx \dfrac{R_C \parallel R_L}{r&#x27;_e}$</td>
+<td style="text-align: left;">With emitter bypass capacitor $C_E$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Resonant Frequency</strong></td>
+<td style="text-align: left;">$f_R = \dfrac{1}{2\pi\sqrt{LC}}$</td>
+<td style="text-align: left;">LC tank resonance</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Quality Factor</strong></td>
+<td style="text-align: left;">$Q = \dfrac{X_L}{R} = \dfrac{2\pi f_R L}{R} = \dfrac{f_R}{BW}$</td>
+<td style="text-align: left;">Higher $Q \implies$ narrower $BW$, sharper selectivity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3-dB Bandwidth &amp; Cutoffs</strong></td>
+<td style="text-align: left;">$BW = \dfrac{f_R}{Q}, \quad f_{\text{LSF}} = f_R - \dfrac{BW}{2}, \quad f_{\text{USF}} = f_R + \dfrac{BW}{2}$</td>
+<td style="text-align: left;">Upper/Lower side frequencies</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1072-receiver-performance-parameters-sss-band-fin">10.7.2 Receiver Performance Parameters (<code>SSS-BAND-FIN</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Shape Factor</strong></td>
+<td style="text-align: left;">$SF = \dfrac{BW_{-60\text{ dB}}}{BW_{-3\text{ dB}}}$ (or $\dfrac{BW_{-60\text{ dB}}}{BW_{-6\text{ dB}}}$)</td>
+<td style="text-align: left;">Ideal $SF = 1.0$; typical $\approx 2\text{–}4$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bandwidth Improvement</strong></td>
+<td style="text-align: left;">$BI = \dfrac{BW_{RF}}{BW_{IF}}$</td>
+<td style="text-align: left;">Ratio of RF passband to narrower IF passband</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Noise Figure Improvement</strong></td>
+<td style="text-align: left;">$NFI_{\text{dB}} = 10\log_{10}\!\left(\dfrac{BW_{RF}}{BW_{IF}}\right)$</td>
+<td style="text-align: left;">Noise reduction from IF narrowing</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dynamic Range</strong></td>
+<td style="text-align: left;">$DR_{\text{dB}} = 10\log_{10}\!\left(\dfrac{P_{\max}}{P_{\min}}\right) = 20\log_{10}\!\left(\dfrac{V_{\max}}{V_{\min}}\right)$</td>
+<td style="text-align: left;">Span from MDS (noise floor) to $1\text{ dB}$ compression</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Equivalent Noise Temp.</strong></td>
+<td style="text-align: left;">$T_{eq} = T_0(NF - 1)$</td>
+<td style="text-align: left;">$T_0 = 290\text{ K}$, $NF$ in linear ratio</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Insertion Loss</strong></td>
+<td style="text-align: left;">$IL_{\text{dB}} = 10\log_{10}\!\left(\dfrac{P_{\text{in}}}{P_{\text{out}}}\right)$</td>
+<td style="text-align: left;">Filter/stage passband loss</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1073-superheterodyne-image-frequency-ifrr-formulas">10.7.3 Superheterodyne, Image Frequency &amp; IFRR Formulas</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>High-Side Injection</strong></td>
+<td style="text-align: left;">$f_{LO} = f_s + f_{IF}$</td>
+<td style="text-align: left;">Standard for AM ($455\text{ kHz}$) &amp; FM ($10.7\text{ MHz}$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Low-Side Injection</strong></td>
+<td style="text-align: left;">$f_{LO} = f_s - f_{IF}$</td>
+<td style="text-align: left;">Used when $f_s$ is very high</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Image Frequency (High-Side)</strong></td>
+<td style="text-align: left;">$f_{si} = f_s + 2f_{IF} = f_{LO} + f_{IF}$</td>
+<td style="text-align: left;">Unwanted station above $f_{LO}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Image Frequency (Low-Side)</strong></td>
+<td style="text-align: left;">$f_{si} = f_s - 2f_{IF} = f_{LO} - f_{IF}$</td>
+<td style="text-align: left;">Unwanted station below $f_{LO}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Image Frequency Ratio</strong></td>
+<td style="text-align: left;">$\rho = \dfrac{f_{si}}{f_s} - \dfrac{f_s}{f_{si}}$</td>
+<td style="text-align: left;">Remember: $i\text{–}s\text{–}s\text{–}i$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Image Freq. Rejection Ratio</strong></td>
+<td style="text-align: left;">$IFRR = \sqrt{1 + Q^2 \rho^2}, \quad IFRR_{\text{dB}} = 20\log_{10}(IFRR)$</td>
+<td style="text-align: left;">Higher $Q$ or higher $f_{IF} \implies$ better rejection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1074-receiver-architectures-standard-intermediate-frequencies">10.7.4 Receiver Architectures &amp; Standard Intermediate Frequencies</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Architecture / Standard</th>
+<th style="text-align: left;">Key Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TRF Receiver (<code>ARDAS</code>)</strong></td>
+<td style="text-align: left;">Antenna $\to$ RF Amp $\to$ Detector $\to$ Audio Amp $\to$ Speaker</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AM Superheterodyne (<code>ARMIDAS</code>)</strong></td>
+<td style="text-align: left;">Antenna $\to$ RF Amp $\to$ Mixer (+LO) $\to$ IF Amp ($455\text{ kHz}$) $\to$ Detector $\to$ Audio $\to$ Speaker (+AGC)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FM Superheterodyne (<code>ARMILDAS</code>)</strong></td>
+<td style="text-align: left;">Antenna $\to$ RF Amp $\to$ Mixer (+LO) $\to$ IF Amp ($10.7\text{ MHz}$) $\to$ Limiter $\to$ Discriminator $\to$ Audio (+AFC)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SSB Superheterodyne</strong></td>
+<td style="text-align: left;">Uses IF crystal filter + <strong>Product Detector</strong> + <strong>BFO</strong> (reinserts suppressed carrier)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Standard IFs</strong></td>
+<td style="text-align: left;">AM Broadcast: <strong>$455\text{ kHz}$</strong> · FM Broadcast: <strong>$10.7\text{ MHz}$</strong> · TV: <strong>$41\text{–}47\text{ MHz}$</strong> ($45.75\text{ MHz}$ pix / $41.25\text{ MHz}$ sound)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="108-end-of-chapter-review-self-check-questions">10.8 End-of-Chapter Review &amp; Self-Check Questions</h2>
+<h3 id="conceptual-questions">Conceptual Questions</h3>
+<ol>
+<li><strong>CE-VDB Amplifier Capacitors:</strong> Why are coupling capacitors ($C_{\text{in}}, C_{\text{out}}$) and the emitter bypass capacitor ($C_E$) treated as open circuits in DC analysis and short circuits in midband AC analysis?</li>
+<li><strong>TRF Limitations:</strong> Explain why a TRF receiver tuned for $10\text{ kHz}$ bandwidth at the low end of the AM band ($540\text{ kHz}$) suffers poor adjacent-channel selectivity at the high end ($1600\text{ kHz}$), and how the superheterodyne architecture solves this.</li>
+<li><strong>High-Side vs. Low-Side Injection:</strong> Why do standard AM and FM broadcast receivers use <strong>high-side injection</strong> ($f_{LO} = f_s + f_{IF}$) instead of low-side injection?</li>
+<li><strong>Image Frequency &amp; IF Trade-off:</strong> Increasing the intermediate frequency ($f_{IF}$) improves image rejection ($IFRR$). What is the main disadvantage of making $f_{IF}$ too high?</li>
+<li><strong>Control Circuits:</strong> Distinguish the roles of <strong>AGC</strong>, <strong>AFC</strong>, <strong>Squelch</strong>, and <strong>S-Meter</strong> in a radio receiver.</li>
+<li><strong>FM vs. SSB Detection:</strong> Why does an FM superheterodyne receiver require a <strong>Limiter</strong> before its <strong>Discriminator</strong>, whereas an SSB receiver requires a <strong>BFO</strong> and <strong>Product Detector</strong>?</li>
+</ol>
+<h3 id="quantitative-practice-problems">Quantitative Practice Problems</h3>
+<ol start="7">
+<li>A parallel tuned RF circuit has $L = 12\ \mu\text{H}$, $C = 84.4\text{ pF}$, and effective series resistance $R = 15\ \Omega$. Find:
+   - <strong>(a)</strong> Resonant frequency $f_R$
+   - <strong>(b)</strong> Quality factor $Q$
+   - <strong>(c)</strong> $3\text{-dB}$ bandwidth $BW$ and cutoff frequencies ($f_{\text{LSF}}, f_{\text{USF}}$)</li>
+<li>An AM broadcast receiver ($f_{IF} = 455\text{ kHz}$, high-side injection) is tuned to a station at $f_s = 720\text{ kHz}$. Find:
+   - <strong>(a)</strong> The local oscillator frequency $f_{LO}$
+   - <strong>(b)</strong> The image frequency $f_{si}$
+   - <strong>(c)</strong> The $IFRR$ (linear and in dB) if the RF front-end has $Q = 60$.</li>
+<li>An FM receiver ($f_{IF} = 10.7\text{ MHz}$, high-side injection) is tuned to $f_s = 99.5\text{ MHz}$. Calculate $f_{LO}$ and the image frequency $f_{si}$.</li>
+<li>A receiver has an RF passband of $BW_{RF} = 150\text{ kHz}$ and an IF passband of $BW_{IF} = 10\text{ kHz}$. Calculate the <strong>Bandwidth Improvement ($BI$)</strong> and <strong>Noise Figure Improvement ($NFI$)</strong> in dB.</li>
+</ol>
+<hr />
+<h3 id="answer-key">Answer Key</h3>
+<ol>
+<li><strong>Coupling &amp; Bypass Capacitors:</strong> Reactance $X_C = \frac{1}{2\pi f C}$. At DC ($f = 0$), $X_C \to \infty$ (open circuit), isolating the DC bias $Q$-point. At midband AC frequencies, $X_C \approx 0$ (short circuit), allowing AC signals to pass and bypassing $R_E$ to maximize AC voltage gain.</li>
+<li><strong>TRF Limitation vs. Superheterodyne:</strong> In a TRF receiver, $Q$ is roughly constant, so $BW = f_R / Q$ triples from $540\text{ kHz}$ to $1600\text{ kHz}$ ($\approx 10\text{ kHz} \to 29.6\text{ kHz}$). A superheterodyne receiver translates every incoming station to a <strong>fixed</strong> $f_{IF}$ ($455\text{ kHz}$), allowing fixed, high-$Q$ IF filters to provide uniform selectivity across the entire band.</li>
+<li><strong>High-Side Injection:</strong> High-side injection requires a smaller tuning capacitance ratio ($C_{\max}/C_{\min}$) for the local oscillator across wide bands (especially the $535\text{–}1605\text{ kHz}$ AM band, where low-side $f_{LO}$ would span $80\text{–}1150\text{ kHz}$, a $&gt;14:1$ frequency ratio requiring $&gt;200:1$ capacitance variation!).</li>
+<li><strong>High $f_{IF}$ Trade-off:</strong> While a higher $f_{IF}$ pushes the image frequency farther away (improving $IFRR$), it makes achieving narrow adjacent-channel selectivity harder (requires higher-$Q$ IF filters since $BW = f_{IF}/Q$) and can introduce IF amplifier stability/tracking issues.</li>
+<li><strong>Control Circuits:</strong> <strong>AGC</strong> adjusts RF/IF gain to keep audio output steady despite fading; <strong>AFC</strong> corrects local oscillator frequency drift in FM receivers; <strong>Squelch</strong> mutes the audio stage when no carrier is present to block inter-station noise; <strong>S-Meter</strong> indicates relative received signal strength.</li>
+<li><strong>FM vs. SSB Detection:</strong> FM intelligence resides in frequency variations, so a <strong>Limiter</strong> strips off amplitude noise/spikes before the <strong>Discriminator</strong> converts frequency deviations to audio. SSB suppresses both the carrier and one sideband, so a <strong>BFO</strong> must reinsert the missing carrier into the <strong>Product Detector</strong> to recover intelligible audio.</li>
+<li><strong>Problem 7:</strong>
+   - <strong>(a)</strong> $f_R = \dfrac{1}{2\pi\sqrt{12\times 10^{-6}\times 84.4\times 10^{-12}}} \approx 5.00\text{ MHz}$
+   - <strong>(b)</strong> $X_L = 2\pi(5.00\times 10^6)(12\times 10^{-6}) \approx 377.0\,\Omega \implies Q = \dfrac{377.0}{15} \approx 25.13$
+   - <strong>(c)</strong> $BW = \dfrac{5.00\text{ MHz}}{25.13} \approx 198.9\text{ kHz}$; $f_{\text{LSF}} \approx 4.90\text{ MHz}$, $f_{\text{USF}} \approx 5.10\text{ MHz}$</li>
+<li><strong>Problem 8:</strong>
+   - <strong>(a)</strong> $f_{LO} = 720 + 455 = 1175\text{ kHz}$
+   - <strong>(b)</strong> $f_{si} = 720 + 2(455) = 1630\text{ kHz}$
+   - <strong>(c)</strong> $\rho = \dfrac{1630}{720} - \dfrac{720}{1630} = 2.2639 - 0.4417 = 1.8222$; $IFRR = \sqrt{1 + (60 \times 1.8222)^2} \approx 109.34 \implies IFRR_{\text{dB}} = 20\log_{10}(109.34) \approx 40.78\text{ dB}$</li>
+<li><strong>Problem 9:</strong> $f_{LO} = 99.5 + 10.7 = 110.2\text{ MHz}$; $f_{si} = 99.5 + 2(10.7) = 120.9\text{ MHz}$.</li>
+<li><strong>Problem 10:</strong> $BI = \dfrac{150\text{ kHz}}{10\text{ kHz}} = 15$; $NFI_{\text{dB}} = 10\log_{10}(15) \approx 11.76\text{ dB}$.</li>
+</ol>
+    </main>
+  </div>
+</body>
+</html>

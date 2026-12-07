@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ECEN 202 — Modules 5–8 Study Reviewer</title>
+<title>ECEN 202 — Modules 1–10 Study Reviewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -876,10 +876,12 @@
   :root {
     --m1: #0284c7; --m2: #4f46e5; --m3: #d97706; --m4: #0d9488;
     --m5: #e11d48; --m6: #7c3aed; --m7: #059669; --m8: #0891b2;
+    --m9: #ea580c; --m10: #2563eb;
   }
   [data-theme="dark"] {
     --m1: #38bdf8; --m2: #818cf8; --m3: #fbbf24; --m4: #2dd4bf;
     --m5: #fb7185; --m6: #a78bfa; --m7: #34d399; --m8: #22d3ee;
+    --m9: #fb923c; --m10: #60a5fa;
   }
 
   /* 3D Tactile Pressable Buttons */
@@ -1095,6 +1097,8 @@
   #panel-mod6 { --mod-accent: var(--m6); }
   #panel-mod7 { --mod-accent: var(--m7); }
   #panel-mod8 { --mod-accent: var(--m8); }
+  #panel-mod9 { --mod-accent: var(--m9); }
+  #panel-mod10 { --mod-accent: var(--m10); }
   .module-panel .module-title {
     padding-left: 12px;
     border-left: 5px solid var(--mod-accent, var(--ok));
@@ -1284,8 +1288,8 @@
 <div class="shell">
   <header class="site-header">
     <div>
-      <p class="course-kicker">ECEN 202 · Electronic Communication Systems · Midterm Coverage: Modules 1–8</p>
-      <h1 class="site-title">Electronic Communication Systems (Modules 1–8)</h1>
+      <p class="course-kicker">ECEN 202 · Electronic Communication Systems · Complete Coverage: Modules 1–10</p>
+      <h1 class="site-title">Electronic Communication Systems (Modules 1–10)</h1>
     </div>
     <div class="header-actions">
       <button type="button" id="printCramBtn" title="Print or Save as PDF Cram Sheet">Print Cram Sheet</button>
@@ -1296,7 +1300,7 @@
   <section class="hero-banner" id="heroBanner" aria-label="Midterm Mastery Overview">
     <div class="hero-top">
       <div class="hero-title-group">
-        <h2 class="hero-title">Midterm Mastery</h2>
+        <h2 class="hero-title">Course Mastery</h2>
         <span class="hero-sub" id="heroCardsCount">0 / 0 cards</span>
       </div>
       <div class="hero-stats">
@@ -1317,6 +1321,8 @@
     <button type="button" role="tab" data-tab="mod6">6 · AM Calc</button>
     <button type="button" role="tab" data-tab="mod7">7 · Forms</button>
     <button type="button" role="tab" data-tab="mod8">8 · Sim AM</button>
+    <button type="button" role="tab" data-tab="mod9">9 · FM</button>
+    <button type="button" role="tab" data-tab="mod10">10 · RX</button>
     <button type="button" role="tab" data-tab="master">Master Drill</button>
     <button type="button" role="tab" data-tab="exam">Mock Exam</button>
   </nav>
@@ -1324,7 +1330,7 @@
   <main id="appRoot"></main>
 
   <footer class="site-footer">
-    Self-contained reviewer synthesized strictly from <strong>ECEN202_Modules1-8-2.pdf</strong> (pp. 1–89) and <strong>Supplementary Reviewer.pdf</strong> (pp. 1–50).
+    Self-contained reviewer synthesized from <strong>ECEN202_Modules1-8-2.pdf</strong>, <strong>Supplementary Reviewer.pdf</strong>, and <strong>Modules 9–10 Lecture Recordings</strong>.
   </footer>
 </div>
 
@@ -1585,6 +1591,136 @@ const SVGS = {
       </g>
     </svg>
     <div class="figure-caption">Figure: Why Friis' formula demands the lowest-noise, highest-gain stage first (Module 4).</div>
+  </div>`,
+
+  fmProduction: `<div class="figure-box">
+    <svg viewBox="0 0 680 210" width="680" height="210" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.3">
+        <text x="20" y="18" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" font-weight="600">(a) Modulating Signal e_m(t)</text>
+        <line x1="25" y1="55" x2="655" y2="55" stroke-opacity="0.35"/>
+        <polyline points="25,55 115,55 220,25 325,55 430,85 535,55 640,25 655,32" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="115" y1="22" x2="115" y2="185" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+        <line x1="220" y1="22" x2="220" y2="185" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+        <line x1="325" y1="22" x2="325" y2="185" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+        <line x1="430" y1="22" x2="430" y2="185" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+        <text x="20" y="112" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" font-weight="600">(b) FM Output e_FM(t) — Compressed at +E_m, Expanded at −E_m</text>
+        <line x1="25" y1="150" x2="655" y2="150" stroke-opacity="0.35"/>
+        <path d="M25,150 Q35,126 45,150 T65,150 T85,150 T105,150 T125,150 Q133,126 141,150 T157,150 T173,150 T189,150 T205,150 T217,150 T229,150 T241,150 T253,150 T269,150 T289,150 T313,150 T341,150 T375,150 T415,150 T455,150 T490,150 T520,150 T545,150 T565,150 T581,150 T597,150 T613,150 T629,150 T645,150" stroke="var(--bad)" stroke-width="1.6"/>
+        <text x="70" y="195" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">No Signal (f_c)</text>
+        <text x="220" y="195" font-family="sans-serif" font-size="10" fill="var(--bad)" stroke="none" text-anchor="middle">Max +Dev (f_max)</text>
+        <text x="430" y="195" font-family="sans-serif" font-size="10" fill="var(--accent)" stroke="none" text-anchor="middle">Max −Dev (f_min)</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 9.1: FM production from a triangular modulating signal (constant amplitude, varying instantaneous frequency).</div>
+  </div>`,
+
+  fmSpectra: `<div class="figure-box">
+    <svg viewBox="0 0 640 155" width="640" height="155" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.3">
+        <!-- mf = 0.5 -->
+        <text x="105" y="16" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">m_f = 0.5 (Narrowband)</text>
+        <line x1="25" y1="120" x2="185" y2="120"/>
+        <line x1="105" y1="120" x2="105" y2="38" stroke="var(--bad)" stroke-width="2.5"/>
+        <line x1="85" y1="120" x2="85" y2="95" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="125" y1="120" x2="125" y2="95" stroke="var(--accent)" stroke-width="2"/>
+        <text x="105" y="136" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">f_c</text>
+        <!-- mf = 2.5 -->
+        <text x="320" y="16" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">m_f = 2.5 (Near Carrier Null)</text>
+        <line x1="220" y1="120" x2="420" y2="120"/>
+        <line x1="320" y1="120" x2="320" y2="114" stroke="var(--bad)" stroke-width="2.5"/>
+        <line x1="302" y1="120" x2="302" y2="68" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="338" y1="120" x2="338" y2="68" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="284" y1="120" x2="284" y2="74" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="356" y1="120" x2="356" y2="74" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="266" y1="120" x2="266" y2="96" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="374" y1="120" x2="374" y2="96" stroke="var(--accent)" stroke-width="2"/>
+        <text x="320" y="136" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">f_c (J₀ ≈ 0 at 2.4)</text>
+        <!-- mf = 4.0 -->
+        <text x="535" y="16" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">m_f = 4.0 (Wideband)</text>
+        <line x1="445" y1="120" x2="625" y2="120"/>
+        <line x1="535" y1="120" x2="535" y2="78" stroke="var(--bad)" stroke-width="2.5"/>
+        <line x1="521" y1="120" x2="521" y2="112" stroke="var(--accent)" stroke-width="1.8"/>
+        <line x1="549" y1="120" x2="549" y2="112" stroke="var(--accent)" stroke-width="1.8"/>
+        <line x1="507" y1="120" x2="507" y2="82" stroke="var(--accent)" stroke-width="1.8"/>
+        <line x1="563" y1="120" x2="563" y2="82" stroke="var(--accent)" stroke-width="1.8"/>
+        <line x1="493" y1="120" x2="493" y2="74" stroke="var(--accent)" stroke-width="1.8"/>
+        <line x1="577" y1="120" x2="577" y2="74" stroke="var(--accent)" stroke-width="1.8"/>
+        <line x1="479" y1="120" x2="479" y2="90" stroke="var(--accent)" stroke-width="1.8"/>
+        <line x1="591" y1="120" x2="591" y2="90" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="535" y="136" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">f_c</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 9.2: FM sideband expansion with increasing modulation index m_f (Bessel amplitudes J_n).</div>
+  </div>`,
+
+  fmPreDeEmphasis: `<div class="figure-box">
+    <svg viewBox="0 0 600 155" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.3">
+        <line x1="65" y1="80" x2="560" y2="80" stroke-opacity="0.45"/>
+        <line x1="65" y1="20" x2="65" y2="140" stroke-opacity="0.45"/>
+        <text x="58" y="84" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="end">0 dB</text>
+        <text x="58" y="34" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="end">+dB</text>
+        <text x="58" y="132" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="end">−dB</text>
+        <line x1="230" y1="22" x2="230" y2="138" stroke-opacity="0.4" stroke-dasharray="3 3"/>
+        <text x="230" y="150" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">f_c ≈ 2.12 kHz (τ = 75 μs)</text>
+        <path d="M65,80 L195,80 Q230,78 265,62 L520,25" stroke="var(--accent)" stroke-width="2"/>
+        <text x="520" y="20" font-family="sans-serif" font-size="10" fill="var(--accent)" stroke="none" text-anchor="end">Pre-emphasis (+6 dB/oct)</text>
+        <path d="M65,80 L195,80 Q230,82 265,98 L520,135" stroke="var(--bad)" stroke-width="2"/>
+        <text x="520" y="148" font-family="sans-serif" font-size="10" fill="var(--bad)" stroke="none" text-anchor="end">De-emphasis (−6 dB/oct)</text>
+        <line x1="65" y1="80" x2="540" y2="80" stroke="var(--ok)" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="540" y="72" font-family="sans-serif" font-size="10" fill="var(--ok)" stroke="none" text-anchor="end">Net Combined (0 dB)</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 9.3: Pre-emphasis (TX HPF) and De-emphasis (RX LPF) curves yielding a flat 0-dB audio response while suppressing high-frequency FM noise.</div>
+  </div>`,
+
+  superhetAm: `<div class="figure-box">
+    <svg viewBox="0 0 680 175" width="680" height="175" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.3">
+        <line x1="25" y1="30" x2="25" y2="68"/><line x1="15" y1="30" x2="25" y2="42"/><line x1="35" y1="30" x2="25" y2="42"/>
+        <line x1="25" y1="68" x2="55" y2="68"/>
+        <rect x="58" y="44" width="82" height="48" rx="5"/><text x="99" y="66" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">RF Amp</text><text x="99" y="80" font-family="sans-serif" font-size="9.5" fill="currentColor" stroke="none" text-anchor="middle">(f_s)</text>
+        <line x1="140" y1="68" x2="170" y2="68"/>
+        <rect x="172" y="44" width="82" height="48" rx="5"/><text x="213" y="66" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">Mixer</text><text x="213" y="80" font-family="sans-serif" font-size="9.5" fill="currentColor" stroke="none" text-anchor="middle">(f_LO ± f_s)</text>
+        <line x1="254" y1="68" x2="284" y2="68"/>
+        <rect x="286" y="44" width="88" height="48" rx="5"/><text x="330" y="66" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">IF Amp</text><text x="330" y="80" font-family="sans-serif" font-size="9.5" fill="currentColor" stroke="none" text-anchor="middle">(455 kHz)</text>
+        <line x1="374" y1="68" x2="404" y2="68"/>
+        <rect x="406" y="44" width="84" height="48" rx="5"/><text x="448" y="66" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">Detector</text><text x="448" y="80" font-family="sans-serif" font-size="9.5" fill="currentColor" stroke="none" text-anchor="middle">(AM Env.)</text>
+        <line x1="490" y1="68" x2="520" y2="68"/>
+        <rect x="522" y="44" width="84" height="48" rx="5"/><text x="564" y="66" font-family="sans-serif" font-size="11" fill="currentColor" stroke="none" text-anchor="middle" font-weight="600">Audio Amp</text><text x="564" y="80" font-family="sans-serif" font-size="9.5" fill="currentColor" stroke="none" text-anchor="middle">(AF)</text>
+        <line x1="606" y1="68" x2="632" y2="68"/>
+        <polygon points="634,56 646,56 660,44 660,92 646,80 634,80"/>
+        <rect x="172" y="114" width="82" height="38" rx="5"/><text x="213" y="137" font-family="sans-serif" font-size="10.5" fill="currentColor" stroke="none" text-anchor="middle">LO (f_LO)</text>
+        <line x1="213" y1="114" x2="213" y2="92"/>
+        <polyline points="99,92 99,162 213,162 213,152" stroke="var(--accent)" stroke-dasharray="3 3"/>
+        <text x="156" y="172" font-family="sans-serif" font-size="9.5" fill="var(--accent)" stroke="none" text-anchor="middle">Ganged Tuning</text>
+        <polyline points="448,92 448,110 330,110 330,92" stroke="var(--bad)"/>
+        <polyline points="330,110 118,110 118,92" stroke="var(--bad)"/>
+        <text x="385" y="123" font-family="sans-serif" font-size="9.5" fill="var(--bad)" stroke="none" text-anchor="middle">AGC Feedback</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 10.1: AM Superheterodyne Receiver (ARMIDAS) with ganged tuning and AGC feedback.</div>
+  </div>`,
+
+  imageFreq: `<div class="figure-box">
+    <svg viewBox="0 0 600 135" width="600" height="135" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" fill="none" stroke-width="1.3">
+        <line x1="40" y1="95" x2="560" y2="95"/>
+        <line x1="140" y1="95" x2="140" y2="34" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="140" y="24" font-family="sans-serif" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">Desired (f_s)</text>
+        <line x1="300" y1="95" x2="300" y2="28" stroke="var(--ok)" stroke-width="2.5"/>
+        <text x="300" y="18" font-family="sans-serif" font-size="10.5" fill="var(--ok)" stroke="none" text-anchor="middle" font-weight="600">Local Osc (f_LO)</text>
+        <line x1="460" y1="95" x2="460" y2="34" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <text x="460" y="24" font-family="sans-serif" font-size="10.5" fill="var(--bad)" stroke="none" text-anchor="middle" font-weight="600">Image (f_si)</text>
+        <line x1="145" y1="62" x2="295" y2="62" stroke-opacity="0.6"/>
+        <text x="220" y="56" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">f_IF</text>
+        <line x1="305" y1="62" x2="455" y2="62" stroke-opacity="0.6"/>
+        <text x="380" y="56" font-family="sans-serif" font-size="10" fill="currentColor" stroke="none" text-anchor="middle">f_IF</text>
+        <line x1="145" y1="114" x2="455" y2="114" stroke="var(--accent)"/>
+        <text x="300" y="128" font-family="sans-serif" font-size="10.5" fill="var(--accent)" stroke="none" text-anchor="middle" font-weight="600">f_si − f_s = 2 f_IF (High-Side: f_si = f_s + 2 f_IF)</text>
+      </g>
+    </svg>
+    <div class="figure-caption">Figure 10.2: High-side injection relationship between desired signal f_s, local oscillator f_LO, and image frequency f_si.</div>
   </div>`
 };
 
@@ -3595,7 +3731,490 @@ const MODULES = [
         ]
       }
     ]
-  }
+  },
+  {
+  id: "mod9",
+  title: "Module 9: FM Theory",
+  recap: [
+    "Angle modulation varies the carrier's frequency (FM) or phase (PM) in proportion to the instantaneous amplitude E_m of the modulating signal while keeping carrier amplitude E_c constant.",
+    "FM frequency deviation δf = k₁E_m depends ONLY on modulating amplitude (not f_m), whereas modulation index m_f = δf/f_m decreases as f_m increases; in PM, m_p = kE_m is independent of f_m.",
+    "Carrier swing CS = 2δf = f_max − f_min; FCC max deviation is ±75 kHz for commercial FM (DR = 5 at f_m(max) = 15 kHz), ±25 kHz for TV sound, and ±5 kHz for two-way radio.",
+    "FM produces infinite sideband pairs at f_c ± nf_m whose amplitudes follow Bessel functions J_n(m_f); total transmitted power P_t = E_c²/(2R) stays constant regardless of m_f.",
+    "Exact Bessel BW = 2nf_m (using Table 4-1); Carson's Rule BW = 2(δf + f_m). Commercial FM uses 200-kHz channels (88–108 MHz) with 25-kHz guard bands and 75-μs (2.12 kHz) pre/de-emphasis."
+  ],
+  sections: [
+    {
+      id: "m9-s1",
+      title: "9.1–9.2 Angle Modulation, FM vs. PM & Waveforms",
+      learnHtml: `
+        <p>In <strong>angle modulation</strong>, the carrier equation $e_c(t) = E_c \\sin(\\omega_c t + \\theta)$ has its frequency $\\omega_c$ or phase $\\theta$ varied in accordance with the instantaneous amplitude of the modulating signal $e_m(t)$, while the carrier amplitude $E_c$ remains constant.</p>
+        <ul>
+          <li><strong>Frequency Modulation (FM):</strong> Instantaneous frequency deviates from the rest frequency $f_c$ by an amount proportional to the modulating signal amplitude $E_m$. Compression occurs at $+V_{\\max}$ and expansion at $-V_{\\max}$.</li>
+          <li><strong>Phase Modulation (PM):</strong> Phase angle departs from its reference value by an amount proportional to $E_m$. On an oscilloscope, maximum compression/expansion occurs at the modulating signal's <strong>zero-crossing points</strong> (where $de_m/dt$ is steepest).</li>
+        </ul>
+        <p>Because $\\omega_c$ and $\\theta$ sit inside the same sine argument, changing frequency indirectly changes phase, and vice versa.</p>
+        ${SVGS.fmProduction}
+      `,
+      explains: [
+        {
+          phrase: "Why FM has constant amplitude while AM has varying amplitude",
+          meaning: "In AM, the intelligence rides on the carrier's peak voltage envelope. In FM, the intelligence rides on how tightly or loosely the carrier cycles are packed in time (instantaneous frequency), leaving peak amplitude constant.",
+          matters: "Allows FM transmitters to use high-efficiency Class C amplifiers (~80%) and FM receivers to clip off amplitude noise with a limiter.",
+          trap: "Do not confuse modulating amplitude E_m (which DOES vary frequency deviation in FM) with the transmitted FM carrier amplitude E_c (which stays constant)."
+        },
+        {
+          phrase: "Identifying FM vs. PM on a dual-trace oscilloscope",
+          meaning: "Compare the modulated RF wave directly against the modulating sine wave: FM compresses most at the modulating wave's positive peaks (+V_max), whereas PM compresses most at the modulating wave's zero-crossings.",
+          matters: "Classic conceptual and waveform-identification exam question.",
+          trap: "PM's instantaneous frequency deviation is proportional to the derivative (slope) of the modulating wave, not its raw voltage."
+        }
+      ],
+      identifications: [
+        { q: "Which form of analog modulation varies the instantaneous frequency of the carrier in proportion to the modulating signal's amplitude?", a: "Frequency Modulation (FM)" },
+        { q: "In an FM waveform, at what point of a modulating sine wave does maximum frequency compression occur?", a: "At the positive peak (+V_max)" },
+        { q: "In a PM waveform, at what point of a modulating sine wave does maximum frequency compression or expansion occur?", a: "At the zero-crossing points (steepest slope)" },
+        { q: "What is the standard total bandwidth of an analog TV channel that carries AM video and FM sound?", a: "6 MHz" }
+      ],
+      enumerations: [
+        {
+          q: "Enumerate the 2 types of angle modulation.",
+          ordered: false,
+          items: [
+            { label: "Frequency Modulation", aliases: ["fm"] },
+            { label: "Phase Modulation", aliases: ["pm"] }
+          ]
+        }
+      ],
+      calculations: []
+    },
+    {
+      id: "m9-s2",
+      title: "9.3 Frequency Deviation, Carrier Swing & Intelligence Parameters",
+      learnHtml: `
+        <p><strong>Frequency Deviation ($\\delta f$ or $\\Delta f$)</strong> is the maximum amount the carrier frequency shifts above or below its unmodulated <strong>rest frequency ($f_c$)</strong>:</p>
+        <p>$$\\delta f = f_{\\max} - f_c = f_c - f_{\\min} = k_1 E_m$$</p>
+        <p><strong>Carrier Swing ($C.S.$)</strong> is the total peak-to-peak frequency shift from $f_{\\min}$ to $f_{\\max}$: $C.S. = 2\\delta f = f_{\\max} - f_{\\min}$.</p>
+        <table class="data-table">
+          <thead><tr><th>Parameter Change</th><th>FM Effect on $\\delta f$</th><th>FM Effect on $m_f$</th><th>PM Effect on $\\delta f$</th><th>PM Effect on $m_p$</th></tr></thead>
+          <tbody>
+            <tr><td>Increase $E_m$ (amplitude)</td><td>Increases ($\\propto E_m$)</td><td>Increases ($\\propto E_m$)</td><td>Increases ($\\propto E_m$)</td><td>Increases ($\\propto E_m$)</td></tr>
+            <tr><td>Increase $f_m$ (frequency)</td><td>Constant (independent)</td><td>Decreases ($\\propto 1/f_m$)</td><td>Increases ($\\propto f_m$)</td><td>Constant (independent)</td></tr>
+          </tbody>
+        </table>
+      `,
+      explains: [
+        {
+          phrase: "The Two Major Concepts of FM (1-meter hopping analogy)",
+          meaning: "Increasing modulating amplitude E_m increases how far the frequency swings (δf). Increasing modulating frequency f_m increases how fast the frequency swings back and forth, without changing the swing distance δf.",
+          matters: "Explains why loud audio widens FM deviation while high-pitched audio increases the rate of swing.",
+          trap: "If f_m doubles while E_m is constant, δf stays the same in FM—only m_f = δf/f_m halves!"
+        }
+      ],
+      identifications: [
+        { q: "What is the unmodulated carrier frequency of an FM transmitter called?", a: "Rest frequency (or center frequency)" },
+        { q: "If modulating frequency f_m doubles while modulating amplitude E_m stays constant, what happens to FM frequency deviation δf?", a: "It remains constant" },
+        { q: "What is the relationship between Carrier Swing (CS) and frequency deviation (δf)?", a: "CS = 2 δf (peak-to-peak frequency swing)" }
+      ],
+      enumerations: [],
+      calculations: [
+        {
+          q: "An FM signal has a rest frequency fc = 100 MHz and a frequency deviation δf = 50 kHz. Find the Carrier Swing (CS) in kHz.",
+          expected: 100, unit: "kHz", tol: 0.5,
+          formula: "$C.S. = 2\\,\\delta f$",
+          given: "$\\delta f = 50\\text{ kHz}$",
+          work: "1. Multiply deviation by 2:\n   $C.S. = 2(50\\text{ kHz}) = 100\\text{ kHz}$ ($f_{\\max}=100.05\\text{ MHz}, f_{\\min}=99.95\\text{ MHz}$)",
+          answer: "$100\\text{ kHz}$"
+        }
+      ]
+    },
+    {
+      id: "m9-s3",
+      title: "9.4 Mathematical Analysis, Modulation Index & FCC Rules",
+      learnHtml: `
+        <p>The instantaneous FM wave equation is $e_{\\text{FM}}(t) = E_c \\sin(\\omega_c t + m_f \\sin \\omega_m t)$, where the <strong>FM modulation index</strong> is:</p>
+        <p>$$m_f = \\frac{\\delta f}{f_m} = \\frac{k_1 E_m}{f_m} \\quad (\\text{radians of peak phase shift})$$</p>
+        <p><strong>FM Percent Modulation</strong> compares actual deviation to the maximum FCC-allowed deviation: $\\%m = \\frac{\\delta f_{\\text{actual}}}{\\delta f_{\\max}} \\times 100\\%$. <strong>Deviation Ratio ($DR$)</strong> is the worst-case modulation index: $DR = m_{f(\\max)} = \\frac{\\delta f_{\\max}}{f_{m(\\max)}}$.</p>
+        <table class="data-table">
+          <thead><tr><th>Service</th><th>Max Deviation ($\\delta f_{\\max}$)</th><th>Max $f_m$</th><th>Deviation Ratio ($DR$)</th></tr></thead>
+          <tbody>
+            <tr><td>Commercial FM Broadcast</td><td>$\\pm 75\\text{ kHz}$</td><td>$15\\text{ kHz}$</td><td>$5.0$</td></tr>
+            <tr><td>TV Sound Carrier</td><td>$\\pm 25\\text{ kHz}$</td><td>$15\\text{ kHz}$</td><td>$1.67$</td></tr>
+            <tr><td>Two-Way / Public Safety</td><td>$\\pm 5\\text{ kHz}$</td><td>$3\\text{ kHz}$</td><td>$1.67$</td></tr>
+          </tbody>
+        </table>
+      `,
+      explains: [
+        {
+          phrase: "Why FM percent modulation can exceed 100% without clipping, unlike AM",
+          meaning: "In AM, m > 1 clips the envelope at zero and causes splatter. In FM, %m is defined relative to a legal FCC deviation ceiling (e.g., ±75 kHz); exceeding 100% causes adjacent-channel interference, not envelope collapse.",
+          matters: "Key distinction between AM overmodulation and FM overdeviation.",
+          trap: "Never use (V_max − V_min)/(V_max + V_min) for FM—FM has constant amplitude!"
+        }
+      ],
+      identifications: [
+        { q: "What is the FCC maximum frequency deviation for commercial FM broadcast stations?", a: "±75 kHz" },
+        { q: "What is the Deviation Ratio (DR) of commercial FM broadcast with δf_max = 75 kHz and f_m(max) = 15 kHz?", a: "5" },
+        { q: "What is the FCC maximum frequency deviation for analog TV sound?", a: "±25 kHz" }
+      ],
+      enumerations: [],
+      calculations: [
+        {
+          q: "Example 1: An FM transmitter has k1 = 10 kHz/V, Em = 2.5 V, and fm = 1.5 kHz. Find the modulation index mf.",
+          expected: 16.67, unit: "", tol: 0.1,
+          formula: "$\\delta f = k_1 E_m$ &nbsp;|&nbsp; $m_f = \\frac{\\delta f}{f_m}$",
+          given: "$k_1 = 10\\text{ kHz/V}$, $E_m = 2.5\\text{ V}$, $f_m = 1.5\\text{ kHz}$",
+          work: "1. Find frequency deviation:\n   $\\delta f = 10 \\times 2.5 = 25\\text{ kHz}$\n2. Divide by $f_m$:\n   $m_f = \\frac{25\\text{ kHz}}{1.5\\text{ kHz}} = 16.67$",
+          answer: "$16.67$"
+        },
+        {
+          q: "Example 3: A commercial FM broadcast station (δf_max = 75 kHz) has an actual deviation of 60 kHz. Find the percent modulation (%m).",
+          expected: 80, unit: "%", tol: 0.2,
+          formula: "$\\%m = \\frac{\\delta f_{\\text{actual}}}{\\delta f_{\\max}} \\times 100\\%$",
+          given: "$\\delta f_{\\text{actual}} = 60\\text{ kHz}$, $\\delta f_{\\max} = 75\\text{ kHz}$",
+          work: "1. Divide actual by max deviation:\n   $\\%m = \\frac{60}{75} \\times 100\\% = 80\\%$",
+          answer: "$80\\%$"
+        },
+        {
+          q: "ECE Board Exam Mar 1996: A commercial FM station modulates at 80%. Find the total frequency swing (carrier swing) in kHz.",
+          expected: 120, unit: "kHz", tol: 0.5,
+          formula: "$\\delta f = \\%m \\times 75\\text{ kHz}$ &nbsp;|&nbsp; $C.S. = 2\\delta f$",
+          given: "$\\%m = 80\\% = 0.80$, $\\delta f_{\\max} = 75\\text{ kHz}$",
+          work: "1. Find one-sided deviation:\n   $\\delta f = 0.80 \\times 75\\text{ kHz} = 60\\text{ kHz}$\n2. Total swing (peak-to-peak):\n   $C.S. = 2(60\\text{ kHz}) = 120\\text{ kHz}$",
+          answer: "$120\\text{ kHz}$"
+        }
+      ]
+    },
+    {
+      id: "m9-s4",
+      title: "9.5 FM Spectrum, Bessel Functions, Bandwidth & Power",
+      learnHtml: `
+        <p>Unlike AM (which has only 2 sidebands), FM produces an <strong>infinite</strong> number of sideband pairs spaced by $f_m$ around $f_c$, with amplitudes given by <strong>Bessel functions of the first kind $J_n(m_f)$</strong>.</p>
+        ${SVGS.fmSpectra}
+        <ul>
+          <li><strong>Exact Bessel Bandwidth:</strong> $BW = 2\\,n\\,f_m$, where $n$ is the number of significant sideband pairs from Table 4-1.</li>
+          <li><strong>Carson's Rule (Approx. BW):</strong> $BW = 2(\\delta f + f_m) = 2f_m(m_f + 1)$ (contains $\\approx 98\\%$ of total power).</li>
+          <li><strong>Narrowband FM ($m_f \\ll 1$):</strong> $BW \\approx 2f_m$. <strong>Wideband FM ($m_f \\gg 1$):</strong> $BW \\approx 2\\delta f = C.S.$</li>
+          <li><strong>FM Power Relations:</strong> Total power $P_{\\text{trans}} = \\frac{E_c^2}{2R}$ is <strong>constant</strong>! Carrier power $P_0 = J_0^2 P_{\\text{trans}}$ drops to zero at Bessel nulls ($m_f \\approx 2.4, 5.5, 8.65$); each sideband has $P_n = J_n^2 P_{\\text{trans}}$.</li>
+        </ul>
+      `,
+      explains: [
+        {
+          phrase: "Where the carrier power goes at Bessel nulls (m_f = 2.4, 5.5, 8.65)",
+          meaning: "Because FM amplitude E_c is constant, total transmitted power cannot increase. As m_f increases, energy is redistributed from the carrier (J₀) into the sidebands (J₁, J₂, ...). At m_f ≈ 2.4, J₀ = 0 and 100% of the power sits in the sidebands.",
+          matters: "Explains the fundamental power-conservation difference between AM (where P_t grows with m) and FM (where P_t is fixed).",
+          trap: "Each order n ≥ 1 has TWO sidebands (USB and LSB), so pair power is 2 J_n² P_trans, while a single sideband is J_n² P_trans."
+        }
+      ],
+      identifications: [
+        { q: "What mathematical functions determine the amplitudes of the carrier and sidebands in an FM spectrum?", a: "Bessel functions of the first kind, Jn(mf)" },
+        { q: "At approximately what first modulation index mf does the FM carrier component J0 drop to zero (carrier null)?", a: "2.4" },
+        { q: "What is Carson's Rule formula for approximate FM bandwidth?", a: "BW = 2(δf + fm)" }
+      ],
+      enumerations: [],
+      calculations: [
+        {
+          q: "Example 4: Determine the FM bandwidth using Carson's Formula when fm = 10 kHz and δf = 20 kHz.",
+          expected: 60, unit: "kHz", tol: 0.5,
+          formula: "$BW = 2(\\delta f + f_m)$",
+          given: "$\\delta f = 20\\text{ kHz}$, $f_m = 10\\text{ kHz}$",
+          work: "1. Add deviation and modulating frequency:\n   $BW = 2(20 + 10) = 60\\text{ kHz}$",
+          answer: "$60\\text{ kHz}$"
+        },
+        {
+          q: "Example 6: An FM transmitter outputs P_trans = 40 kW at mf = 2.0 (where J1 = 0.58). Find the power in ONE first-order sideband (in kW).",
+          expected: 13.46, unit: "kW", tol: 0.1,
+          formula: "$P_n = J_n^2 \\times P_{\\text{trans}}$",
+          given: "$P_{\\text{trans}} = 40\\text{ kW}$, $J_1 = 0.58$",
+          work: "1. Square $J_1$ and multiply by $P_{\\text{trans}}$:\n   $P_1 = (0.58)^2 \\times 40\\text{ kW} = 0.3364 \\times 40 = 13.456\\text{ kW}$",
+          answer: "$13.46\\text{ kW}$"
+        }
+      ]
+    },
+    {
+      id: "m9-s5",
+      title: "9.6 Noise Suppression, Capture Effect, Guard Bands & Emphasis",
+      learnHtml: `
+        <ul>
+          <li><strong>Noise Suppression:</strong> A receiver <strong>limiter</strong> clips off amplitude noise spikes before demodulation, leaving frequency variations intact.</li>
+          <li><strong>Capture Effect:</strong> When two FM stations share a frequency, the receiver locks onto ("captures") the stronger signal and suppresses the weaker one.</li>
+          <li><strong>Commercial FM Band &amp; Guard Bands:</strong> $88\\text{–}108\\text{ MHz}$, divided into <strong>$200\\text{ kHz}$ channels</strong> ($\\pm 75\\text{ kHz} = 150\\text{ kHz}$ active modulation + two **$25\\text{ kHz}$ guard bands**). Local stations are spaced $800\\text{ kHz}$ (4 channels) apart.</li>
+          <li><strong>Line-of-Sight (LOS):</strong> Above $30\\text{ MHz}$, VHF/FM waves pass through the ionosphere rather than refracting, requiring direct LOS antennas.</li>
+          <li><strong>Pre-emphasis &amp; De-emphasis:</strong> Because FM noise increases with frequency, a transmitter HPF boosts highs at $+6\\text{ dB/octave}$ and a receiver LPF cuts them at $-6\\text{ dB/octave}$ using $\\tau = RC = 75\\ \\mu\\text{s}$ ($f_c \\approx 2122\\text{ Hz}$), restoring a flat $0\\text{ dB}$ audio response while suppressing high-frequency noise.</li>
+        </ul>
+        ${SVGS.fmPreDeEmphasis}
+      `,
+      explains: [
+        {
+          phrase: "Why 200-kHz FM channels use only ±75 kHz (±150 kHz total)",
+          meaning: "The remaining 50 kHz is split into a 25-kHz lower guard band and a 25-kHz upper guard band to prevent adjacent-channel interference.",
+          matters: "Explains the exact 200 kHz = 25 + 75 + 75 + 25 kHz channel breakdown.",
+          trap: "Guard bands are 25 kHz on EACH side (50 kHz total), not 25 kHz total."
+        }
+      ],
+      identifications: [
+        { q: "What FM phenomenon allows a receiver to lock onto the stronger of two co-channel signals and suppress the weaker one?", a: "Capture effect" },
+        { q: "What is the standard RC time constant used in commercial FM pre-emphasis and de-emphasis networks?", a: "75 μs" },
+        { q: "How wide is each guard band on either side of a 200-kHz commercial FM channel?", a: "25 kHz" }
+      ],
+      enumerations: [
+        {
+          q: "Enumerate the 4 key FM system features covered in Section 9.6 (Noise Suppression, Capture Effect, Guard Bands, Pre/De-emphasis).",
+          ordered: false,
+          items: [
+            { label: "Noise Suppression", aliases: ["limiter", "noise"] },
+            { label: "Capture Effect", aliases: ["capture"] },
+            { label: "Guard Bands", aliases: ["guard band", "25 khz"] },
+            { label: "Pre-emphasis and De-emphasis", aliases: ["pre-emphasis", "de-emphasis", "emphasis"] }
+          ]
+        }
+      ],
+      calculations: [
+        {
+          q: "Compute the 3-dB cutoff frequency fc (in Hz) of a standard 75-μs FM pre-emphasis / de-emphasis RC network.",
+          expected: 2122, unit: "Hz", tol: 15,
+          formula: "$f_c = \\frac{1}{2\\pi RC} = \\frac{1}{2\\pi \\tau}$",
+          given: "$\\tau = RC = 75\\ \\mu\\text{s} = 75 \\times 10^{-6}\\text{ s}$",
+          work: "1. Substitute $\\tau$ into $1/(2\\pi\\tau)$:\n   $f_c = \\frac{1}{2\\pi (75 \\times 10^{-6})} \\approx 2122.07\\text{ Hz}$",
+          answer: "$2122\\text{ Hz}$"
+        }
+      ]
+    }
+  ]
+},
+  {
+  id: "mod10",
+  title: "Module 10: Radio Receivers",
+  recap: [
+    "A radio receiver performs 4 core functions in order (SRDR): Selection (tuned RF/IF), Reception (antenna), Detection (demodulation), and Reproduction (audio/speaker).",
+    "Receiver performance is governed by Selectivity (Q, Shape Factor SF = BW_{-60dB}/BW_{-3dB}), Sensitivity (MDS / μV), Bandwidth Improvement (BI = BW_RF/BW_IF), NFI = 10 log(BI), Dynamic Range (DR), Fidelity, and Equivalent Noise Temp T_eq = T₀(NF − 1).",
+    "TRF receivers (ARDAS) suffer from bandwidth variation across the band (BW = f_R/Q triples from 540 to 1600 kHz), instability, and tracking difficulty.",
+    "Superheterodyne receivers (AM: ARMIDAS at 455 kHz IF; FM: ARMILDAS at 10.7 MHz IF) translate every station to a fixed IF via a Mixer and Local Oscillator (high-side: f_LO = f_s + f_IF).",
+    "Image frequency f_si = f_s + 2f_IF (high-side) is rejected by high-Q RF preselection: IFRR = √(1 + Q²ρ²) where ρ = f_si/f_s − f_s/f_si. Control circuits include AGC, AFC, Squelch, Blanking, and S-Meter."
+  ],
+  sections: [
+    {
+      id: "m10-s1",
+      title: "10.1–10.2 Amplifier Review, Receiver Functions & Parameters",
+      learnHtml: `
+        <p>Before tuning RF signals, receivers rely on <strong>Common-Emitter Voltage-Divider Bias (CE-VDB)</strong> amplifiers where coupling capacitors ($C_{\\text{in}}, C_{\\text{out}}$) and emitter bypass ($C_E$) act as <strong>open circuits at DC</strong> (preserving the $Q$-point) and <strong>short circuits at midband AC</strong> ($A_V \\approx (R_C \\parallel R_L)/r'_e$, $r'_e = 26\\text{ mV}/I_E$).</p>
+        <p><strong>Four Basic Receiver Functions (SRDR):</strong> Selection, Reception, Detection, and Reproduction.</p>
+        <p><strong>Nine Performance Parameters (SSS-BAND-FIN):</strong></p>
+        <ul>
+          <li><strong>Selectivity:</strong> Ability to accept the desired band and reject adjacent signals; measured by $Q = X_L/R = f_R/BW$ and <strong>Shape Factor</strong> $SF = \\frac{BW_{-60\\text{ dB}}}{BW_{-3\\text{ dB}}}$ (ideal $SF = 1$).</li>
+          <li><strong>Sensitivity:</strong> Minimum input signal (in $\\mu\\text{V}$ or dBm) needed for a usable output (FM $\\approx 5\\text{–}10\\ \\mu\\text{V}$; AM $\\ge 100\\ \\mu\\text{V}$).</li>
+          <li><strong>Bandwidth &amp; Noise Figure Improvement:</strong> $BI = \\frac{BW_{RF}}{BW_{IF}}$ and $NFI_{\\text{dB}} = 10\\log_{10}(BI)$.</li>
+          <li><strong>Dynamic Range ($DR$):</strong> dB span between MDS (noise floor) and $1\\text{ dB}$ compression/overload: $DR = 10\\log_{10}(P_{\\max}/P_{\\min})$.</li>
+          <li><strong>Fidelity &amp; Insertion Loss &amp; $T_{eq}$:</strong> $T_{eq} = T_0(NF - 1)$ with $T_0 = 290\\text{ K}$.</li>
+        </ul>
+      `,
+      explains: [
+        {
+          phrase: "Why coupling and bypass capacitors are called 'Giant vs. Dwarf' by frequency",
+          meaning: "At DC (f = 0), capacitive reactance X_C = 1/(2πfC) is infinite (open circuit), isolating DC bias. At midband AC/RF, X_C is tiny (short circuit), passing the signal and bypassing R_E for maximum AC gain.",
+          matters: "Foundation of every BJT RF/IF amplifier stage in a radio receiver.",
+          trap: "Never short C_E during DC analysis or open C_E during midband AC gain calculations."
+        }
+      ],
+      identifications: [
+        { q: "What is the formula for Shape Factor (SF) of a receiver's selectivity curve?", a: "SF = BW(-60 dB) / BW(-3 dB)" },
+        { q: "What is the Noise Figure Improvement (NFI) formula when narrowing bandwidth from BW_RF to BW_IF?", a: "NFI = 10 log10(BW_RF / BW_IF)" },
+        { q: "What is the standard reference temperature T0 used in Equivalent Noise Temperature Teq = T0(NF − 1)?", a: "290 K" }
+      ],
+      enumerations: [
+        {
+          q: "Enumerate the 4 basic functions of a radio receiver.",
+          ordered: false,
+          items: [
+            { label: "Selection", aliases: ["select"] },
+            { label: "Reception", aliases: ["receive"] },
+            { label: "Detection", aliases: ["demodulation", "detect"] },
+            { label: "Reproduction", aliases: ["reproduce", "audio output"] }
+          ]
+        }
+      ],
+      calculations: [
+        {
+          q: "A parallel tuned RF circuit has L = 10 μH, R = 20 Ω, and C = 101.4 pF (fR = 5.00 MHz). Find its 3-dB bandwidth BW (in kHz).",
+          expected: 318.3, unit: "kHz", tol: 3,
+          formula: "$X_L = 2\\pi f_R L$ &nbsp;|&nbsp; $Q = \\frac{X_L}{R}$ &nbsp;|&nbsp; $BW = \\frac{f_R}{Q}$",
+          given: "$f_R = 5.00\\text{ MHz}$, $L = 10\\ \\mu\\text{H}$, $R = 20\\ \\Omega$",
+          work: "1. Find $X_L$: $2\\pi(5\\times 10^6)(10\\times 10^{-6}) = 314.16\\ \\Omega$\n2. Find $Q$: $314.16 / 20 = 15.71$\n3. Find $BW$: $5.00\\text{ MHz} / 15.71 = 318.27\\text{ kHz}$",
+          answer: "$318.3\\text{ kHz}$"
+        },
+        {
+          q: "A receiver has BW_RF = 200 kHz and BW_IF = 10 kHz. Find the Noise Figure Improvement NFI (in dB).",
+          expected: 13.01, unit: "dB", tol: 0.1,
+          formula: "$BI = \\frac{BW_{RF}}{BW_{IF}}$ &nbsp;|&nbsp; $NFI = 10\\log_{10}(BI)$",
+          given: "$BW_{RF} = 200\\text{ kHz}$, $BW_{IF} = 10\\text{ kHz}$",
+          work: "1. $BI = 200 / 10 = 20$\n2. $NFI = 10\\log_{10}(20) = 13.01\\text{ dB}$",
+          answer: "$13.01\\text{ dB}$"
+        }
+      ]
+    },
+    {
+      id: "m10-s2",
+      title: "10.3 Tuned Radio Frequency (TRF) Receivers",
+      learnHtml: `
+        <p>The <strong>Tuned Radio Frequency (TRF)</strong> receiver follows the <strong>ARDAS</strong> chain: Antenna $\\to$ RF Amplifier (tuned stages) $\\to$ Detector $\\to$ Audio Amplifier $\\to$ Speaker.</p>
+        <ul>
+          <li><strong>Advantages:</strong> Simple circuitry and good sensitivity at a single tuned frequency.</li>
+          <li><strong>Disadvantages:</strong> (1) <strong>Bandwidth variation</strong> across the band because $BW = f_R / Q$ triples from $540\\text{ kHz}$ to $1600\\text{ kHz}$ if $Q$ is fixed; (2) <strong>Instability / self-oscillation</strong> from multiple high-gain RF stages at the same frequency; (3) <strong>Tracking</strong> difficulty across ganged LC stages.</li>
+        </ul>
+      `,
+      explains: [
+        {
+          phrase: "Why TRF selectivity degrades at the high end of the AM band",
+          meaning: "Because Q of an LC tank is roughly constant, BW = f_R / Q grows linearly with f_R. A TRF receiver with 10 kHz BW at 540 kHz widens to ~30 kHz at 1600 kHz, letting adjacent stations bleed through.",
+          matters: "Primary motivation for inventing the superheterodyne receiver.",
+          trap: "Re-designing Q for 10 kHz at 1600 kHz (Q = 160) shrinks the 540-kHz BW to ~3.38 kHz, clipping audio sidebands!"
+        }
+      ],
+      identifications: [
+        { q: "What are the 5 blocks of a TRF receiver in signal-flow order (mnemonic ARDAS)?", a: "Antenna, RF Amplifier, Detector, Audio Amplifier, Speaker" },
+        { q: "Why does a TRF receiver suffer from instability and self-oscillation?", a: "Multiple high-gain RF amplifier stages operate at the same high frequency" }
+      ],
+      enumerations: [],
+      calculations: [
+        {
+          q: "A TRF receiver has Q = 54 tuned for 10 kHz BW at 540 kHz. Find its bandwidth (in kHz) when tuned to 1600 kHz.",
+          expected: 29.63, unit: "kHz", tol: 0.4,
+          formula: "$BW = \\frac{f_R}{Q}$",
+          given: "$f_R = 1600\\text{ kHz}$, $Q = 54$",
+          work: "1. Divide resonant frequency by $Q$:\n   $BW = \\frac{1600\\text{ kHz}}{54} = 29.63\\text{ kHz}$",
+          answer: "$29.63\\text{ kHz}$"
+        }
+      ]
+    },
+    {
+      id: "m10-s3",
+      title: "10.4 Superheterodyne Receivers & Heterodyning",
+      learnHtml: `
+        <p>The <strong>Superheterodyne receiver</strong> solves TRF's bandwidth problem by translating every incoming RF station $f_s$ to a <strong>fixed Intermediate Frequency ($f_{IF}$)</strong> before narrowband amplification and detection.</p>
+        ${SVGS.superhetAm}
+        <ul>
+          <li><strong>AM Superheterodyne (ARMIDAS):</strong> Antenna $\\to$ RF Amp $\\to$ Mixer (+LO) $\\to$ IF Amp (<strong>$455\\text{ kHz}$</strong>) $\\to$ Detector $\\to$ Audio $\\to$ Speaker (with AGC).</li>
+          <li><strong>FM Superheterodyne (ARMILDAS):</strong> Replaces AM detector with <strong>Limiter + Discriminator</strong> (at <strong>$10.7\\text{ MHz}$ IF</strong>) and adds AFC.</li>
+          <li><strong>High-Side Injection (Standard):</strong> $f_{LO} = f_s + f_{IF}$ (easier ganged-capacitor tracking). <strong>Low-Side Injection:</strong> $f_{LO} = f_s - f_{IF}$.</li>
+        </ul>
+      `,
+      explains: [
+        {
+          phrase: "Why high-side injection is standard in AM and FM broadcast receivers",
+          meaning: "Across 535–1605 kHz AM, high-side f_LO spans 990–2060 kHz (~2.08:1 ratio), whereas low-side f_LO would span 80–1150 kHz (>14:1 ratio, impossible for a standard variable capacitor).",
+          matters: "Determines both f_LO and the location of the image frequency.",
+          trap: "When mixing AM sidebands with high-side f_LO, USB and LSB invert around 455 kHz, though bandwidth (2fm) stays identical."
+        }
+      ],
+      identifications: [
+        { q: "What is the standard Intermediate Frequency (IF) for AM broadcast superheterodyne receivers?", a: "455 kHz" },
+        { q: "What is the standard Intermediate Frequency (IF) for FM broadcast superheterodyne receivers?", a: "10.7 MHz" },
+        { q: "In high-side injection, what is the formula for the Local Oscillator frequency f_LO?", a: "f_LO = f_s + f_IF" }
+      ],
+      enumerations: [],
+      calculations: [
+        {
+          q: "An AM receiver (f_IF = 455 kHz, high-side injection) is tuned to DZMM at 630 kHz. Find f_LO (in kHz).",
+          expected: 1085, unit: "kHz", tol: 1,
+          formula: "$f_{LO} = f_s + f_{IF}$",
+          given: "$f_s = 630\\text{ kHz}$, $f_{IF} = 455\\text{ kHz}$",
+          work: "1. $f_{LO} = 630 + 455 = 1085\\text{ kHz}$",
+          answer: "$1085\\text{ kHz}$"
+        },
+        {
+          q: "An FM receiver (f_IF = 10.7 MHz, high-side injection) is tuned to 107.1 MHz. Find f_LO (in MHz).",
+          expected: 117.8, unit: "MHz", tol: 0.1,
+          formula: "$f_{LO} = f_s + f_{IF}$",
+          given: "$f_s = 107.1\\text{ MHz}$, $f_{IF} = 10.7\\text{ MHz}$",
+          work: "1. $f_{LO} = 107.1 + 10.7 = 117.8\\text{ MHz}$",
+          answer: "$117.8\\text{ MHz}$"
+        }
+      ]
+    },
+    {
+      id: "m10-s4",
+      title: "10.5 Image Frequency, IFRR & Double Spotting",
+      learnHtml: `
+        <p>An <strong>Image Frequency ($f_{si}$)</strong> is an unwanted RF signal separated from $f_{LO}$ by $f_{IF}$ on the opposite side of $f_s$, so it also beats with $f_{LO}$ to produce $f_{IF}$:</p>
+        <p>$$f_{si} = f_s + 2f_{IF} \\quad (\\text{high-side}) \\qquad f_{si} = f_s - 2f_{IF} \\quad (\\text{low-side})$$</p>
+        ${SVGS.imageFreq}
+        <p><strong>Image Frequency Rejection Ratio ($IFRR$):</strong> $\\rho = \\frac{f_{si}}{f_s} - \\frac{f_s}{f_{si}}$ (mnemonic: <em>i–s–s–i</em>), and $IFRR = \\sqrt{1 + Q^2 \\rho^2}$, $IFRR_{\\text{dB}} = 20\\log_{10}(IFRR)$.</p>
+        <p><strong>Double Spotting</strong> occurs when a strong station is heard at two dial positions ($2f_{IF}$ apart) due to poor image rejection.</p>
+      `,
+      explains: [
+        {
+          phrase: "Why an image frequency CANNOT be removed by the IF amplifier",
+          meaning: "Once the image signal f_si enters the mixer, |f_si − f_LO| equals f_IF—indistinguishable from the desired station. Only RF preselection (tuned RF stage before the mixer) or a higher f_IF can reject it.",
+          matters: "Explains why superheterodynes still need a tuned RF front-end stage.",
+          trap: "Image frequency is 2 f_IF away from f_s, NOT 1 f_IF away!"
+        }
+      ],
+      identifications: [
+        { q: "What is the image frequency formula for high-side injection?", a: "f_si = f_s + 2 f_IF" },
+        { q: "What receiver phenomenon causes a strong station to appear at two different points on the tuning dial (2 f_IF apart)?", a: "Double spotting" },
+        { q: "Which stage of a superheterodyne receiver is primarily responsible for rejecting the image frequency before mixing?", a: "Tuned RF amplifier / preselector" }
+      ],
+      enumerations: [],
+      calculations: [
+        {
+          q: "An AM receiver (f_IF = 455 kHz, high-side injection) is tuned to 1570 kHz. Find the image frequency f_si (in kHz).",
+          expected: 2480, unit: "kHz", tol: 1,
+          formula: "$f_{si} = f_s + 2f_{IF}$",
+          given: "$f_s = 1570\\text{ kHz}$, $f_{IF} = 455\\text{ kHz}$",
+          work: "1. $f_{si} = 1570 + 2(455) = 1570 + 910 = 2480\\text{ kHz}$",
+          answer: "$2480\\text{ kHz}$"
+        },
+        {
+          q: "A receiver with Q = 100 and f_IF = 455 kHz is tuned to f_s = 1000 kHz (f_si = 1910 kHz). Find IFRR in dB.",
+          expected: 42.86, unit: "dB", tol: 0.2,
+          formula: "$\\rho = \\frac{f_{si}}{f_s} - \\frac{f_s}{f_{si}}$ &nbsp;|&nbsp; $IFRR_{\\text{dB}} = 20\\log_{10}\\sqrt{1 + Q^2\\rho^2}$",
+          given: "$f_s = 1000\\text{ kHz}$, $f_{si} = 1910\\text{ kHz}$, $Q = 100$",
+          work: "1. $\\rho = \\frac{1910}{1000} - \\frac{1000}{1910} = 1.91 - 0.5236 = 1.3864$\n2. $IFRR = \\sqrt{1 + (100 \\times 1.3864)^2} = 138.64$\n3. $IFRR_{\\text{dB}} = 20\\log_{10}(138.64) = 42.84\\text{ dB}$",
+          answer: "$42.84\\text{ dB}$"
+        }
+      ]
+    },
+    {
+      id: "m10-s5",
+      title: "10.6 Control Circuits, FM & SSB Receivers",
+      learnHtml: `
+        <ul>
+          <li><strong>AGC (Automatic Gain Control):</strong> Feeds DC proportional to carrier level back to RF/IF amps to keep audio output steady despite fading.</li>
+          <li><strong>AFC (Automatic Frequency Control):</strong> Feeds DC error from the FM discriminator back to a varactor in the LO to correct frequency drift.</li>
+          <li><strong>Squelch (Muting):</strong> Silences the audio stage when no carrier is present, eliminating inter-station hiss.</li>
+          <li><strong>Blanking &amp; S-Meter:</strong> Noise blankers mute short impulse spikes (ignition noise); S-meters indicate relative received signal strength.</li>
+          <li><strong>FM vs. SSB Demodulation:</strong> FM uses a <strong>Limiter + Discriminator</strong> (and de-emphasis). SSB uses an IF crystal filter, <strong>Product Detector</strong>, and <strong>BFO</strong> (Beat Frequency Oscillator) to reinsert the suppressed carrier.</li>
+        </ul>
+      `,
+      explains: [
+        {
+          phrase: "AGC vs. AFC vs. Squelch",
+          meaning: "AGC controls amplitude/gain against fading; AFC controls LO frequency against drift; Squelch mutes audio when no signal is present.",
+          matters: "Frequently tested in identification and True/False sections.",
+          trap: "Do not confuse AGC (gain control) with AFC (frequency control)."
+        }
+      ],
+      identifications: [
+        { q: "Which receiver control circuit mutes the audio amplifier when no carrier is present to eliminate inter-station noise?", a: "Squelch" },
+        { q: "Which circuit in an FM receiver corrects local oscillator frequency drift?", a: "Automatic Frequency Control (AFC)" },
+        { q: "Which oscillator in an SSB receiver reinserts the suppressed carrier into the product detector?", a: "Beat Frequency Oscillator (BFO)" }
+      ],
+      enumerations: [
+        {
+          q: "Enumerate 5 receiver control / auxiliary circuits covered in Section 10.6.",
+          ordered: false,
+          items: [
+            { label: "AGC", aliases: ["automatic gain control"] },
+            { label: "AFC", aliases: ["automatic frequency control"] },
+            { label: "Squelch", aliases: ["muting"] },
+            { label: "Blanking", aliases: ["noise blanker", "blanking circuit"] },
+            { label: "S-Meter", aliases: ["s meter", "signal strength meter"] }
+          ]
+        }
+      ],
+      calculations: []
+    }
+  ]
+}
 ];
 
 // ============================================================================
@@ -3755,7 +4374,20 @@ const TRUE_FALSE_BANK = [
   { sec: "m8-s1", q: "When a carrier is modulated simultaneously by two tones with m1 = 0.6 and m2 = 0.8, the total modulation index is mT = 1.4 (overmodulated).", ans: false, why: "False. mT = √(0.6² + 0.8²) = √(0.36 + 0.64) = 1.0, which is exactly 100% modulation without overmodulation." },
   { sec: "m8-s2", q: "Adding a third modulating tone at a lower frequency than existing tones increases the AM signal's bandwidth.", ans: false, why: "False. Multi-tone AM bandwidth depends ONLY on the highest modulating frequency: BW = 2fm(max)." },
   { sec: "m8-s3", q: "In a trapezoidal oscilloscope pattern, curved slanted sides indicate nonlinear distortion in the modulator.", ans: true, why: "True. Straight edges indicate linear modulation; curved edges indicate nonlinearity." },
-  { sec: "m8-s3", q: "In a trapezoidal pattern, when B = 0 (a triangle), the modulation is 0%.", ans: false, why: "False. B = 0 gives m = (A − 0)/(A + 0) = 1, which is 100% modulation. A rectangle (A = B) is 0%." }
+  { sec: "m8-s3", q: "In a trapezoidal pattern, when B = 0 (a triangle), the modulation is 0%.", ans: false, why: "False. B = 0 gives m = (A − 0)/(A + 0) = 1, which is 100% modulation. A rectangle (A = B) is 0%." },
+
+  { sec: "m9-s1", q: "In Frequency Modulation (FM), the carrier amplitude Ec varies in proportion to the modulating signal.", ans: false, why: "False — FM keeps carrier amplitude Ec constant and varies instantaneous frequency." },
+  { sec: "m9-s2", q: "In FM, doubling the modulating frequency fm while keeping modulating amplitude Em constant leaves the frequency deviation δf unchanged.", ans: true, why: "True — δf = k₁Em depends only on amplitude, not fm." },
+  { sec: "m9-s3", q: "The FCC maximum frequency deviation for commercial FM broadcasting is ±75 kHz, giving a Deviation Ratio of 5 at fm(max) = 15 kHz.", ans: true, why: "True — DR = 75 kHz / 15 kHz = 5." },
+  { sec: "m9-s4", q: "As the FM modulation index mf increases, total transmitted power increases just like in AM.", ans: false, why: "False — FM total power P_t = Ec²/(2R) is constant; power shifts from the carrier into sidebands." },
+  { sec: "m9-s4", q: "At mf ≈ 2.4, the FM carrier component J0(mf) drops to zero and all power resides in the sidebands.", ans: true, why: "True — 2.4 is the first Bessel carrier null." },
+  { sec: "m9-s5", q: "Commercial FM channels are 200 kHz wide, consisting of ±75 kHz active modulation plus two 25-kHz guard bands.", ans: true, why: "True — 25 + 150 + 25 = 200 kHz." },
+  { sec: "m10-s2", q: "In a TRF receiver, the bandwidth stays constant across the entire AM broadcast band from 535 kHz to 1605 kHz.", ans: false, why: "False — because BW = f_R / Q, bandwidth roughly triples from the low end to the high end." },
+  { sec: "m10-s3", q: "Standard AM broadcast superheterodyne receivers use an Intermediate Frequency (IF) of 455 kHz, while FM receivers use 10.7 MHz.", ans: true, why: "True — 455 kHz (AM) and 10.7 MHz (FM)." },
+  { sec: "m10-s4", q: "An image frequency that passes through the RF stage and enters the mixer can easily be filtered out later by the IF amplifier.", ans: false, why: "False — once mixed, |f_si − f_LO| = f_IF, so the IF filter passes it identically to the desired signal." },
+  { sec: "m10-s4", q: "For high-side injection, the image frequency is f_si = f_s + 2 f_IF.", ans: true, why: "True — f_si sits f_IF above f_LO, which is f_IF above f_s." },
+  { sec: "m10-s5", q: "Squelch is used to correct local oscillator frequency drift in an FM superheterodyne receiver.", ans: false, why: "False — AFC corrects LO drift; Squelch mutes the audio when no carrier is present." },
+  { sec: "m10-s5", q: "An SSB superheterodyne receiver requires a Beat Frequency Oscillator (BFO) to reinsert the suppressed carrier at the product detector.", ans: true, why: "True — without carrier reinsertion, SSB cannot be demodulated intelligibly." }
 ];
 
 const EXTRA_CALCS = {
@@ -4718,10 +5350,10 @@ function renderAll() {
 
   out += `
     <div class="module-panel" id="panel-master">
-      <h2 class="module-title">Master Formula Sheet &amp; Mixed Quiz Drill (Modules 1–8)</h2>
+      <h2 class="module-title">Master Formula Sheet &amp; Mixed Quiz Drill (Modules 1–10)</h2>
       <div class="recap-box">
         <div class="recap-label">Quick Reference</div>
-        Every formula and exam trap from Modules 1–8 in one place, followed by a mixed drill of all Identification, True/False, Enumeration, and Calculation questions.
+        Every formula and exam trap from Modules 1–10 in one place, followed by a mixed drill of all Identification, True/False, Enumeration, and Calculation questions.
       </div>
       <div class="formula-strip">
         <div class="formula-grid">
@@ -4747,6 +5379,13 @@ function renderAll() {
           <div class="formula-row"><span class="formula-name">Mod 8 — Multi-Tone Index</span>$m_T=\\sqrt{m_1^2+m_2^2+\\dots+m_n^2}\\le 1$ &nbsp;|&nbsp; Equal: $m\\sqrt{n}$</div>
           <div class="formula-row"><span class="formula-name">Mod 8 — Multi-Tone Power &amp; BW</span>$P_T=P_c\\left(1+\\frac{m_T^2}{2}\\right)$ &nbsp;|&nbsp; $BW=2f_{m(\\text{highest})}$</div>
           <div class="formula-row"><span class="formula-name">Mod 8 — Trapezoid</span>$m=\\frac{A-B}{A+B}$ ($B=0\\to 100\\%$, curved $\\to$ nonlinear, tail $\\to m>1$)</div>
+          <div class="formula-row"><span class="formula-name">Mod 9 — FM Deviation &amp; Index</span>$\delta f = k_1 E_m = f_{\max}-f_c$ &nbsp;|&nbsp; $C.S. = 2\delta f$ &nbsp;|&nbsp; $m_f = \frac{\delta f}{f_m}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 9 — FM %Mod &amp; DR</span>$\%m = \frac{\delta f_{\text{actual}}}{\delta f_{\max}}\times 100\%$ &nbsp;|&nbsp; $DR = \frac{\delta f_{\max}}{f_{m(\max)}}$ (FM: $\frac{75}{15}=5$)</div>
+          <div class="formula-row"><span class="formula-name">Mod 9 — FM BW &amp; Power</span>Exact: $BW=2nf_m$ &nbsp;|&nbsp; Carson: $2(\delta f+f_m)$ &nbsp;|&nbsp; $P_n=J_n^2 P_t$</div>
+          <div class="formula-row"><span class="formula-name">Mod 9 — Pre/De-Emphasis</span>$\tau=RC=75\ \mu\text{s}$ &nbsp;|&nbsp; $f_c=\frac{1}{2\pi RC}\approx 2122\text{ Hz}$ ($\pm 6\text{ dB/oct}$)</div>
+          <div class="formula-row"><span class="formula-name">Mod 10 — Selectivity &amp; NFI</span>$Q=\frac{X_L}{R}=\frac{f_R}{BW}$ &nbsp;|&nbsp; $SF=\frac{BW_{-60}}{BW_{-3}}$ &nbsp;|&nbsp; $NFI=10\log\frac{BW_{RF}}{BW_{IF}}$</div>
+          <div class="formula-row"><span class="formula-name">Mod 10 — Superhet &amp; Image</span>$f_{LO}=f_s+f_{IF}$ &nbsp;|&nbsp; $f_{si}=f_s+2f_{IF}$ (AM $455\text{ kHz}$, FM $10.7\text{ MHz}$)</div>
+          <div class="formula-row"><span class="formula-name">Mod 10 — Image Rejection</span>$\rho=\frac{f_{si}}{f_s}-\frac{f_s}{f_{si}}$ &nbsp;|&nbsp; $IFRR=\sqrt{1+Q^2\rho^2}$</div>
         </div>
       </div>
 
@@ -5478,7 +6117,8 @@ function updateScrollProgress() {
 
 const MOD_COLORS = {
   mod1: "var(--m1)", mod2: "var(--m2)", mod3: "var(--m3)", mod4: "var(--m4)",
-  mod5: "var(--m5)", mod6: "var(--m6)", mod7: "var(--m7)", mod8: "var(--m8)"
+  mod5: "var(--m5)", mod6: "var(--m6)", mod7: "var(--m7)", mod8: "var(--m8)",
+  mod9: "var(--m9)", mod10: "var(--m10)"
 };
 
 let toastTimer = null;

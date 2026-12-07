@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 225" width="680" height="225" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">Receiver Control Circuits: AGC, AFC, and Squelch</text>
+  <!-- AGC -->
+  <g transform="translate(20,45)">
+    <rect x="0" y="0" width="200" height="160" class="box"/>
+    <text x="100" y="20" text-anchor="middle" class="subtitle">AGC (Auto Gain Control)</text>
+    <text x="100" y="42" text-anchor="middle" class="small">Maintains constant output</text>
+    <text x="100" y="56" text-anchor="middle" class="small">despite fading input</text>
+    <line x1="25" y1="135" x2="175" y2="135" class="axis"/>
+    <line x1="25" y1="135" x2="25" y2="75" class="axis"/>
+    <path d="M 25 135 L 70 90 L 165 86" class="blue"/>
+    <text x="100" y="150" text-anchor="middle" class="small">Delayed / Flat AGC</text>
+  </g>
+  <!-- AFC -->
+  <g transform="translate(240,45)">
+    <rect x="0" y="0" width="200" height="160" class="box"/>
+    <text x="100" y="20" text-anchor="middle" class="subtitle">AFC (Auto Freq Control)</text>
+    <text x="100" y="42" text-anchor="middle" class="small">Corrects LO frequency drift</text>
+    <rect x="25" y="70" width="60" height="32" class="accent-box"/>
+    <text x="55" y="90" text-anchor="middle" class="small">Discrim.</text>
+    <line x1="85" y1="86" x2="115" y2="86" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="118" y="70" width="60" height="32" class="green-box"/>
+    <text x="148" y="90" text-anchor="middle" class="small">Varactor</text>
+    <text x="100" y="130" text-anchor="middle" class="small">DC error tunes LO back</text>
+    <text x="100" y="145" text-anchor="middle" class="small">to center IF (10.7 MHz)</text>
+  </g>
+  <!-- Squelch -->
+  <g transform="translate(460,45)">
+    <rect x="0" y="0" width="200" height="160" class="box"/>
+    <text x="100" y="20" text-anchor="middle" class="subtitle">Squelch (Muting)</text>
+    <text x="100" y="42" text-anchor="middle" class="small">Mutes audio speaker when</text>
+    <text x="100" y="56" text-anchor="middle" class="small">no carrier is present</text>
+    <rect x="30" y="75" width="140" height="36" class="amber-box"/>
+    <text x="100" y="97" text-anchor="middle" class="small">Audio Gate (Off if noise)</text>
+    <text x="100" y="136" text-anchor="middle" class="small">Eliminates inter-station hiss</text>
+  </g>
+
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">AM Diode Envelope Detector Circuit</text>
+  <line x1="70" y1="90" x2="160" y2="90" stroke="#334155" stroke-width="1.8"/>
+  <text x="64" y="94" text-anchor="end" class="small">IF Input</text>
+  <!-- Diode -->
+  <polygon points="160,76 160,104 188,90" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="188" y1="74" x2="188" y2="106" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="188" y1="90" x2="360" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- C_f -->
+  <line x1="235" y1="90" x2="235" y2="115" stroke="#334155" stroke-width="1.6"/>
+  <line x1="220" y1="115" x2="250" y2="115" stroke="#059669" stroke-width="2"/>
+  <line x1="220" y1="123" x2="250" y2="123" stroke="#059669" stroke-width="2"/>
+  <line x1="235" y1="123" x2="235" y2="160" stroke="#334155" stroke-width="1.6"/>
+  <text x="256" y="123" class="small">C</text>
+  <!-- R_L -->
+  <line x1="305" y1="90" x2="305" y2="106" stroke="#334155" stroke-width="1.6"/>
+  <rect x="297" y="106" width="16" height="36" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="305" y1="142" x2="305" y2="160" stroke="#334155" stroke-width="1.6"/>
+  <text x="322" y="128" class="small">R_L</text>
+  <line x1="110" y1="160" x2="340" y2="160" stroke="#334155" stroke-width="1.8"/>
+  <text x="370" y="94" class="small">Audio Envelope Out</text>
+  <!-- Small envelope icon -->
+  <path d="M 485 95 Q 520 55 555 95 Q 580 120 605 95" class="green"/>
+  <text x="545" y="140" text-anchor="middle" class="small">RC filter removes RF/IF</text>
+
+</svg>

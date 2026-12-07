@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="330" y="24" text-anchor="middle" class="title">Standard 6 MHz Analog TV Channel Spectrum (AM Picture + FM Sound)</text>
+  <line x1="60" y1="170" x2="600" y2="170" class="axis" marker-end="url(#arrow)"/>
+  <text x="615" y="174" class="small">f (MHz)</text>
+  <!-- Channel boundary 0 to 6 MHz: 80 to 560 (80 px per MHz) -->
+  <path d="M 80 170 L 120 90 L 420 90 L 460 170" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <!-- Picture carrier at 1.25 MHz -> 80 + 100 = 180 -->
+  <line x1="180" y1="170" x2="180" y2="55" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="180" y="48" text-anchor="middle" class="small" fill="#dc2626">Picture Carrier (AM)</text>
+  <text x="180" y="188" text-anchor="middle" class="small">+1.25 MHz</text>
+
+  <!-- Color subcarrier at 1.25 + 3.58 = 4.83 -> 80 + 386 = 466 -->
+  <line x1="466" y1="170" x2="466" y2="110" stroke="#d97706" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="466" y="102" text-anchor="middle" class="small" fill="#d97706">Color (+3.58)</text>
+
+  <!-- Sound carrier at 5.75 MHz -> 80 + 460 = 540 -->
+  <line x1="540" y1="170" x2="540" y2="62" stroke="#059669" stroke-width="2.5"/>
+  <text x="540" y="54" text-anchor="middle" class="small" fill="#059669">Sound Carrier (FM)</text>
+  <text x="530" y="188" text-anchor="end" class="small">+5.75 MHz</text>
+
+  <!-- 6 MHz span -->
+  <line x1="80" y1="205" x2="560" y2="205" stroke="#334155" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="320" y="222" text-anchor="middle" class="subtitle">Total Channel Bandwidth = 6 MHz</text>
+  <text x="80" y="188" text-anchor="middle" class="small">0</text>
+  <text x="568" y="188" text-anchor="start" class="small">6.0</text>
+
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">Deviation &amp; Modulation Index vs. Intelligence Parameters (FM vs. PM)</text>
+  <!-- 4 panels -->
+  <!-- (1) Delta f vs Em -->
+  <g transform="translate(50,45)">
+    <text x="120" y="14" text-anchor="middle" class="subtitle">(a) Frequency Deviation (Δf) vs. E_m</text>
+    <line x1="25" y1="110" x2="230" y2="110" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="110" x2="25" y2="25" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="110" x2="210" y2="35" class="blue"/>
+    <line x1="25" y1="110" x2="210" y2="55" class="red" stroke-dasharray="5,3"/>
+    <text x="215" y="38" class="small" fill="#2563eb">FM (Δf ∝ E_m)</text>
+    <text x="215" y="60" class="small" fill="#dc2626">PM (Δf ∝ E_m)</text>
+    <text x="232" y="124" class="small">E_m</text>
+  </g>
+  <!-- (2) Delta f vs fm -->
+  <g transform="translate(360,45)">
+    <text x="120" y="14" text-anchor="middle" class="subtitle">(b) Frequency Deviation (Δf) vs. f_m</text>
+    <line x1="25" y1="110" x2="230" y2="110" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="110" x2="25" y2="25" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="70" x2="210" y2="70" class="blue"/>
+    <line x1="25" y1="110" x2="210" y2="35" class="red"/>
+    <text x="212" y="74" class="small" fill="#2563eb">FM (const)</text>
+    <text x="212" y="38" class="small" fill="#dc2626">PM (∝ f_m)</text>
+    <text x="232" y="124" class="small">f_m</text>
+  </g>
+  <!-- (3) m vs Em -->
+  <g transform="translate(50,190)">
+    <text x="120" y="14" text-anchor="middle" class="subtitle">(c) Modulation Index (m) vs. E_m</text>
+    <line x1="25" y1="110" x2="230" y2="110" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="110" x2="25" y2="25" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="110" x2="210" y2="35" class="blue"/>
+    <line x1="25" y1="110" x2="210" y2="55" class="red" stroke-dasharray="5,3"/>
+    <text x="215" y="38" class="small" fill="#2563eb">FM (m_f ∝ E_m)</text>
+    <text x="215" y="60" class="small" fill="#dc2626">PM (m_p ∝ E_m)</text>
+    <text x="232" y="124" class="small">E_m</text>
+  </g>
+  <!-- (4) m vs fm -->
+  <g transform="translate(360,190)">
+    <text x="120" y="14" text-anchor="middle" class="subtitle">(d) Modulation Index (m) vs. f_m</text>
+    <line x1="25" y1="110" x2="230" y2="110" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="110" x2="25" y2="25" class="axis" marker-end="url(#arrow)"/>
+    <line x1="25" y1="65" x2="210" y2="65" class="red"/>
+    <path d="M 38 30 Q 65 95 210 103" class="blue"/>
+    <text x="212" y="69" class="small" fill="#dc2626">PM (const)</text>
+    <text x="212" y="100" class="small" fill="#2563eb">FM (∝ 1/f_m)</text>
+    <text x="232" y="124" class="small">f_m</text>
+  </g>
+
+</svg>

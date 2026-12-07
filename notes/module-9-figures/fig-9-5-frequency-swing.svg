@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 235" width="680" height="235" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+<text x="340" y="24" text-anchor="middle" class="title">Frequency Deviation (Δf), Rest Frequency (f_c), and Carrier Swing (CS)</text>
+<line x1="70" y1="130" x2="545" y2="130" class="axis" marker-end="url(#arrow)"/>
+<line x1="70" y1="220" x2="70" y2="45" class="axis" marker-end="url(#arrow)"/>
+<text x="64" y="48" text-anchor="end" class="small">Freq</text>
+<text x="553" y="134" class="small">t</text>
+<polyline points="70,130.0 72,126.4 74,122.7 76,119.1 78,115.6 80,112.0 82,108.6 84,105.2 86,101.8 88,98.6 90,95.5 92,92.4 94,89.5 96,86.8 98,84.1 100,81.6 102,79.2 104,77.1 106,75.0 108,73.2 110,71.5 112,70.0 114,68.7 116,67.6 118,66.7 120,65.9 122,65.4 124,65.1 126,65.0 128,65.1 130,65.4 132,65.9 134,66.6 136,67.5 138,68.6 140,69.9 142,71.3 144,73.0 146,74.8 148,76.8 150,79.0 152,81.4 154,83.8 156,86.5 158,89.3 160,92.1 162,95.2 164,98.3 166,101.5 168,104.8 170,108.2 172,111.7 174,115.2 176,118.8 178,122.4 180,126.0 182,129.6 184,133.3 186,136.9 188,140.5 190,144.1 192,147.6 194,151.1 196,154.5 198,157.8 200,161.1 202,164.2 204,167.3 206,170.2 208,173.0 210,175.6 212,178.2 214,180.5 216,182.7 218,184.8 220,186.7 222,188.3 224,189.9 226,191.2 228,192.3 230,193.3 232,194.0 234,194.5 236,194.9 238,195.0 240,194.9 242,194.7 244,194.2 246,193.5 248,192.6 250,191.5 252,190.3 254,188.8 256,187.2 258,185.4 260,183.4 262,181.2 264,178.9 266,176.4 268,173.8 270,171.0 272,168.1 274,165.1 276,162.0 278,158.8 280,155.5 282,152.1 284,148.7 286,145.1 288,141.6 290,138.0 292,134.4 294,130.7 296,127.1 298,123.5 300,119.8 302,116.3 304,112.7 306,109.3 308,105.8 310,102.5 312,99.2 314,96.1 316,93.0 318,90.1 320,87.3 322,84.6 324,82.1 326,79.7 328,77.5 330,75.4 332,73.5 334,71.8 336,70.3 338,68.9 340,67.8 342,66.8 344,66.1 346,65.5 348,65.2 350,65.0 352,65.1 354,65.3 356,65.8 358,66.4 360,67.3 362,68.3 364,69.6 366,71.0 368,72.6 370,74.5 372,76.4 374,78.6 376,80.9 378,83.3 380,85.9 382,88.7 384,91.6 386,94.6 388,97.7 390,100.9 392,104.2 394,107.5 396,111.0 398,114.5 400,118.1 402,121.7 404,125.3 406,128.9 408,132.5 410,136.2 412,139.8 414,143.4 416,146.9 418,150.4 420,153.8 422,157.2 424,160.4 426,163.6 428,166.7 430,169.6 432,172.4 434,175.1 436,177.7 438,180.1 440,182.3 442,184.4 444,186.3 446,188.0 448,189.6 450,190.9 452,192.1 454,193.1 456,193.9 458,194.4 460,194.8 462,195.0 464,195.0 466,194.7 468,194.3 470,193.6 472,192.8 474,191.8 476,190.5 478,189.1 480,187.5 482,185.7 484,183.8 486,181.6 488,179.4 490,176.9 492,174.3 494,171.6 496,168.7 498,165.8 500,162.7 502,159.5 504,156.2 506,152.8 508,149.4 510,145.9 512,142.3 514,138.7 516,135.1 518,131.5" class="blue"/>
+<line x1="70" y1="65" x2="575" y2="65" class="dashed"/>
+<line x1="70" y1="195" x2="575" y2="195" class="dashed"/>
+<text x="64" y="69" text-anchor="end" class="small" fill="#dc2626">f_max</text>
+<text x="64" y="134" text-anchor="end" class="small">f_c (Rest)</text>
+<text x="64" y="199" text-anchor="end" class="small" fill="#059669">f_min</text>
+<line x1="126" y1="130" x2="126" y2="68" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+<text x="134" y="102" class="label" fill="#dc2626">+Δf</text>
+<line x1="350" y1="130" x2="350" y2="192" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="358" y="165" class="label" fill="#059669">−Δf</text>
+<line x1="572" y1="68" x2="572" y2="192" stroke="#7c3aed" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="582" y="124" class="label" fill="#7c3aed">CS = 2Δf</text>
+<text x="582" y="140" class="small" fill="#7c3aed">= f_max − f_min</text>
+</svg>

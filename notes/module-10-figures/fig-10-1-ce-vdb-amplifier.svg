@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="320" y="24" text-anchor="middle" class="title">Common-Emitter Voltage-Divider Bias (VDB) Amplifier</text>
+  <!-- VCC rail -->
+  <line x1="180" y1="48" x2="460" y2="48" stroke="#dc2626" stroke-width="2"/>
+  <text x="470" y="52" class="subtitle" fill="#dc2626">+V_CC</text>
+  <!-- Ground rail -->
+  <line x1="180" y1="225" x2="460" y2="225" stroke="#334155" stroke-width="2"/>
+  <text x="470" y="229" class="small">GND (0 V)</text>
+  <!-- R1, R2 -->
+  <line x1="220" y1="48" x2="220" y2="75" stroke="#334155" stroke-width="1.6"/>
+  <rect x="212" y="75" width="16" height="36" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="204" y="97" text-anchor="end" class="small">R₁</text>
+  <line x1="220" y1="111" x2="220" y2="155" stroke="#334155" stroke-width="1.6"/>
+  <rect x="212" y="155" width="16" height="36" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="204" y="177" text-anchor="end" class="small">R₂</text>
+  <line x1="220" y1="191" x2="220" y2="225" stroke="#334155" stroke-width="1.6"/>
+  <!-- Coupling C_in -->
+  <line x1="90" y1="133" x2="145" y2="133" stroke="#334155" stroke-width="1.6"/>
+  <line x1="145" y1="121" x2="145" y2="145" stroke="#059669" stroke-width="2"/>
+  <line x1="153" y1="121" x2="153" y2="145" stroke="#059669" stroke-width="2"/>
+  <text x="149" y="114" text-anchor="middle" class="small">C_in</text>
+  <line x1="153" y1="133" x2="220" y2="133" stroke="#334155" stroke-width="1.6"/>
+  <text x="84" y="137" text-anchor="end" class="math">v_in</text>
+  <!-- Base to BJT -->
+  <line x1="220" y1="133" x2="315" y2="133" stroke="#334155" stroke-width="1.8"/>
+  <circle cx="330" cy="133" r="22" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <line x1="318" y1="119" x2="318" y2="147" stroke="#334155" stroke-width="2.5"/>
+  <line x1="318" y1="127" x2="340" y2="112" stroke="#334155" stroke-width="1.8"/>
+  <line x1="318" y1="139" x2="340" y2="154" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- RC -->
+  <line x1="340" y1="48" x2="340" y2="68" stroke="#334155" stroke-width="1.6"/>
+  <rect x="332" y="68" width="16" height="32" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="355" y="88" class="small">R_C</text>
+  <line x1="340" y1="100" x2="340" y2="112" stroke="#334155" stroke-width="1.6"/>
+  <!-- RE & CE -->
+  <line x1="340" y1="154" x2="340" y2="168" stroke="#334155" stroke-width="1.6"/>
+  <rect x="332" y="168" width="16" height="32" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+  <text x="325" y="188" text-anchor="end" class="small">R_E</text>
+  <line x1="340" y1="200" x2="340" y2="225" stroke="#334155" stroke-width="1.6"/>
+  <!-- Bypass C_E -->
+  <line x1="340" y1="160" x2="395" y2="160" stroke="#334155" stroke-width="1.4"/>
+  <line x1="395" y1="160" x2="395" y2="180" stroke="#334155" stroke-width="1.4"/>
+  <line x1="383" y1="180" x2="407" y2="180" stroke="#059669" stroke-width="2"/>
+  <line x1="383" y1="187" x2="407" y2="187" stroke="#059669" stroke-width="2"/>
+  <line x1="395" y1="187" x2="395" y2="225" stroke="#334155" stroke-width="1.4"/>
+  <text x="414" y="187" class="small">C_E (Bypass)</text>
+  <!-- Coupling C_out -->
+  <line x1="340" y1="106" x2="415" y2="106" stroke="#334155" stroke-width="1.6"/>
+  <line x1="415" y1="94" x2="415" y2="118" stroke="#059669" stroke-width="2"/>
+  <line x1="423" y1="94" x2="423" y2="118" stroke="#059669" stroke-width="2"/>
+  <text x="419" y="88" text-anchor="middle" class="small">C_out</text>
+  <line x1="423" y1="106" x2="475" y2="106" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="485" y="110" class="math">v_out</text>
+
+</svg>

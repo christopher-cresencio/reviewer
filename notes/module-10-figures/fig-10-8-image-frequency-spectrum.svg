@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="680" height="220" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">Signal, Local Oscillator, and Image Frequency Relationship (High-Side Injection)</text>
+  <line x1="60" y1="150" x2="620" y2="150" class="axis" marker-end="url(#arrow)"/>
+  <text x="630" y="154" class="small">f</text>
+  <!-- f_s at 170, f_LO at 340, f_si at 510 -->
+  <line x1="170" y1="150" x2="170" y2="62" stroke="#2563eb" stroke-width="3"/>
+  <text x="170" y="52" text-anchor="middle" class="subtitle" fill="#2563eb">Desired Signal (f_s)</text>
+  <line x1="340" y1="150" x2="340" y2="52" stroke="#059669" stroke-width="3"/>
+  <text x="340" y="44" text-anchor="middle" class="subtitle" fill="#059669">Local Osc (f_LO)</text>
+  <line x1="510" y1="150" x2="510" y2="62" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+  <text x="510" y="52" text-anchor="middle" class="subtitle" fill="#dc2626">Image Signal (f_si)</text>
+  <!-- f_IF spans -->
+  <line x1="174" y1="105" x2="336" y2="105" stroke="#334155" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="255" y="98" text-anchor="middle" class="small">f_IF</text>
+  <line x1="344" y1="105" x2="506" y2="105" stroke="#334155" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="425" y="98" text-anchor="middle" class="small">f_IF</text>
+  <!-- 2 f_IF span -->
+  <line x1="174" y1="178" x2="506" y2="178" stroke="#7c3aed" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="340" y="198" text-anchor="middle" class="subtitle" fill="#7c3aed">f_si − f_s = 2 f_IF  (High-Side: f_si = f_s + 2 f_IF)</text>
+
+</svg>

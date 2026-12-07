@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235" width="720" height="235" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="360" y="24" text-anchor="middle" class="title">AM Superheterodyne Receiver Block Diagram (ARMIDAS)</text>
+  <!-- Antenna -->
+  <line x1="35" y1="52" x2="35" y2="95" stroke="#334155" stroke-width="2"/>
+  <line x1="23" y1="52" x2="35" y2="66" stroke="#334155" stroke-width="2"/>
+  <line x1="47" y1="52" x2="35" y2="66" stroke="#334155" stroke-width="2"/>
+  <line x1="35" y1="95" x2="68" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- RF Amp -->
+  <rect x="75" y="68" width="85" height="54" class="accent-box"/>
+  <text x="117" y="92" text-anchor="middle" class="subtitle">RF Amp</text>
+  <text x="117" y="108" text-anchor="middle" class="small">(f_s)</text>
+  <line x1="160" y1="95" x2="190" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Mixer -->
+  <rect x="197" y="68" width="85" height="54" class="box"/>
+  <text x="239" y="92" text-anchor="middle" class="subtitle">Mixer</text>
+  <text x="239" y="108" text-anchor="middle" class="small">(f_LO ± f_s)</text>
+  <line x1="282" y1="95" x2="312" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Local Oscillator -->
+  <rect x="197" y="155" width="85" height="46" class="box"/>
+  <text x="239" y="176" text-anchor="middle" class="subtitle">Local Osc</text>
+  <text x="239" y="191" text-anchor="middle" class="small">(f_LO)</text>
+  <line x1="239" y1="155" x2="239" y2="128" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Ganged Tuning -->
+  <line x1="117" y1="122" x2="117" y2="215" class="dashed"/>
+  <line x1="117" y1="215" x2="239" y2="215" class="dashed"/>
+  <line x1="239" y1="201" x2="239" y2="215" class="dashed"/>
+  <text x="178" y="228" text-anchor="middle" class="small" fill="#2563eb">Ganged Tuning</text>
+  <!-- IF Amp -->
+  <rect x="319" y="68" width="90" height="54" class="accent-box"/>
+  <text x="364" y="92" text-anchor="middle" class="subtitle">IF Amp</text>
+  <text x="364" y="108" text-anchor="middle" class="small">(455 kHz)</text>
+  <line x1="409" y1="95" x2="439" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Detector -->
+  <rect x="446" y="68" width="85" height="54" class="green-box"/>
+  <text x="488" y="92" text-anchor="middle" class="subtitle">Detector</text>
+  <text x="488" y="108" text-anchor="middle" class="small">(AM Envelope)</text>
+  <line x1="531" y1="95" x2="561" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Audio Amp -->
+  <rect x="568" y="68" width="85" height="54" class="amber-box"/>
+  <text x="610" y="92" text-anchor="middle" class="subtitle">Audio Amp</text>
+  <text x="610" y="108" text-anchor="middle" class="small">(AF)</text>
+  <line x1="653" y1="95" x2="675" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Speaker -->
+  <polygon points="680,82 692,82 706,70 706,120 692,108 680,108" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+  <!-- AGC feedback -->
+  <polyline points="488,122 488,144 364,144 364,128" stroke="#dc2626" stroke-width="1.4" fill="none" marker-end="url(#arrow-red)"/>
+  <polyline points="364,144 135,144 135,128" stroke="#dc2626" stroke-width="1.4" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="426" y="160" text-anchor="middle" class="small" fill="#dc2626">AGC Feedback</text>
+
+</svg>

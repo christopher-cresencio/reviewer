@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 175" width="680" height="175" style="background:#ffffff;border-radius:8px;">
+
+  <style>
+    .title { font: 700 15px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    .subtitle { font: 600 12px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+    .label { font: 500 11px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+    .small { font: 400 10px 'Inter', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+    .math { font: italic 600 12px 'Times New Roman', Georgia, serif; fill: #0f172a; }
+    .axis { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 0.8; fill: none; }
+    .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+    .blue { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .red { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .green { stroke: #059669; stroke-width: 2; fill: none; }
+    .purple { stroke: #7c3aed; stroke-width: 2; fill: none; }
+    .amber { stroke: #d97706; stroke-width: 2; fill: none; }
+    .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6; }
+    .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .green-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .amber-box { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+
+  <text x="340" y="24" text-anchor="middle" class="title">Tuned Radio Frequency (TRF) Receiver Block Diagram (ARDAS)</text>
+  <!-- Antenna -->
+  <line x1="55" y1="55" x2="55" y2="105" stroke="#334155" stroke-width="2"/>
+  <line x1="40" y1="55" x2="55" y2="72" stroke="#334155" stroke-width="2"/>
+  <line x1="70" y1="55" x2="55" y2="72" stroke="#334155" stroke-width="2"/>
+  <line x1="55" y1="105" x2="105" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="55" y="125" text-anchor="middle" class="small">Antenna</text>
+  <!-- RF Amp -->
+  <rect x="112" y="75" width="110" height="60" class="accent-box"/>
+  <text x="167" y="102" text-anchor="middle" class="subtitle">RF Amp</text>
+  <text x="167" y="118" text-anchor="middle" class="small">(Tuned Stages)</text>
+  <line x1="222" y1="105" x2="262" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Detector -->
+  <rect x="270" y="75" width="110" height="60" class="green-box"/>
+  <text x="325" y="102" text-anchor="middle" class="subtitle">Detector</text>
+  <text x="325" y="118" text-anchor="middle" class="small">(Demodulator)</text>
+  <line x1="380" y1="105" x2="420" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Audio Amp -->
+  <rect x="428" y="75" width="110" height="60" class="amber-box"/>
+  <text x="483" y="102" text-anchor="middle" class="subtitle">Audio Amp</text>
+  <text x="483" y="118" text-anchor="middle" class="small">(AF Stages)</text>
+  <line x1="538" y1="105" x2="578" y2="105" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- Speaker -->
+  <polygon points="585,90 605,90 625,74 625,136 605,120 585,120" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  <text x="605" y="152" text-anchor="middle" class="small">Speaker</text>
+  <!-- Ganged tuning dashed -->
+  <line x1="167" y1="60" x2="167" y2="75" class="dashed"/>
+  <text x="167" y="54" text-anchor="middle" class="small" fill="#2563eb">Ganged Tuning</text>
+
+</svg>
