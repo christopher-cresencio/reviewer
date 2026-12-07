@@ -3062,10 +3062,38 @@ const MODULES = [
         ],
         identifications: [
           { q: "The dB increase in average transmitted power when an unmodulated carrier is modulated to 100% (m = 1).", a: "1.76 dB (10 log 1.5)" },
-          { q: "The peak envelope power (PEP) of a conventional AM signal expressed in terms of Pc at 100% modulation.", a: "4Pc" }
+          { q: "The peak envelope power (PEP) of a conventional AM signal expressed in terms of Pc at 100% modulation.", a: "4Pc" },
+          { q: "Why does modulating an AM carrier to 100% raise its average power by 1.76 dB (1.5×), yet raise its antenna RMS current by only 22.5% (1.225×)?", a: "Because power scales as I² (P = I²R), so √1.5 = 1.2247 (a 22.5% rise in RMS current)" },
+          { q: "If an unmodulated antenna current is 10 A and rises to 12.25 A when modulated, what is the modulation index m?", a: "m = 1.0 (100% modulation, since 12.25 / 10 = √1.5)" }
         ],
-        enumerations: [],
+        enumerations: [
+          {
+            q: "Enumerate the 3 ways to determine modulation index m in Module 6.",
+            ordered: false,
+            items: [
+              { label: "From voltages (Em / Ec or Vmax / Vmin)", aliases: ["em/ec", "vmax vmin", "voltages"] },
+              { label: "From total & carrier power (PT / Pc)", aliases: ["pt/pc", "power"] },
+              { label: "From antenna currents (IT / Ic)", aliases: ["it/ic", "current"] }
+            ]
+          }
+        ],
         calculations: [
+          {
+            q: "Ex 6.x: An AM transmitter has Pc = 1000 W and is modulated at m = 0.8. Find its Peak Envelope Power PEP (in W).",
+            expected: 3240, unit: "W", tol: 10,
+            formula: "$PEP_{AM} = P_c(1 + m)^2$",
+            given: "$P_c = 1000\\text{ W}$, &nbsp; $m = 0.8$",
+            work: "1. Add $1 + m$:\n   $1 + 0.8 = 1.8$\n2. Square and multiply by $P_c$:\n   $PEP = 1000 \\times (1.8)^2 = 1000 \\times 3.24 = 3240\\text{ W}$",
+            answer: "$3240\\text{ W}$"
+          },
+          {
+            q: "Ex 6.y: An unmodulated AM carrier of 500 W is modulated to m = 0.6. Find the decibel (dB) increase in average transmitted power.",
+            expected: 0.72, unit: "dB", tol: 0.03,
+            formula: "$\\frac{P_T}{P_c} = 1 + \\frac{m^2}{2}$ &nbsp;|&nbsp; $\\Delta\\text{dB} = 10\\log\\left(1 + \\frac{m^2}{2}\\right)$",
+            given: "$m = 0.6$",
+            work: "1. Compute power ratio $P_T / P_c$:\n   $1 + \\frac{0.6^2}{2} = 1 + 0.18 = 1.18$\n2. Convert ratio to dB:\n   $\\Delta\\text{dB} = 10\\log(1.18) = 0.72\\text{ dB}$",
+            answer: "$0.72\\text{ dB}$"
+          },
           {
             q: "The antenna current of an AM transmitter is 8 A unmodulated and rises to 8.93 A when modulated by a single sine wave. Find the percent modulation (%M).",
             expected: 70.1,
@@ -3108,7 +3136,9 @@ const MODULES = [
         identifications: [
           { q: "An AM scheme where intelligence is superimposed on the carrier at the last possible stage before the antenna, allowing efficient Class C amplification.", a: "High-level modulation" },
           { q: "An AM scheme where modulation occurs before the final stage, requiring linear (Class A, AB, or B) RF amplifiers afterward.", a: "Low-level modulation" },
-          { q: "In a simple unbiased transistor modulator, what is the maximum required intelligence power relative to carrier power for 100% modulation?", a: "One-half the carrier power (Pc / 2)" }
+          { q: "In a simple unbiased transistor modulator, what is the maximum required intelligence power relative to carrier power for 100% modulation?", a: "One-half the carrier power (Pc / 2)" },
+          { q: "Why is a modulation transformer used in a high-level Class C collector modulator?", a: "To couple the audio modulating voltage in series with the DC supply so the RF stage's supply voltage varies with the audio signal" },
+          { q: "Why does high-level modulation work with Class C RF amplifiers while low-level modulation does not?", a: "High-level modulates the DC supply of a constant-amplitude RF stage, whereas low-level already has an AM envelope that Class C would clip and distort" }
         ],
         enumerations: [
           {
