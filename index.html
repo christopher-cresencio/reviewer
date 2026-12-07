@@ -1135,6 +1135,108 @@
     z-index: 95;
   }
 
+
+  /* ===== Guided 1-Step Focus Mode (Anti-Info-Dump) ===== */
+  .module-panel.is-focus-mode .recap-box,
+  .module-panel.is-focus-mode details.source-ref,
+  .module-panel.is-focus-mode .page-controls,
+  .module-panel.is-focus-mode section.topic {
+    display: none !important;
+  }
+  .module-panel:not(.is-focus-mode) .focus-deck {
+    display: none !important;
+  }
+  .focus-deck {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .focus-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .focus-mode-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .focus-mode-btn {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border-bottom-width: 2px !important;
+  }
+  .focus-mode-btn.active {
+    background: var(--ink);
+    color: var(--card);
+    border-color: var(--ink);
+  }
+  .focus-progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: var(--mono);
+  }
+  .focus-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .focus-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--mod-accent, var(--ok));
+    transition: width 0.2s ease;
+  }
+  .focus-stage .q-item {
+    margin: 0;
+    box-shadow: none;
+  }
+  .focus-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .focus-complete-card {
+    text-align: center;
+    padding: 24px 16px;
+    background: var(--surface);
+    border: 1.5px dashed var(--ok);
+    border-radius: 12px;
+  }
+  .focus-complete-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+  }
+  .focus-complete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  /* Tighten mainTabs pill padding so all 10 tabs fit cleanly */
+  nav.tabs { gap: 5px; }
+  nav.tabs button { padding: 5px 10px; font-size: 12.5px; }
+  nav.tabs button[data-tab="master"],
+  nav.tabs button[data-tab="exam"] { padding: 5px 11px; }
+
   @media (max-width: 640px) {
     .hero-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .hero-banner { padding: 12px 13px; }
@@ -1484,24 +1586,26 @@ const MODULES = [
     id: "mod1",
     title: "Module 1: Introduction to Communication",
     recap: [
-      "A communication system has three core blocks: Transmitter (prepares/modulates signal), Channel (wire or wireless medium), and Receiver (recovers original message).",
-      "Channel impairments differ by cause and fix: Noise (random energy -> narrower BW/filter), Interference (human-made signals -> filter), Distortion (waveform change -> equalizer), Attenuation (loss -> amplifier).",
+      "A communication system has three core blocks: Transmitter (oscillators, filters, modulators), Channel (wire or wireless medium), and Receiver (amplifiers, demodulator, output transducer).",
+      "Channel impairments differ by cause and fix: Noise (random natural energy -> filter/narrower BW), Interference (human-made signals -> filter), Distortion (waveform shape change -> equalizer), Attenuation (amplitude loss -> amplifier).",
       "Transmission modes: Simplex (one-way, e.g. AM/TV broadcast), Half-duplex (two-way alternately, e.g. walkie-talkie), Full-duplex (two-way simultaneously, e.g. cellular phone).",
       "Wavelength λ = c/f (c = 3×10⁸ m/s) shrinks as frequency rises; low audio frequencies (e.g. 1 kHz -> 75 km quarter-wave) cannot be radiated directly without modulation.",
-      "Radio spectrum bands (ELF to EHF) each span one decade (30 Hz to 300 GHz), and signal bandwidth BW = f₂ − f₁ measures occupied spectrum."
+      "Radio bands (ELF to EHF) each span one decade (30 Hz–300 GHz), BW = f₂ − f₁, and spectrum is managed by FCC (US), NTC (Philippines), and ITU (global)."
     ],
     sections: [
       {
         id: "m1-s1",
-        title: "1.1–1.3 System Blocks, Media & Transmission Modes",
+        title: "1.1–1.3 System Blocks, Media, Analog vs Digital & Modes",
         learnHtml: `
-          <p><strong>Communication</strong> is the process of sending and/or receiving messages between two or more points via electronic, electromagnetic, or radio waves. Every system has three basic blocks: <strong>Transmitter</strong> (converts message into a signal suited to the medium), <strong>Communication Channel</strong> (physical medium), and <strong>Receiver</strong> (recovers the original message).</p>
-          <p><strong>Channel Media:</strong></p>
+          <p><strong>Communication</strong> is the process of sending and/or receiving messages between two or more points via electronic, electromagnetic, or radio waves. <strong>Information</strong> is what is conveyed; a <strong>message</strong> is its physical form (voice, video, data).</p>
+          <p><strong>Three Core System Blocks:</strong></p>
           <ul>
-            <li><strong>Wire (guided):</strong> Twisted pair, coaxial cable, optical fiber — signal is confined near the conductor/fiber.</li>
-            <li><strong>Wireless (unguided):</strong> Ground wave, skywave, space/line-of-sight, satellite link — radiated through free space.</li>
+            <li><strong>Transmitter:</strong> Converts the message into an electrical/EM signal suited to the medium using <em>oscillators, filters, and modulators</em> (e.g., microphone + RF transmitter).</li>
+            <li><strong>Communication Channel:</strong> The medium carrying the signal. <strong>Wire (guided)</strong> media confine the signal (twisted pair, coaxial cable, optical fiber). <strong>Wireless (unguided)</strong> media radiate into space (ground wave at LF/MF hugging Earth, skywave at HF bouncing off the ionosphere, line-of-sight space wave at VHF/UHF/microwave, satellite).</li>
+            <li><strong>Receiver:</strong> Recovers the original message using <em>amplifiers, filters, and a demodulator</em> (e.g., radio receiver + speaker).</li>
           </ul>
-          <p><strong>Directional Modes:</strong> <strong>Simplex</strong> (one-way only: AM/FM/TV broadcast), <strong>Half-duplex</strong> (two-way alternately: walkie-talkie / push-to-talk), <strong>Full-duplex</strong> (two-way simultaneously: telephone, cellular).</p>
+          <p><strong>Analog vs. Digital Systems:</strong> An <strong>analog signal</strong> varies continuously with time (e.g., human voice; AM/FM radio, landline phone). A <strong>digital signal</strong> uses discrete elements/levels (e.g., keyboard characters, binary 1/0; computer networks, cellular data). Digital repeaters <em>regenerate</em> clean pulses, preventing noise buildup across hops.</p>
+          <p><strong>Directional Modes:</strong> <strong>Simplex</strong> (one-way street: AM/FM/TV broadcast), <strong>Half-duplex</strong> (one-lane bridge, alternating: walkie-talkie / push-to-talk), <strong>Full-duplex</strong> (two-lane highway, simultaneous: phone call, cellular).</p>
         `,
         explains: [
           {
@@ -1509,20 +1613,34 @@ const MODULES = [
             meaning: "Simplex needs only one path in one direction; half-duplex shares one path by taking turns (push-to-talk); full-duplex needs two separate frequency bands, time slots, or physical paths to talk and listen simultaneously.",
             matters: "Explains why walkie-talkies cut off the other person while transmitting, whereas cell phones use separate uplink/downlink bands.",
             trap: "Two-way radio (walkie-talkie) is NOT full-duplex—only one party can transmit at a time."
+          },
+          {
+            phrase: "Ground wave vs. Skywave vs. Space wave (line-of-sight)",
+            meaning: "Low/Medium frequencies (LF/MF, like AM radio) bend along Earth's surface (ground wave). High frequencies (HF, 3–30 MHz) refract off the ionosphere for global reach (skywave). VHF/UHF/SHF pass straight through the ionosphere, requiring line-of-sight towers or satellites (space wave).",
+            matters: "Explains why AM stations reach beyond the horizon, shortwave crosses oceans, and FM/TV/Wi-Fi need tall towers or satellites.",
+            trap: "Do not confuse skywave (ionosphere bounce at HF) with satellite links (UHF/SHF passing through the ionosphere)."
+          },
+          {
+            phrase: "Why digital systems resist cumulative noise better than analog systems",
+            meaning: "An analog repeater amplifies both the signal and any noise picked up on the way. A digital repeater only needs to decide if a pulse is a 1 or 0, then transmits a brand-new, noise-free pulse.",
+            matters: "Explains why long-haul fiber and cellular networks are digital.",
+            trap: "Digital signals still suffer from noise and bandwidth limits—they just tolerate more noise before bit errors occur."
           }
         ],
         identifications: [
           { q: "Why can a 1-kHz voice or audio signal NOT simply be fed directly into a practical antenna for wireless broadcast?", a: "Its wavelength is 300 km, requiring an impractically huge quarter-wave antenna (75 km)" },
           { q: "A user on a walkie-talkie cannot hear the other person while holding down the push-to-talk button. Which transmission mode causes this?", a: "Half-duplex" },
-          { q: "Which block of a communication system is responsible for matching and converting the baseband message into a signal suitable for the channel?", a: "Transmitter" },
+          { q: "Which block of a communication system contains oscillators, filters, and modulators to prepare the signal for the channel?", a: "Transmitter" },
+          { q: "Which block of a communication system contains amplifiers and a demodulator to recover the original human-readable message?", a: "Receiver" },
           { q: "Why does a coaxial cable or optical fiber suffer far less external interference than a skywave link?", a: "It is a wire (guided) medium that confines the signal within the cable rather than radiating into open space" },
           { q: "In the broadband sine-wave equation v = Vp sin(2πft + θ), what happens to the waveform's peak voltage if frequency f doubles?", a: "Nothing — Vp is the peak amplitude and is independent of frequency f" },
-          { q: "Why does an analog communication system suffer cumulative noise when amplified over many repeaters, whereas digital regenerators resist it?", a: "Analog repeaters amplify noise along with the signal, while digital receivers only need to distinguish discrete 1/0 levels" },
-          { q: "Why are multiple radio stations able to broadcast simultaneously in the same city without colliding into one unreadable signal?", a: "Each station is assigned a separate carrier frequency band (spectrum management / FDM)" }
+          { q: "Why does an analog communication system suffer cumulative noise when amplified over many repeaters, whereas digital regenerators resist it?", a: "Analog repeaters amplify noise along with the signal, while digital receivers regenerate fresh discrete 1/0 pulses" },
+          { q: "Why are multiple radio stations able to broadcast simultaneously in the same city without colliding into one unreadable signal?", a: "Each station is assigned a separate carrier frequency band (spectrum management / FDM)" },
+          { q: "Which wireless propagation mode bends along the Earth's curvature at LF/MF, and which refracts off the ionosphere at HF?", a: "Ground wave (LF/MF) and Skywave (HF)" }
         ],
         enumerations: [
           {
-            q: "Enumerate the 3 basic blocks of an electronic communication system.",
+            q: "Enumerate the 3 basic blocks of an electronic communication system in signal-flow order.",
             ordered: true,
             items: [
               { label: "Transmitter", aliases: ["tx"] },
@@ -1540,15 +1658,24 @@ const MODULES = [
               { label: "Wire", aliases: ["guided"] },
               { label: "Wireless", aliases: ["unguided"] }
             ]
+          },
+          {
+            q: "Enumerate the 3 directional modes of transmission.",
+            ordered: false,
+            items: [
+              { label: "Simplex", aliases: ["one way"] },
+              { label: "Half-duplex", aliases: ["half duplex"] },
+              { label: "Full-duplex", aliases: ["full duplex", "duplex"] }
+            ]
           }
         ],
         calculations: []
       },
       {
         id: "m1-s2",
-        title: "1.4 Channel Impairments & Remedies",
+        title: "1.4 Channel Impairments, Limitations & Remedies",
         learnHtml: `
-          <p>As a signal travels through a channel, four distinct impairments degrade it—and each has a specific engineering remedy:</p>
+          <p>Every communication channel faces two fundamental limits: <strong>Noise</strong> (random unwanted energy) and <strong>Bandwidth</strong> (available frequency span). As a signal travels, four distinct impairments degrade it—each with a specific fix:</p>
           <table class="data-table">
             <thead><tr><th>Impairment</th><th>Physical Cause</th><th>Primary Remedy</th></tr></thead>
             <tbody>
@@ -1571,7 +1698,8 @@ const MODULES = [
           { q: "Digital pulses arrive at the receiver with rounded-off edges because high-frequency harmonics were delayed or attenuated differently. Name the impairment and its usual remedy.", a: "Distortion; Equalizer" },
           { q: "Why does simply adding an amplifier at the receiver NOT cure a signal buried in random hiss (noise)?", a: "An amplifier boosts both the signal and the noise together; you must filter and narrow the bandwidth" },
           { q: "A 60-Hz hum from nearby AC power lines couples into an audio line. Is this noise or interference, and what is the remedy?", a: "Interference (extraneous human-made signal); Filter (notch or high-pass)" },
-          { q: "A signal arrives very weak 50 km from the transmitter, though its waveform shape is intact. Name the impairment and its remedy.", a: "Attenuation; Amplifier (or repeater)" }
+          { q: "A signal arrives very weak 50 km from the transmitter, though its waveform shape is intact. Name the impairment and its remedy.", a: "Attenuation; Amplifier (or repeater)" },
+          { q: "What are the two fundamental physical limitations of any communication channel?", a: "Noise and Bandwidth" }
         ],
         enumerations: [
           {
@@ -1583,20 +1711,27 @@ const MODULES = [
               { label: "Distortion", aliases: [] },
               { label: "Attenuation", aliases: [] }
             ]
+          },
+          {
+            q: "Enumerate the 2 fundamental limitations of communication.",
+            ordered: false,
+            items: [
+              { label: "Noise", aliases: [] },
+              { label: "Bandwidth", aliases: ["bw"] }
+            ]
           }
         ],
         calculations: []
       },
       {
         id: "m1-s3",
-        title: "1.5–1.8 Spectrum, Wavelength, Bandwidth & Milestones",
+        title: "1.5–1.8 Spectrum, Wavelength, Agencies & History",
         learnHtml: `
-          <p><strong>Wavelength &amp; Frequency:</strong> $\\lambda = \\frac{c}{f}$ where $c = 3 \\times 10^8\\text{ m/s}$. Because $\\lambda \\propto 1/f$, higher frequencies have shorter wavelengths and need smaller antennas ($L = \\lambda/4$ Marconi, $L = \\lambda/2$ Hertz).</p>
-          <p><strong>Bandwidth:</strong> $BW = f_2 - f_1$ (independent of where the channel sits in the spectrum).</p>
+          <p><strong>Wavelength &amp; Frequency:</strong> $\\lambda = \\frac{c}{f}$ where $c = 3 \\times 10^8\\text{ m/s}$. Because $\\lambda \\propto 1/f$, higher frequencies have shorter wavelengths and need smaller antennas ($L = \\lambda/4$ Marconi, $L = \\lambda/2$ Hertz). Bandwidth $BW = f_2 - f_1$ is independent of carrier frequency.</p>
           <table class="data-table">
             <thead><tr><th>Band</th><th>Frequency Range</th><th>Typical Uses</th></tr></thead>
             <tbody>
-              <tr><td><strong>ELF / VF / VLF</strong></td><td>30 Hz – 30 kHz</td><td>Power/submarine (ELF), voice 300–3000 Hz (VF), navigation (VLF)</td></tr>
+              <tr><td><strong>ELF / VF / VLF</strong></td><td>30 Hz – 30 kHz</td><td>Submarine/power (ELF), voice 300–3000 Hz (VF), navigation (VLF)</td></tr>
               <tr><td><strong>LF / MF</strong></td><td>30 kHz – 3 MHz</td><td>Aeronautical/maritime (LF), AM broadcast 535–1605 kHz (MF)</td></tr>
               <tr><td><strong>HF</strong></td><td>3 – 30 MHz</td><td>Shortwave, amateur radio, skywave propagation</td></tr>
               <tr><td><strong>VHF</strong></td><td>30 – 300 MHz</td><td>FM broadcast (88–108 MHz), VHF TV, aviation</td></tr>
@@ -1604,7 +1739,8 @@ const MODULES = [
               <tr><td><strong>SHF / EHF</strong></td><td>3 – 300 GHz</td><td>Wi-Fi 5.8 GHz, radar, satellite (SHF); 28 GHz+ mmWave (EHF)</td></tr>
             </tbody>
           </table>
-          <p><strong>Historical Order:</strong> Telegraph (1837) &rarr; Telephone (1876) &rarr; Discovery of radio waves (1887) &rarr; Vacuum tubes/radio (1904–1906) &rarr; Transistor (1948) &rarr; IC (1959) &rarr; Satellites/Internet (1958+).</p>
+          <p><strong>Spectrum Management Agencies:</strong> <strong>FCC</strong> (Federal Communications Commission, US), <strong>NTC</strong> (National Telecommunications Commission, Philippines), and <strong>ITU</strong> (International Telecommunication Union, global coordination).</p>
+          <p><strong>History Order:</strong> Wire (Telegraph 1837, Telephone 1876) &rarr; Wireless (Radio waves 1887, Marconi/radio 1901–1906) &rarr; Electronics (Vacuum tubes 1904, Transistor 1948, IC 1959) &rarr; Networks (Satellites/Internet 1958+).</p>
         `,
         explains: [
           {
@@ -1612,6 +1748,12 @@ const MODULES = [
             meaning: "Every band starts at 3×10ⁿ Hz and ends at 3×10ⁿ⁺¹ Hz (e.g., MF: 300 kHz–3 MHz; VHF: 30–300 MHz; UHF: 300 MHz–3 GHz).",
             matters: "Lets you identify any frequency's band immediately without memorizing a giant table.",
             trap: "1000 kHz = 1 MHz, which sits inside MF (300 kHz–3 MHz), NOT HF!"
+          },
+          {
+            phrase: "Bandwidth is the 'number of highway lanes', not the highway mile-marker",
+            meaning: "Whether a 6-MHz TV channel sits at 54–60 MHz (VHF) or 470–476 MHz (UHF), it still holds 6 MHz of spectrum. Higher carrier frequency does NOT mean wider signal bandwidth.",
+            matters: "Stops students from thinking higher-frequency carriers automatically have wider bandwidth.",
+            trap: "Always compute BW = f₂ − f₁, never f₂ + f₁ or f_c."
           }
         ],
         identifications: [
@@ -1620,7 +1762,8 @@ const MODULES = [
           { q: "Arrange in chronological order: transistor, telephone, discovery of radio waves, telegraph.", a: "Telegraph (1837), telephone (1876), discovery of radio waves (1887), transistor (1948)" },
           { q: "Which EM bands correspond to (a) 2.4 GHz Wi-Fi, (b) 5.8 GHz Wi-Fi, (c) 98.5 MHz FM, and (d) 1000 kHz AM?", a: "(a) UHF, (b) SHF, (c) VHF, (d) MF" },
           { q: "If a 6-MHz TV channel is moved from VHF (54–60 MHz) to UHF (470–476 MHz), does its bandwidth change?", a: "No — bandwidth is f₂ − f₁ = 6 MHz regardless of how high the carrier frequency is" },
-          { q: "Why does skywave propagation work well in the HF band (3–30 MHz) but pass straight through the ionosphere at UHF/SHF?", a: "The ionosphere refracts HF waves back to Earth, whereas higher-frequency UHF/SHF waves penetrate the ionosphere (used for satellites)" }
+          { q: "Why does skywave propagation work well in the HF band (3–30 MHz) but pass straight through the ionosphere at UHF/SHF?", a: "The ionosphere refracts HF waves back to Earth, whereas higher-frequency UHF/SHF waves penetrate the ionosphere (used for satellites)" },
+          { q: "Name the three spectrum management bodies: US domestic regulator, Philippine domestic regulator, and global international body.", a: "FCC (United States), NTC (Philippines), and ITU (International)" }
         ],
         enumerations: [
           {
@@ -1632,9 +1775,34 @@ const MODULES = [
               { label: "Electronics (vacuum tubes, transistors, ICs)", aliases: ["electronics"] },
               { label: "Networks (satellites, cellular, Internet)", aliases: ["networks"] }
             ]
+          },
+          {
+            q: "Enumerate the 3 spectrum management agencies (US, Philippines, Global).",
+            ordered: false,
+            items: [
+              { label: "FCC", aliases: ["federal communications commission"] },
+              { label: "NTC", aliases: ["national telecommunications commission"] },
+              { label: "ITU", aliases: ["international telecommunication union"] }
+            ]
           }
         ],
         calculations: [
+          {
+            q: "Ex 1.1: An FM station broadcasts at 99.5 MHz. Find its wavelength λ (in m).",
+            expected: 3.015, unit: "m", tol: 0.03,
+            formula: "$\\lambda = \\frac{c}{f}$",
+            given: "$c = 3 \\times 10^8\\text{ m/s}$, &nbsp; $f = 99.5\\text{ MHz} = 99.5 \\times 10^6\\text{ Hz}$",
+            work: "1. Divide speed of light by frequency:\n   $\\lambda = \\frac{3 \\times 10^8}{99.5 \\times 10^6} = 3.015\\text{ m}$",
+            answer: "$3.015\\text{ m}$"
+          },
+          {
+            q: "Ex 1.3: A voice telephone channel passes frequencies from 300 Hz to 3400 Hz. Find its bandwidth BW (in Hz).",
+            expected: 3100, unit: "Hz", tol: 5,
+            formula: "$BW = f_2 - f_1$",
+            given: "$f_2 = 3400\\text{ Hz}$, &nbsp; $f_1 = 300\\text{ Hz}$",
+            work: "1. Subtract lower edge from upper edge:\n   $BW = 3400 - 300 = 3100\\text{ Hz} = 3.1\\text{ kHz}$",
+            answer: "$3100\\text{ Hz}$ ($3.1\\text{ kHz}$)"
+          },
           {
             q: "P1.1: An AM station transmits at 600 kHz. Find its wavelength λ (in m).",
             expected: 500, unit: "m", tol: 1,
@@ -1668,7 +1836,15 @@ const MODULES = [
             answer: "$6\\text{ MHz}$"
           },
           {
-            q: "P1.5: Find the wavelength of a 28-GHz mmWave signal in millimetres (mm).",
+            q: "P1.5(a): How many times longer is the wavelength at 100 kHz than at 100 MHz?",
+            expected: 1000, unit: "×", tol: 1,
+            formula: "$\\frac{\\lambda_1}{\\lambda_2} = \\frac{f_2}{f_1}$",
+            given: "$f_1 = 100\\text{ kHz} = 10^5\\text{ Hz}$, &nbsp; $f_2 = 100\\text{ MHz} = 10^8\\text{ Hz}$",
+            work: "1. Since $\\lambda \\propto 1/f$, take the frequency ratio:\n   $\\frac{100\\text{ MHz}}{100\\text{ kHz}} = \\frac{10^8}{10^5} = 1000$ times longer.",
+            answer: "$1000\\times$ longer"
+          },
+          {
+            q: "P1.5(b): Find the wavelength of a 28-GHz mmWave signal in millimetres (mm).",
             expected: 10.7, unit: "mm", tol: 0.2,
             formula: "$\\lambda = \\frac{c}{f}$",
             given: "$c = 3 \\times 10^8\\text{ m/s}$, &nbsp; $f = 28\\text{ GHz} = 28 \\times 10^9\\text{ Hz}$",
@@ -1691,11 +1867,11 @@ const MODULES = [
     id: "mod2",
     title: "Module 2: Gain, Attenuation, Decibels, Filters & Fourier",
     recap: [
-      "Gain A = Output/Input is unitless; cascaded linear ratios multiply (AT = A₁A₂···), while decibels add (dBT = dB₁ + dB₂ + ···), turning huge ratios into manageable numbers.",
-      "Power uses 10 log(P₂/P₁) while voltage and current use 20 log(V₂/V₁) (assuming equal resistance) because P ∝ V²; antilogs are Ap = 10^(dB/10) and Av = 10^(dB/20).",
-      "Reference levels: dBm (1 mW), dBW (1 W, dBm = dBW + 30), dBf (10⁻¹⁵ W), and dBc (relative to carrier); remember dB + dB = dB, dBm + dB = dBm, never dBm + dBm.",
-      "At resonance fr = 1/(2π√LC), XL = XC; quality factor Q = XL/R sets selectivity BW = fr/Q, and practical parallel tanks have Req = Rw(Q² + 1).",
-      "RC cutoff fco = 1/(2πRC) gives −3 dB (half-power, 70.7% voltage) and rolls off at 6 dB/octave (20 dB/decade); Fourier shows square waves contain odd harmonics Vn = 4V/(nπ)."
+      "Gain A = Output/Input is unitless; cascaded linear ratios multiply (AT = A₁A₂···), while decibels add (dBT = dB₁ + dB₂ + ···), turning huge ratios into simple sums.",
+      "Power uses 10 log(P₂/P₁) while voltage and current use 20 log(V₂/V₁) (equal R) because P ∝ V²; antilogs are Ap = 10^(dB/10) and Av = 10^(dB/20).",
+      "Reference levels: dBm (1 mW), dBW (1 W, dBm = dBW + 30), dBf (10⁻¹⁵ W), and dBc (carrier ref); remember dB + dB = dB, dBm + dB = dBm, never dBm + dBm.",
+      "At resonance fr = 1/(2π√LC), XL = XC; Q = XL/R sets BW = fr/Q and Q-magnification VC = Q·Vin; skin effect raises RF resistance by crowding current to the surface.",
+      "Filters: Butterworth (flattest), Chebyshev (steepest w/ ripple), Bessel (constant delay), Cauer (steepest stopband), plus SAW/crystal/active/switched-capacitor; Fourier square wave has odd harmonics Vn = 4V/(nπ)."
     ],
     sections: [
       {
@@ -1704,7 +1880,7 @@ const MODULES = [
         learnHtml: `
           <p><strong>Linear Ratios:</strong> $A_v = V_{out}/V_{in}$, $A_i = I_{out}/I_{in}$, $A_p = P_{out}/P_{in}$. Attenuation has $A &lt; 1$ (e.g. voltage divider $A = R_2/(R_1+R_2)$). In a cascade, ratios multiply: $A_T = A_1 A_2 \\cdots A_n$.</p>
           <p><strong>Decibels:</strong> $\\text{dB}_P = 10\\log(P_2/P_1)$, $\\text{dB}_V = 20\\log(V_2/V_1)$, $\\text{dB}_I = 20\\log(I_2/I_1)$ (equal $R$). Positive dB = gain; negative dB = loss. Cascaded dB values <strong>add</strong>: $\\text{dB}_T = \\text{dB}_1 + \\text{dB}_2 + \\dots$.</p>
-                    <table class="data-table">
+          <table class="data-table">
             <thead><tr><th>Ratio</th><th>Power dB (10 log)</th><th>Voltage/Current dB (20 log)</th></tr></thead>
             <tbody>
               <tr><td><strong>2×</strong> (or 0.5×)</td><td>+3 dB (−3 dB)</td><td>+6 dB (−6 dB)</td></tr>
@@ -1735,7 +1911,8 @@ const MODULES = [
           { q: "What is the difference between dBm, dBW, dBf, and dBc?", a: "dBm references 1 mW, dBW references 1 W, dBf references 1 fW (10⁻¹⁵ W), and dBc references the carrier power" },
           { q: "Why can a passive voltage divider R₂/(R₁ + R₂) never produce a gain greater than 1 (or positive dB)?", a: "Because R₁ + R₂ > R₂ for positive resistances, so Vout/Vin < 1 and dB < 0 (attenuation)" },
           { q: "If two amplifiers each have a voltage gain of 10× (with equal input/output R), what is their total voltage gain in dB?", a: "40 dB (20 dB + 20 dB, or 20 log 100 = 40 dB)" },
-          { q: "A 100-W transmitter is compared to a 1-mW reference. Why is its dBm value always 30 higher than its dBW value?", a: "Because 1 W = 1000 mW = 10³ mW, and 10 log(1000) = +30 dB" }
+          { q: "A 100-W transmitter is compared to a 1-mW reference. Why is its dBm value always 30 higher than its dBW value?", a: "Because 1 W = 1000 mW = 10³ mW, and 10 log(1000) = +30 dB" },
+          { q: "If an amplifier's output power is LESS than its input power, is its dB value positive or negative, and what is it called?", a: "Negative; it is a loss (attenuation)" }
         ],
         enumerations: [
           {
@@ -1746,9 +1923,27 @@ const MODULES = [
               { label: "dBm + dB = dBm", aliases: ["dbm+db=dbm"] },
               { label: "dBf + dB = dBf", aliases: ["dbf+db=dbf"] }
             ]
+          },
+          {
+            q: "Enumerate the 4 decibel reference levels (1 mW, 1 W, 1 fW, Carrier).",
+            ordered: false,
+            items: [
+              { label: "dBm", aliases: [] },
+              { label: "dBW", aliases: [] },
+              { label: "dBf", aliases: [] },
+              { label: "dBc", aliases: [] }
+            ]
           }
         ],
         calculations: [
+          {
+            q: "Ex 2.10: A 40-dBm transmitter feeds 30 m of cable losing 0.1 dB/m, then a +12 dB amplifier. Find output power in W.",
+            expected: 79.4, unit: "W", tol: 1.0,
+            formula: "$P_{out(\\text{dBm})} = P_{in(\\text{dBm})} + \\sum \\text{dB}$ &nbsp;|&nbsp; $P = 10^{\\text{dBm}/10}\\text{ mW}$",
+            given: "$P_{in} = 40\\text{ dBm}$, &nbsp; cable loss $= 30\\times 0.1 = 3\\text{ dB}$, &nbsp; amp $= +12\\text{ dB}$",
+            work: "1. Add gains and subtract cable loss:\n   $P_{out} = 40 - 3 + 12 = 49\\text{ dBm}$\n2. Convert 49 dBm to watts:\n   $P = 10^{49/10}\\text{ mW} = 79{,}433\\text{ mW} = 79.4\\text{ W}$",
+            answer: "$49\\text{ dBm} = 79.4\\text{ W}$"
+          },
           {
             q: "P2.1: An amplifier has Vin = 5 mV and Vout = 2 V. Find the voltage gain in dB.",
             expected: 52.04, unit: "dB", tol: 0.1,
@@ -1817,19 +2012,35 @@ const MODULES = [
       },
       {
         id: "m2-s2",
-        title: "2.4–2.6 Tuned Circuits, Filters & Fourier Theory",
+        title: "2.4–2.6 Skin Effect, Resonance, Filters & Fourier",
         learnHtml: `
           ${SVGS.filtersAndResonance}
-          <p><strong>Reactance &amp; Resonance:</strong> $X_C = \\frac{1}{2\\pi f C}$, $X_L = 2\\pi f L$. Resonance occurs when $X_L = X_C$: $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$. Quality factor $Q = X_L/R$ sets selectivity: $BW = f_r/Q$, half-power (−3 dB, 70.7%) points $f_{1,2} \\approx f_r \\mp BW/2$. Practical parallel tank: $R_{eq} = R_w(Q^2+1)$.</p>
-          <p><strong>5 Basic Filters:</strong> Low-pass, High-pass, Bandpass, Band-reject (Notch/trap), All-pass (phase equalizer). RC cutoff $f_{co} = \\frac{1}{2\\pi RC}$; first-order loss $= 10\\log[1+(f/f_{co})^2]$ (6 dB/oct, 20 dB/dec).</p>
-          <p><strong>Fourier Theory:</strong> Any periodic wave is a sum of sine/cosine harmonics. A square wave of peak $V$ has odd harmonics $V_n = \\frac{4V}{n\\pi}$ ($n = 1, 3, 5, \\dots$).</p>
+          <p><strong>Reactance &amp; Skin Effect:</strong> $X_C = \\frac{1}{2\\pi f C}$, $X_L = 2\\pi f L$. At VHF/UHF/microwave, the <strong>skin effect</strong> forces electrons to crowd near the outer surface of a conductor, shrinking usable cross-section and raising effective resistance (hence silver-plated/hollow RF conductors).</p>
+          <p><strong>Resonance:</strong> Occurs when $X_L = X_C$: $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$. Quality factor $Q = X_L/R$ sets selectivity: $BW = f_r/Q$, half-power (−3 dB, 70.7%) points $f_{1,2} \\approx f_r \\mp BW/2$, and <strong>Q-magnification</strong> $V_C = Q \\cdot V_{in}$. Practical parallel tank: $R_{eq} = R_w(Q^2+1)$.</p>
+          <p><strong>5 Basic Filters &amp; LC Families:</strong> Low-pass, High-pass, Bandpass, Band-reject (Notch/trap), All-pass (phase equalizer). RC cutoff $f_{co} = \\frac{1}{2\\pi RC}$; first-order loss $= 10\\log[1+(f/f_{co})^2]$ (6 dB/oct, 20 dB/dec).</p>
+          <table class="data-table">
+            <thead><tr><th>LC Filter Family</th><th>Key Trade-Off / Characteristic</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Butterworth</strong></td><td>Maximum passband flatness, uniform roll-off</td></tr>
+              <tr><td><strong>Chebyshev</strong></td><td>Steepest initial roll-off / selectivity, but has passband ripple</td></tr>
+              <tr><td><strong>Cauer (Elliptic)</strong></td><td>Deepest stopband attenuation, ripple in both passband &amp; stopband</td></tr>
+              <tr><td><strong>Bessel (Thomson)</strong></td><td>Constant time delay (best pulse shape) in passband</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Specialized Filters &amp; Fourier:</strong> Mechanical, Crystal/Ceramic, <strong>SAW</strong> (surface acoustic wave for UHF/cell/radar), Active (RC + op-amp, state-variable gives LPF/HPF/BPF at once), and <strong>Switched-Capacitor (SCF)</strong> (replaces resistors with MOSFET-switched capacitors on ICs). Fourier square wave odd harmonics: $V_n = \\frac{4V}{n\\pi}$ ($n = 1, 3, 5, \\dots$).</p>
         `,
         explains: [
           {
-            phrase: "Why high-Q tuned circuits give narrow bandwidth (BW = fr / Q)",
-            meaning: "Lower coil resistance R raises Q = XL/R, making the resonance peak sharper so frequencies away from fr drop off faster.",
-            matters: "Explains how a radio receiver selects one station (bandpass) while rejecting adjacent channels.",
-            trap: "In a series resonant circuit, impedance at fr is MINIMUM (equal to R); in a parallel tank, impedance at fr is MAXIMUM (equal to Rw(Q²+1))."
+            phrase: "Analogy: Skin effect as a 'crowded highway'",
+            meaning: "At RF, alternating magnetic fields push current into the outer 'lane' of the wire, leaving the center empty. Smaller usable area = higher resistance.",
+            matters: "Explains why RF coils use thick/silver-plated wire or hollow tubing and why surface-mount chip resistors beat long-lead resistors.",
+            trap: "Skin effect INCREASES resistance at high frequencies; it does not decrease it."
+          },
+          {
+            phrase: "Why high-Q tuned circuits give narrow bandwidth (BW = fr / Q) and Q-magnification",
+            meaning: "Lower resistance R raises Q = XL/R, making the resonance peak sharper (narrow BW) AND multiplying capacitor/inductor voltage by Q (VC = Q·Vin) at fr.",
+            matters: "Explains how a weak 3-µV radio signal becomes 450 µV at the tuner output (Example 2.18).",
+            trap: "Series resonant impedance at fr is MINIMUM (R); parallel tank impedance at fr is MAXIMUM (Rw(Q²+1))."
           },
           {
             phrase: "Why a square wave needs wide channel bandwidth (Fourier)",
@@ -1845,7 +2056,10 @@ const MODULES = [
           { q: "What does −3 dB at a filter's cutoff frequency mean in terms of power and voltage?", a: "Half power (50% of passband power) and 70.7% (1/√2) of passband voltage" },
           { q: "In an RC low-pass filter, what is the relationship between R and XC at the cutoff frequency fco = 1/(2πRC)?", a: "XC = R, so the output voltage drops to 1/√2 (70.7%) of input and power drops by half (−3 dB)" },
           { q: "If you double the frequency above fco in a first-order RC low-pass filter, by how many dB does the signal drop?", a: "6 dB (6 dB/octave, or 20 dB per decade)" },
-          { q: "Why does an all-pass filter have flat amplitude across all frequencies yet still serve a critical purpose?", a: "It shifts phase without changing amplitude, acting as a phase equalizer to fix delay distortion" }
+          { q: "Why does an all-pass filter have flat amplitude across all frequencies yet still serve a critical purpose?", a: "It shifts phase without changing amplitude, acting as a phase equalizer to fix delay distortion" },
+          { q: "Why are high-frequency RF conductors often silver-plated or made from hollow tubes?", a: "Because of the skin effect — VHF/UHF currents crowd onto the outer surface, leaving the core unused" },
+          { q: "Which LC filter family gives maximum passband flatness, and which gives constant time delay?", a: "Butterworth (flattest passband) and Bessel / Thomson (constant time delay)" },
+          { q: "How does a Switched-Capacitor Filter (SCF) build a tuned filter inside an IC without resistors or inductors?", a: "It replaces every resistor with a capacitor switched by MOSFET switches alongside op amps" }
         ],
         enumerations: [
           {
@@ -1858,9 +2072,46 @@ const MODULES = [
               { label: "Band-reject (Notch)", aliases: ["band reject", "notch", "band-stop", "trap"] },
               { label: "All-pass", aliases: ["all pass", "phase equalizer"] }
             ]
+          },
+          {
+            q: "Enumerate the 4 classic LC filter families (Butterworth, Chebyshev, Cauer/Elliptic, Bessel).",
+            ordered: false,
+            items: [
+              { label: "Butterworth", aliases: [] },
+              { label: "Chebyshev", aliases: [] },
+              { label: "Cauer (Elliptic)", aliases: ["cauer", "elliptic", "elliptical"] },
+              { label: "Bessel (Thomson)", aliases: ["bessel", "thomson"] }
+            ]
+          },
+          {
+            q: "Enumerate the 5 specialized filter types in Section 2.5.5.",
+            ordered: false,
+            items: [
+              { label: "Mechanical", aliases: ["mechanical filter"] },
+              { label: "Crystal / Ceramic", aliases: ["crystal", "ceramic"] },
+              { label: "SAW (Surface Acoustic Wave)", aliases: ["saw", "surface acoustic wave"] },
+              { label: "Active (State-variable)", aliases: ["active", "active filter"] },
+              { label: "Switched-capacitor (SCF)", aliases: ["switched capacitor", "scf"] }
+            ]
           }
         ],
         calculations: [
+          {
+            q: "Ex 2.17: What is the resonant frequency fr of a 2.7-pF capacitor and a 33-nH inductor (in MHz)?",
+            expected: 533, unit: "MHz", tol: 5,
+            formula: "$f_r = \\frac{1}{2\\pi\\sqrt{LC}}$",
+            given: "$L = 33\\text{ nH} = 33\\times 10^{-9}\\text{ H}$, &nbsp; $C = 2.7\\text{ pF} = 2.7\\times 10^{-12}\\text{ F}$",
+            work: "1. Multiply $L$ and $C$, take square root, and invert with $2\\pi$:\n   $f_r = \\frac{1}{2\\pi\\sqrt{(33\\times 10^{-9})(2.7\\times 10^{-12})}} = 5.33\\times 10^8\\text{ Hz} = 533\\text{ MHz}$",
+            answer: "$533\\text{ MHz}$"
+          },
+          {
+            q: "Ex 2.18: A series resonant circuit has Q = 150 at 3.5 MHz with an applied voltage of 3 µV. Find the voltage across the capacitor VC (in µV).",
+            expected: 450, unit: "µV", tol: 2,
+            formula: "$V_C = Q \\cdot V_{in}$",
+            given: "$Q = 150$, &nbsp; $V_{in} = 3\\,\\mu\\text{V}$",
+            work: "1. At resonance, capacitor voltage is magnified by $Q$:\n   $V_C = 150 \\times 3\\,\\mu\\text{V} = 450\\,\\mu\\text{V}$ ($BW = 3.5\\text{ MHz}/150 = 23.3\\text{ kHz}$).",
+            answer: "$450\\,\\mu\\text{V}$ ($BW = 23.3\\text{ kHz}$)"
+          },
           {
             q: "P2.9(a): Find the capacitive reactance XC of 220 pF at 455 kHz (in Ω).",
             expected: 1590, unit: "Ω", tol: 10,
@@ -3256,26 +3507,37 @@ function buildSourceRefHtml(modId) {
 }
 
 const TRUE_FALSE_BANK = [
-  { q: "A 6-MHz TV channel moved from VHF to UHF keeps the exact same 6-MHz bandwidth, even though its carrier frequency is much higher.", ans: true, exp: "True — bandwidth depends on the span f₂ − f₁, not on the center/carrier frequency." },
-  { q: "An all-pass filter attenuates high frequencies at 20 dB/decade to remove hiss.", ans: false, exp: "False — an all-pass filter passes all frequencies with flat amplitude and only adjusts phase (phase equalizer)." },
-  { q: "At the −3 dB cutoff frequency of an RC low-pass filter, the capacitive reactance XC equals the resistance R.", ans: true, exp: "True — when XC = R, output voltage is 1/√2 (70.7%) and power is half (−3 dB)." },
-  { q: "A square wave's Fourier series contains both even and odd integer harmonics of the fundamental frequency.", ans: false, exp: "False — a symmetric square wave contains ONLY odd harmonics (n = 1, 3, 5, 7, ...)." },
-  { q: "Shot noise in a semiconductor junction drops to zero if the DC current I is zero, even though thermal noise remains.", ans: true, exp: "True — shot noise requires DC current flow (in = √2BIq), whereas thermal noise only requires T > 0 K." },
-  { q: "In a receiver cascade, Stage 2's noise contribution is divided by Stage 1's power gain A₁, so a high-gain Stage 1 suppresses downstream noise.", ans: true, exp: "True — Friis' formula divides (F₂ − 1) by A₁." },
-  { q: "In multi-tone AM, modulating with 5 kHz and 3 kHz simultaneously produces a bandwidth of 2(5 + 3) = 16 kHz.", ans: false, exp: "False — bandwidth is set only by the highest modulating frequency: BW = 2 × 5 kHz = 10 kHz." },
-  { q: "On a trapezoidal oscilloscope display, curved top and bottom edges indicate amplifier nonlinearity rather than overmodulation.", ans: true, exp: "True — curved sides mean nonlinear distortion, whereas a flat horizontal tail indicates overmodulation (m > 1)." },
-  { q: "Increasing the carrier frequency from 100 kHz to 100 MHz increases the required Marconi quarter-wave antenna length by 1,000 times.", ans: false, exp: "False — λ = c/f is inversely proportional to frequency, so 1000× higher frequency makes the wavelength and antenna 1,000× SHORTER." },
-  { q: "An amplifier is the primary remedy for channel attenuation, whereas an equalizer is the primary remedy for waveform distortion.", ans: true, exp: "True — amplifiers restore lost amplitude (attenuation), while equalizers correct frequency/phase-induced waveform distortion." },
-  { q: "A walkie-talkie is a full-duplex system because both users can speak over the same radio channel.", ans: false, exp: "False — a walkie-talkie is half-duplex because users must take turns transmitting (push-to-talk)." },
-  { q: "Adding +3 dB doubles power, whereas adding +6 dB doubles voltage (across equal resistance).", ans: true, exp: "True — power uses 10 log(2) ≈ 3.01 dB, while voltage uses 20 log(2) ≈ 6.02 dB." },
-  { q: "0 dBm represents zero watts of absolute power.", ans: false, exp: "False — 0 dBm = 10⁰ mW = 1 mW (the 1-mW reference level)." },
-  { q: "In a practical parallel LC tank circuit, impedance at resonance is at its MAXIMUM value, whereas in a series RLC circuit, impedance at resonance is at its MINIMUM value.", ans: true, exp: "True — parallel tank Z_max = Rw(Q² + 1), while series RLC Z_min = R." },
-  { q: "Changing the resistor R in an RC low-pass filter from 10 kΩ to 100 kΩ increases the total RMS thermal noise voltage Vn = √(kT/C).", ans: false, exp: "False — Vn = √(kT/C) is independent of R because larger R increases noise per Hz while shrinking noise bandwidth 1/(4RC) by the exact same factor." },
-  { q: "Correlated noise (such as harmonic distortion and intermodulation cross products) disappears when the input signal is turned off.", ans: true, exp: "True — correlated noise is generated from the signal itself passing through a nonlinear device." },
-  { q: "In Friis' formula, Noise Figure (NF in dB) and Stage Gain (G in dB) can be plugged in directly as long as both are in decibels.", ans: false, exp: "False — Friis' formula strictly requires linear power ratios (F and A), NEVER dB values." },
-  { q: "Placing a 3-dB lossy cable BEFORE a low-noise amplifier degrades overall system Noise Figure far worse than placing the LNA first.", ans: true, exp: "True — the first stage's noise factor enters Friis' formula unreduced and its loss (<1 gain) amplifies the LNA's noise contribution." },
-  { q: "Equivalent Noise Temperature (Te) is preferred over Noise Figure (NF) for low-noise front ends because Te is additive and magnifies small differences near 0 dB.", ans: true, exp: "True — e.g. NF 0.5 dB to 1.0 dB more than doubles Te from 35.4 K to 75 K." },
-  { q: "In Shannon–Hartley's capacity theorem C = B log₂(1 + S/N), S/N should be entered in decibels.", ans: false, exp: "False — S/N must be converted from dB to a unitless linear power ratio (10^(dB/10))." },
+  { sec: "m1-s3", q: "A 6-MHz TV channel moved from VHF to UHF keeps the exact same 6-MHz bandwidth, even though its carrier frequency is much higher.", ans: true, why: "True — bandwidth depends on the span f₂ − f₁, not on the center/carrier frequency." },
+  { sec: "m2-s2", q: "An all-pass filter attenuates high frequencies at 20 dB/decade to remove hiss.", ans: false, why: "False — an all-pass filter passes all frequencies with flat amplitude and only adjusts phase (phase equalizer)." },
+  { sec: "m2-s2", q: "At the −3 dB cutoff frequency of an RC low-pass filter, the capacitive reactance XC equals the resistance R.", ans: true, why: "True — when XC = R, output voltage is 1/√2 (70.7%) and power is half (−3 dB)." },
+  { sec: "m2-s2", q: "A square wave's Fourier series contains both even and odd integer harmonics of the fundamental frequency.", ans: false, why: "False — a symmetric square wave contains ONLY odd harmonics (n = 1, 3, 5, 7, ...)." },
+  { sec: "m3-s2", q: "Shot noise in a semiconductor junction drops to zero if the DC current I is zero, even though thermal noise remains.", ans: true, why: "True — shot noise requires DC current flow (in = √2BIq), whereas thermal noise only requires T > 0 K." },
+  { sec: "m4-s2", q: "In a receiver cascade, Stage 2's noise contribution is divided by Stage 1's power gain A₁, so a high-gain Stage 1 suppresses downstream noise.", ans: true, why: "True — Friis' formula divides (F₂ − 1) by A₁." },
+  { sec: "m8-s2", q: "In multi-tone AM, modulating with 5 kHz and 3 kHz simultaneously produces a bandwidth of 2(5 + 3) = 16 kHz.", ans: false, why: "False — bandwidth is set only by the highest modulating frequency: BW = 2 × 5 kHz = 10 kHz." },
+  { sec: "m8-s3", q: "On a trapezoidal oscilloscope display, curved top and bottom edges indicate amplifier nonlinearity rather than overmodulation.", ans: true, why: "True — curved sides mean nonlinear distortion, whereas a flat horizontal tail indicates overmodulation (m > 1)." },
+  { sec: "m1-s3", q: "Increasing the carrier frequency from 100 kHz to 100 MHz increases the required Marconi quarter-wave antenna length by 1,000 times.", ans: false, why: "False — λ = c/f is inversely proportional to frequency, so 1000× higher frequency makes the wavelength and antenna 1,000× SHORTER." },
+  { sec: "m1-s2", q: "An amplifier is the primary remedy for channel attenuation, whereas an equalizer is the primary remedy for waveform distortion.", ans: true, why: "True — amplifiers restore lost amplitude (attenuation), while equalizers correct frequency/phase-induced waveform distortion." },
+  { sec: "m1-s1", q: "A walkie-talkie is a full-duplex system because both users can speak over the same radio channel.", ans: false, why: "False — a walkie-talkie is half-duplex because users must take turns transmitting (push-to-talk)." },
+  { sec: "m2-s1", q: "Adding +3 dB doubles power, whereas adding +6 dB doubles voltage (across equal resistance).", ans: true, why: "True — power uses 10 log(2) ≈ 3.01 dB, while voltage uses 20 log(2) ≈ 6.02 dB." },
+  { sec: "m2-s1", q: "0 dBm represents zero watts of absolute power.", ans: false, why: "False — 0 dBm = 10⁰ mW = 1 mW (the 1-mW reference level)." },
+  { sec: "m2-s2", q: "In a practical parallel LC tank circuit, impedance at resonance is at its MAXIMUM value, whereas in a series RLC circuit, impedance at resonance is at its MINIMUM value.", ans: true, why: "True — parallel tank Z_max = Rw(Q² + 1), while series RLC Z_min = R." },
+  { sec: "m3-s2", q: "Changing the resistor R in an RC low-pass filter from 10 kΩ to 100 kΩ increases the total RMS thermal noise voltage Vn = √(kT/C).", ans: false, why: "False — Vn = √(kT/C) is independent of R because larger R increases noise per Hz while shrinking noise bandwidth 1/(4RC) by the exact same factor." },
+  { sec: "m3-s1", q: "Correlated noise (such as harmonic distortion and intermodulation cross products) disappears when the input signal is turned off.", ans: true, why: "True — correlated noise is generated from the signal itself passing through a nonlinear device." },
+  { sec: "m4-s2", q: "In Friis' formula, Noise Figure (NF in dB) and Stage Gain (G in dB) can be plugged in directly as long as both are in decibels.", ans: false, why: "False — Friis' formula strictly requires linear power ratios (F and A), NEVER dB values." },
+  { sec: "m4-s2", q: "Placing a 3-dB lossy cable BEFORE a low-noise amplifier degrades overall system Noise Figure far worse than placing the LNA first.", ans: true, why: "True — the first stage's noise factor enters Friis' formula unreduced and its loss (<1 gain) amplifies the LNA's noise contribution." },
+  { sec: "m4-s1", q: "Equivalent Noise Temperature (Te) is preferred over Noise Figure (NF) for low-noise front ends because Te is additive and magnifies small differences near 0 dB.", ans: true, why: "True — e.g. NF 0.5 dB to 1.0 dB more than doubles Te from 35.4 K to 75 K." },
+  { sec: "m3-s1", q: "In Shannon–Hartley's capacity theorem C = B log₂(1 + S/N), S/N should be entered in decibels.", ans: false, why: "False — S/N must be converted from dB to a unitless linear power ratio (10^(dB/10))." },
+  { sec: "m1-s1", q: "Digital communication repeaters regenerate clean 1s and 0s, preventing noise from accumulating across many hops unlike analog amplifiers.", ans: true, why: "True — analog repeaters amplify accumulated noise along with the signal, whereas digital repeaters reconstruct fresh pulses." },
+  { sec: "m1-s1", q: "Ground-wave propagation works best at UHF and microwave frequencies because those waves hug the Earth's curvature.", ans: false, why: "False — ground waves work at LF/MF (e.g., AM radio), while UHF/microwave signals travel by line-of-sight (space wave)." },
+  { sec: "m1-s2", q: "Noise and interference are identical because both are random natural thermal energy from resistors.", ans: false, why: "False — noise is random natural energy, while interference is extraneous human-made signals (like power-line hum or another station)." },
+  { sec: "m1-s3", q: "The National Telecommunications Commission (NTC) regulates radio spectrum in the Philippines, while the ITU coordinates spectrum internationally.", ans: true, why: "True — FCC (US), NTC (Philippines), and ITU (global)." },
+  { sec: "m1-s3", q: "Every radio band from ELF (30 Hz) to EHF (300 GHz) spans one decade (a factor of 10 in frequency).", ans: true, why: "True — each band runs from 3×10ⁿ Hz to 3×10ⁿ⁺¹ Hz." },
+  { sec: "m2-s1", q: "If two cascaded stages have gains of 10 and 0.5, the total linear gain is 10 + 0.5 = 10.5.", ans: false, why: "False — linear gains MULTIPLY (10 × 0.5 = 5), whereas decibel gains ADD (+10 dB − 3 dB = +7 dB)." },
+  { sec: "m2-s1", q: "Adding two dBm values directly (e.g., 10 dBm + 10 dBm = 20 dBm) is a valid way to combine two signal powers.", ans: false, why: "False — you can add dBm + dB = dBm, never dBm + dBm (10 mW + 10 mW = 20 mW = 13 dBm, not 20 dBm!)." },
+  { sec: "m2-s2", q: "At VHF, UHF, and microwave frequencies, the skin effect forces current to the outer surface of a conductor, increasing effective resistance.", ans: true, why: "True — usable cross-section shrinks, which is why RF conductors are often silver-plated or hollow." },
+  { sec: "m2-s2", q: "In a series resonant circuit with Q = 150, the voltage across the capacitor at resonance can be 150 times larger than the applied source voltage.", ans: true, why: "True — Q-magnification gives VC = Q · Vin at resonance (Example 2.18)." },
+  { sec: "m2-s2", q: "Among LC filter families, Chebyshev gives the flattest passband, whereas Butterworth gives the steepest roll-off with passband ripple.", ans: false, why: "False — it's the opposite: Butterworth has maximum passband flatness, while Chebyshev trades passband ripple for steeper roll-off." },
+  { sec: "m2-s2", q: "A switched-capacitor filter (SCF) builds tuned filters on an IC without discrete inductors or resistors by replacing resistors with switched MOSFET capacitors.", ans: true, why: "True — SCFs use op amps, capacitors, and MOSFET switches to emulate resistors on integrated circuits." },
   { sec: "m5-s1", q: "In Amplitude Modulation (AM), the frequency and phase of the carrier are varied while its amplitude stays constant.", ans: false, why: "False. AM varies the carrier's amplitude (Ec); FM and PM vary frequency and phase." },
   { sec: "m5-s1", q: "FM and PM together are classified as angular modulation because both vary the angle (2πfct + θ) of the carrier.", ans: true, why: "True. Both frequency and phase modulation alter the phase angle of the sine-wave carrier." },
   { sec: "m5-s1", q: "An AM envelope detector is typically built from a diode and an RC filter.", ans: true, why: "True. The diode rectifies the AM wave and the RC filter tracks the envelope." },
@@ -4204,13 +4466,34 @@ function renderAll() {
     });
 
     out += `
-      <div class="module-panel ${mIdx === 0 ? "active" : ""}" id="panel-${mod.id}">
+      <div class="module-panel is-focus-mode ${mIdx === 0 ? "active" : ""}" id="panel-${mod.id}">
         <h2 class="module-title">${mod.title}</h2>
         <div class="sub-tabs" role="tablist">
-          <button type="button" class="sub-tab-btn active" data-view="practice">Practice Cards</button>
+          <button type="button" class="sub-tab-btn active" data-view="focus">Focus Mode</button>
+          <button type="button" class="sub-tab-btn" data-view="practice">Practice (Full List)</button>
           <button type="button" class="sub-tab-btn" data-view="learn">Notes (Learn)</button>
           <button type="button" class="sub-tab-btn" data-view="explain">Explain It</button>
           <button type="button" class="sub-tab-btn" data-view="all">All Together</button>
+        </div>
+        <div class="focus-deck" data-focus-mod="${mod.id}">
+          <div class="focus-bar">
+            <div class="focus-mode-pills">
+              <button type="button" class="focus-mode-btn active" data-fmode="sprint">5-Card Sprint</button>
+              <button type="button" class="focus-mode-btn" data-fmode="unanswered">All Unanswered</button>
+              <button type="button" class="focus-mode-btn" data-fmode="notes">Bite-Sized Notes</button>
+            </div>
+            <button type="button" class="subtle focus-reshuffle" title="Pick a fresh set of cards">New Mix</button>
+          </div>
+          <div class="focus-progress-row">
+            <span class="focus-step-label">Step 1 of 5</span>
+            <span class="focus-sec-label"></span>
+          </div>
+          <div class="focus-track"><div class="focus-fill"></div></div>
+          <div class="focus-stage"></div>
+          <div class="focus-nav">
+            <button type="button" class="focus-prev">&larr; Prev</button>
+            <button type="button" class="primary focus-next">Next Card &rarr;</button>
+          </div>
         </div>
         ${buildSourceRefHtml(mod.id)}
         <div class="recap-box">
@@ -4379,19 +4662,26 @@ document.getElementById("appRoot").addEventListener("toggle", (e) => {
 document.getElementById("appRoot").addEventListener("click", (e) => {
   const t = e.target;
 
-  // Module Sub-Tabs (Practice Cards | Notes | Explain It | All Together)
+  // Module Sub-Tabs (Focus Mode | Practice | Notes | Explain It | All Together)
   if (t.matches(".sub-tab-btn")) {
     const panel = t.closest(".module-panel");
     const view = t.dataset.view;
     panel.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
     t.classList.add("active");
-    panel.querySelectorAll(".sub-view").forEach(v => {
-      if (view === "all") {
-        v.classList.add("active");
-      } else {
-        v.classList.toggle("active", v.classList.contains("sub-" + view));
-      }
-    });
+    if (view === "focus") {
+      panel.classList.add("is-focus-mode");
+      renderFocusStage(panel);
+    } else {
+      restoreFocusCard(panel);
+      panel.classList.remove("is-focus-mode");
+      panel.querySelectorAll(".sub-view").forEach(v => {
+        if (view === "all") {
+          v.classList.add("active");
+        } else {
+          v.classList.toggle("active", v.classList.contains("sub-" + view));
+        }
+      });
+    }
     return;
   }
 
@@ -5167,6 +5457,182 @@ window.addEventListener("scroll", updateScrollProgress, { passive: true });
 document.getElementById("mainTabs").addEventListener("click", () => {
   setTimeout(() => { updateHeroBanner(); buildSideRail(); updateScrollProgress(); }, 30);
 });
+
+
+// ============================================================================
+// GUIDED FOCUS MODE ENGINE (1-Step-at-a-Time, Zero Info Dump)
+// ============================================================================
+const focusState = {};
+
+function restoreFocusCard(panel) {
+  if (!panel) return;
+  const stage = panel.querySelector(".focus-stage");
+  const slot = panel.querySelector(".focus-slot");
+  if (stage && slot) {
+    const card = stage.querySelector(".q-item");
+    if (card) slot.parentNode.insertBefore(card, slot);
+    slot.remove();
+  }
+  if (stage) stage.innerHTML = "";
+}
+
+function buildFocusQueue(panel, mode) {
+  const modId = panel.id.replace("panel-", "");
+  if (mode === "notes") {
+    const secs = Array.from(panel.querySelectorAll("section.topic"));
+    return secs.map(s => ({ type: "note", sec: s }));
+  }
+  const allCards = Array.from(panel.querySelectorAll(".q-list .q-item"));
+  const unanswered = allCards.filter(c => !c.classList.contains("is-done"));
+  let pool = unanswered.length ? unanswered : allCards;
+  if (mode === "sprint") {
+    // Pick a balanced mix of up to 5 cards (ID, TF, Enum, Calc)
+    const buckets = [
+      shuffleArray(pool.filter(c => c.classList.contains("q-id"))),
+      shuffleArray(pool.filter(c => c.classList.contains("q-tf"))),
+      shuffleArray(pool.filter(c => c.classList.contains("q-enum"))),
+      shuffleArray(pool.filter(c => c.classList.contains("q-calc")))
+    ];
+    const picked = [];
+    while (picked.length < 5 && buckets.some(b => b.length)) {
+      for (const b of buckets) {
+        if (b.length && picked.length < 5) picked.push(b.shift());
+      }
+    }
+    return picked.map(c => ({ type: "card", card: c }));
+  }
+  return pool.map(c => ({ type: "card", card: c }));
+}
+
+function initFocusForPanel(panel, forceRebuild) {
+  const modId = panel.id.replace("panel-", "");
+  if (!focusState[modId] || forceRebuild) {
+    const prevMode = focusState[modId]?.mode || "sprint";
+    focusState[modId] = {
+      mode: prevMode,
+      idx: 0,
+      queue: buildFocusQueue(panel, prevMode)
+    };
+  }
+  renderFocusStage(panel);
+}
+
+function renderFocusStage(panel) {
+  if (!panel || !panel.classList.contains("is-focus-mode")) return;
+  const deck = panel.querySelector(".focus-deck");
+  if (!deck) return;
+  const modId = panel.id.replace("panel-", "");
+  if (!focusState[modId]) initFocusForPanel(panel, true);
+  const st = focusState[modId];
+  restoreFocusCard(panel);
+
+  const stage = deck.querySelector(".focus-stage");
+  const stepLbl = deck.querySelector(".focus-step-label");
+  const secLbl = deck.querySelector(".focus-sec-label");
+  const fill = deck.querySelector(".focus-fill");
+  const prevBtn = deck.querySelector(".focus-prev");
+  const nextBtn = deck.querySelector(".focus-next");
+  const nav = deck.querySelector(".focus-nav");
+
+  if (!st.queue.length) {
+    stepLbl.textContent = "All caught up!";
+    secLbl.textContent = "";
+    fill.style.width = "100%";
+    nav.style.display = "none";
+    stage.innerHTML = `<div class="focus-complete-card"><h3>All cards in this module are done!</h3><p class="muted">Want to drill them again anyway?</p><div class="focus-complete-actions"><button type="button" class="primary focus-reshuffle">Start 5-Card Review</button></div></div>`;
+    return;
+  }
+
+  if (st.idx >= st.queue.length) {
+    stepLbl.textContent = "Sprint Complete!";
+    secLbl.textContent = "";
+    fill.style.width = "100%";
+    nav.style.display = "none";
+    const mIdx = MODULES.findIndex(m => m.id === modId);
+    const nextMod = MODULES[mIdx + 1];
+    stage.innerHTML = `<div class="focus-complete-card">
+      <h3>Nice work! ${st.queue.length} ${st.mode === "notes" ? "sections" : "cards"} finished</h3>
+      <p class="muted">Small sprints beat cramming. Keep the momentum going!</p>
+      <div class="focus-complete-actions">
+        <button type="button" class="primary focus-reshuffle">Another 5-Card Sprint</button>
+        ${nextMod ? `<button type="button" class="focus-jump-next" data-next="${nextMod.id}">Next: ${nextMod.title.split(":")[0]} &rarr;</button>` : ""}
+      </div>
+    </div>`;
+    launchConfetti();
+    return;
+  }
+
+  nav.style.display = "flex";
+  const item = st.queue[st.idx];
+  const pct = Math.round(((st.idx + 1) / st.queue.length) * 100);
+  fill.style.width = pct + "%";
+  prevBtn.disabled = st.idx === 0;
+  nextBtn.textContent = (st.idx === st.queue.length - 1) ? "Finish →" : (st.mode === "notes" ? "Next Section →" : "Next Card →");
+
+  if (item.type === "note") {
+    stepLbl.textContent = `Section ${st.idx + 1} of ${st.queue.length}`;
+    const title = item.sec.querySelector(".topic-header h2")?.textContent?.replace("Completed", "").trim() || "";
+    secLbl.textContent = title;
+    const learnHtml = item.sec.querySelector(".learn-content")?.innerHTML || "";
+    const expHtml = item.sec.querySelector(".sub-explain .collapsible-body")?.innerHTML || "";
+    stage.innerHTML = `
+      <div class="learn-card" style="margin-bottom:12px">${learnHtml}</div>
+      ${expHtml ? `<div>${expHtml}</div>` : ""}
+    `;
+    renderMath();
+  } else {
+    stepLbl.textContent = `Card ${st.idx + 1} of ${st.queue.length}`;
+    const secTitle = item.card.closest("section.topic")?.querySelector(".topic-header h2")?.textContent?.replace("Completed", "").trim() || "";
+    secLbl.textContent = secTitle;
+    const slot = document.createElement("span");
+    slot.className = "focus-slot";
+    item.card.parentNode.insertBefore(slot, item.card);
+    stage.appendChild(item.card);
+  }
+}
+
+document.getElementById("appRoot").addEventListener("click", (e) => {
+  const t = e.target;
+  const panel = t.closest(".module-panel");
+  if (!panel) return;
+  const modId = panel.id.replace("panel-", "");
+
+  if (t.matches(".focus-mode-btn")) {
+    const mode = t.dataset.fmode;
+    panel.querySelectorAll(".focus-mode-btn").forEach(b => b.classList.remove("active"));
+    t.classList.add("active");
+    restoreFocusCard(panel);
+    focusState[modId] = { mode, idx: 0, queue: buildFocusQueue(panel, mode) };
+    renderFocusStage(panel);
+    return;
+  }
+  if (t.matches(".focus-reshuffle")) {
+    restoreFocusCard(panel);
+    const mode = focusState[modId]?.mode || "sprint";
+    focusState[modId] = { mode, idx: 0, queue: buildFocusQueue(panel, mode) };
+    renderFocusStage(panel);
+    return;
+  }
+  if (t.matches(".focus-next")) {
+    if (!focusState[modId]) return;
+    focusState[modId].idx++;
+    renderFocusStage(panel);
+    return;
+  }
+  if (t.matches(".focus-prev")) {
+    if (!focusState[modId] || focusState[modId].idx <= 0) return;
+    focusState[modId].idx--;
+    renderFocusStage(panel);
+    return;
+  }
+  if (t.matches(".focus-jump-next")) {
+    const tabBtn = document.querySelector(`#mainTabs button[data-tab="${t.dataset.next}"]`);
+    if (tabBtn) tabBtn.click();
+    return;
+  }
+});
+
+document.querySelectorAll(".module-panel[id^='panel-mod']").forEach(p => initFocusForPanel(p, true));
 
 initSideRailState();
 updateMasteryBars();
