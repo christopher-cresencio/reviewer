@@ -2168,20 +2168,21 @@ const MODULES = [
     id: "mod3",
     title: "Module 3: Noise Sources",
     recap: [
-      "Hartley's law says capacity C ∝ B·t; Shannon–Hartley gives C = B log₂(1 + S/N) bit/s (where S/N must be a linear power ratio, never dB).",
-      "Correlated noise (harmonic %THD and intermodulation mf₁ ± nf₂) exists ONLY when a signal passes through a nonlinear device.",
+      "Hartley's law says capacity C ∝ B·t; Shannon–Hartley adds noise: C = B log₂(1 + S/N) bit/s (where S/N MUST be a linear ratio, never dB).",
+      "Three ways to fight noise: (1) narrow bandwidth, (2) raise transmitter power, (3) use low-noise amplifiers (LNAs) for weak signals.",
+      "Correlated noise (harmonic %THD and intermodulation mf₁ ± nf₂) exists ONLY when a signal passes through a nonlinear device (echo at a party).",
       "Uncorrelated noise exists even with no signal: External (atmospheric, extraterrestrial, industrial) and Internal (thermal, shot, transit-time, flicker 1/f).",
-      "Thermal noise Pn = kTB, Vn = √(4kTBR), noise floor at 290 K is −174 + 10 log B dBm; in an RC low-pass filter Vn = √(kT/C) is independent of R!",
-      "Cascaded noise resistance Req = R₁ + R₂/A₁² + R₃/(A₁²A₂²) + ··· shows why stage-1 noise and gain dominate total noise."
+      "Thermal noise Pn = kTB, Vn = √(4kTBR), 290 K floor = −174 + 10 log B dBm; RC noise Vn = √(kT/C) is independent of R; Req = R₁ + R₂/A₁² + R₃/(A₁²A₂²)."
     ],
     sections: [
       {
         id: "m3-s1",
         title: "3.1–3.4 Signal Quality, Correlated & Uncorrelated Noise",
         learnHtml: `
-          <p><strong>Channel Capacity:</strong> <strong>Hartley's law</strong> ($C \\propto B t$) shows information depends on bandwidth and time. <strong>Shannon–Hartley</strong> adds noise: $C = B\\log_2(1 + S/N)\\text{ bit/s}$ ($S/N$ as a linear ratio, not dB).</p>
-          <p><strong>Correlated Noise</strong> (requires a signal + nonlinearity): <strong>Harmonic distortion</strong> ($\%THD = \\frac{\\sqrt{V_2^2 + V_3^2 + \\dots}}{V_1}\\times 100$; inverter guide: $&lt;5\\%$ good, $5\\text{–}8\\%$ marginal, $&gt;8\\%$ poor) and <strong>Intermodulation distortion</strong> (cross products $mf_1 \\pm nf_2$).</p>
-                    <table class="data-table">
+          <p><strong>Channel Capacity &amp; Fighting Noise:</strong> <strong>Hartley's law</strong> ($C \\propto B t$) is like a pipe: a wider pipe ($B$) or longer time ($t$) carries more water. <strong>Shannon–Hartley</strong> includes noise: $C = B\\log_2(1 + S/N)\\text{ bit/s}$ ($S/N$ as a linear ratio). To reduce noise effects: (1) <strong>reduce bandwidth</strong>, (2) <strong>increase transmitter power</strong>, (3) <strong>use low-noise amplifiers (LNAs)</strong>.</p>
+          <p><strong>Effects of Noise:</strong> Hiss (loudspeakers), snow/"confetti" (TV picture), and bit errors (digital links). <em>Time domain</em> (oscilloscope): random jagged spikes; <em>Frequency domain</em> (spectrum analyzer): flat noise floor across bandwidth.</p>
+          <p><strong>Correlated Noise</strong> (requires signal + nonlinearity): <strong>Harmonic distortion</strong> ($\\%THD = \\frac{\\sqrt{V_2^2 + V_3^2 + \\dots}}{V_1}\\times 100$) and <strong>Intermodulation distortion</strong> (cross products $mf_1 \\pm nf_2$).</p>
+          <table class="data-table">
             <thead><tr><th>%THD Range</th><th>Quality Rating</th><th>Interpretation</th></tr></thead>
             <tbody>
               <tr><td><strong>&lt; 5%</strong></td><td>Good</td><td>Clean waveform, minimal harmonic energy</td></tr>
@@ -2189,14 +2190,20 @@ const MODULES = [
               <tr><td><strong>&gt; 8%</strong></td><td>Poor</td><td>Severe harmonic distortion</td></tr>
             </tbody>
           </table>
-          <p><strong>Uncorrelated Noise</strong> (present even with no signal): <strong>External</strong> (atmospheric/lightning, extraterrestrial/solar-cosmic, industrial/motors-lamps) and <strong>Internal</strong> (thermal/Johnson, shot, transit-time at high $f$, flicker $1/f$ at low $f$).</p>
+          <p><strong>Uncorrelated Noise</strong> (present even with no signal): <strong>External</strong> (atmospheric/lightning, extraterrestrial/solar-cosmic, industrial/motors-lamps) and <strong>Internal</strong> (thermal/Johnson, shot, transit-time at high $f$, flicker $1/f$ at low $f$, plus mixer noise from low transconductance).</p>
         `,
         explains: [
           {
-            phrase: "Why correlated noise disappears when the input signal is turned off",
-            meaning: "Harmonics (2f, 3f) and cross products (mf₁ ± nf₂) are created from the signal itself by circuit nonlinearity. With no signal, there is nothing to distort.",
-            matters: "Instantly distinguishes correlated distortion from uncorrelated thermal/shot/external noise.",
+            phrase: "Analogy: Talking at a party (Uncorrelated vs. Correlated noise)",
+            meaning: "Uncorrelated noise is the background chatter of the crowd—it is there even when your friend stops talking. Correlated noise is the echo of your friend's own voice off the walls—it only exists while they speak.",
+            matters: "Instantly distinguishes correlated distortion (harmonics, intermod) from uncorrelated noise (thermal, shot, external).",
             trap: "Shannon–Hartley's S/N MUST be converted from dB to a linear power ratio (10^(dB/10)) before plugging into log₂(1 + S/N)!"
+          },
+          {
+            phrase: "Why intermodulation cross products (mf₁ ± nf₂) are more dangerous than harmonics",
+            meaning: "Pure harmonics (2f, 3f) lie far above the passband and are easily filtered out. Cross products like 2f₁ − f₂ can land right inside the receiver's desired channel.",
+            matters: "Explains why multi-channel amplifiers must stay linear even when out-of-band signals are nearby.",
+            trap: "Nonlinear mixing creates BOTH harmonics (2f₁, 3f₁, ...) AND sum/difference cross products (mf₁ ± nf₂)."
           }
         ],
         identifications: [
@@ -2205,9 +2212,20 @@ const MODULES = [
           { q: "Classify these as correlated or uncorrelated (and external/internal): (a) lightning static, (b) harmonics from overdriven amp, (c) resistor agitation, (d) fluorescent lamp hum, (e) electron arrival hiss.", a: "(a) Uncorrelated, external; (b) Correlated; (c) Uncorrelated, internal (thermal); (d) Uncorrelated, external (industrial); (e) Uncorrelated, internal (shot)" },
           { q: "Why are intermodulation cross products (mf₁ ± nf₂) often worse than pure harmonics in a multi-channel receiver?", a: "Cross products like 2f₁ − f₂ can fall right inside the desired passband, whereas harmonics (2f, 3f) usually lie far out of band" },
           { q: "How does noise look in the time domain versus the frequency domain on lab instruments?", a: "Time domain (oscilloscope): random jagged amplitude spikes; Frequency domain (spectrum analyzer): flat noise floor across bandwidth" },
-          { q: "If a 1-kHz fundamental has a 2nd harmonic of 0.4 V and a 3rd harmonic of 0.3 V, how do you combine them for %THD (linear sum or RMS)?", a: "RMS sum: √(0.4² + 0.3²) = 0.5 V, divided by V₁ (never add 0.4 + 0.3 directly)" }
+          { q: "If a 1-kHz fundamental has a 2nd harmonic of 0.4 V and a 3rd harmonic of 0.3 V, how do you combine them for %THD (linear sum or RMS)?", a: "RMS sum: √(0.4² + 0.3²) = 0.5 V, divided by V₁ (never add 0.4 + 0.3 directly)" },
+          { q: "What visible or audible effects does noise produce in (a) loudspeakers, (b) analog TV screens, and (c) digital links?", a: "(a) Hiss, (b) Snow or 'confetti', (c) Bit errors" },
+          { q: "Why do mixers typically generate more internal noise than RF amplifiers?", a: "Mixers have lower transconductance compared to amplifiers (plus image-band and local-oscillator noise)" }
         ],
         enumerations: [
+          {
+            q: "Enumerate the 3 ways to reduce the effect of noise (Section 3.1.1).",
+            ordered: false,
+            items: [
+              { label: "Reduce bandwidth", aliases: ["narrow bandwidth", "reduce signal bandwidth"] },
+              { label: "Increase transmitter power", aliases: ["increase power", "raise tx power"] },
+              { label: "Use low-noise amplifiers (LNAs)", aliases: ["low noise amplifier", "lna"] }
+            ]
+          },
           {
             q: "Enumerate the 3 external and 4 internal types of uncorrelated noise.",
             ordered: false,
@@ -2219,6 +2237,14 @@ const MODULES = [
               { label: "Shot", aliases: ["shot noise"] },
               { label: "Transit-time", aliases: ["transit time"] },
               { label: "Flicker (1/f)", aliases: ["flicker", "1/f", "pink noise"] }
+            ]
+          },
+          {
+            q: "Enumerate the 2 main types of correlated noise.",
+            ordered: false,
+            items: [
+              { label: "Harmonic distortion", aliases: ["harmonics", "thd"] },
+              { label: "Intermodulation distortion", aliases: ["intermodulation", "cross products", "imd"] }
             ]
           }
         ],
@@ -2253,9 +2279,9 @@ const MODULES = [
         id: "m3-s2",
         title: "3.5 Thermal, Shot, RC Noise & Cascaded Noise Resistance",
         learnHtml: `
-          <p><strong>Thermal Noise:</strong> $P_n = kTB$, $V_n = \\sqrt{4kTBR}$, $I_n = \\sqrt{4kTBG}$ ($k = 1.38\\times 10^{-23}\\text{ J/K}$, $T(\\text{K}) = ^\\circ\\text{C}+273$). At $290\\text{ K}$, noise floor is $P_n(\\text{dBm}) = -174 + 10\\log B$.</p>
-          <p><strong>RC Low-Pass Noise:</strong> Equivalent noise bandwidth $B_n = \\frac{1}{4RC}$ (wider than $f_c = \\frac{1}{2\\pi RC}$), giving $V_n = \\sqrt{kT/C}$ — completely <strong>independent of R</strong>!</p>
-          <p><strong>Shot Noise:</strong> $i_n = \\sqrt{2BIq}$ ($q = 1.6\\times 10^{-19}\\text{ C}$).</p>
+          <p><strong>Thermal (Johnson) Noise:</strong> $P_n = kTB$, $V_n = \\sqrt{4kTBR}$, $I_n = \\sqrt{4kTBG}$ ($k = 1.38\\times 10^{-23}\\text{ J/K}$, $T(\\text{K}) = ^\\circ\\text{C}+273$). Notice $P_n$ depends ONLY on $T$ and $B$, not on $R$! At $290\\text{ K}$, $kT = 4.0\\times 10^{-21}\\text{ W/Hz} = -174\\text{ dBm/Hz}$, so noise floor is $P_n(\\text{dBm}) = -174 + 10\\log B$.</p>
+          <p><strong>RC Low-Pass Noise:</strong> Equivalent noise bandwidth $B_n = \\frac{1}{4RC}$ (wider than $f_c = \\frac{1}{2\\pi RC}$ by $\\pi/2$), giving $V_n = \\sqrt{kT/C}$ — completely <strong>independent of R</strong>!</p>
+          <p><strong>Shot Noise:</strong> $i_n = \\sqrt{2BIq}$ ($q = 1.6\\times 10^{-19}\\text{ C}$), like raindrops pattering on a tin roof.</p>
           <p><strong>Cascaded Noise Resistance:</strong> $R_{eq} = R_1 + \\frac{R_2}{A_1^2} + \\frac{R_3}{A_1^2 A_2^2} + \\dots$ (using voltage gains).</p>
         `,
         explains: [
@@ -2264,6 +2290,12 @@ const MODULES = [
             meaning: "Increasing R raises the noise spectral density (4kTR), but it simultaneously lowers the RC cutoff and shrinks the noise bandwidth Bn = 1/(4RC) by the exact same factor. The two R's cancel out!",
             matters: "Classic conceptual question (P3.8) where students expect larger R to mean larger Vn.",
             trap: "Noise bandwidth Bn = 1/(4RC) is π/2 times wider than the −3 dB cutoff fc = 1/(2πRC) because a first-order filter rolls off gradually."
+          },
+          {
+            phrase: "Analogy: Shot noise as 'rain on a tin roof'",
+            meaning: "Individual electrons crossing a semiconductor junction arrive randomly like discrete raindrops. At zero DC current (I = 0) there is no rain and zero shot noise; higher current I = heavier rain = more shot noise.",
+            matters: "Clarifies why shot noise depends on DC current I and electron charge q, whereas thermal noise depends on T and R.",
+            trap: "Always use B in Hz, I in amperes, and T in kelvin (never °C!)."
           }
         ],
         identifications: [
@@ -2272,11 +2304,28 @@ const MODULES = [
           { q: "Why is thermal noise power independent of center frequency (white noise), whereas flicker noise is strongest at low frequencies?", a: "Thermal noise has equal power per Hz across the spectrum; flicker (1/f) noise power rises inversely with frequency" },
           { q: "In Req = R₁ + R₂/A₁² + R₃/(A₁²A₂²), why does raising stage-1 voltage gain A₁ dramatically reduce total noise?", a: "Later-stage noise resistances are divided by A₁² (and A₁²A₂²), making downstream noise negligible compared to stage 1" },
           { q: "Why must temperature ALWAYS be converted from Celsius to Kelvin (T = °C + 273) before computing Pn = kTB?", a: "Thermal agitation is proportional to absolute thermodynamic temperature; 0°C is still 273 K of molecular motion" },
-          { q: "Why is shot noise (in = √(2BIq)) zero in a pure passive resistor carrying no DC current, whereas thermal noise is still present?", a: "Shot noise requires discrete charge carriers crossing a potential barrier (DC current I), while thermal noise comes from random thermal motion even at I = 0" },
-          { q: "If bandwidth B is cut to one-quarter (B/4), by how many dB does thermal noise power Pn drop?", a: "−6.02 dB (10 log(1/4) = −6.02 dB)" }
+          { q: "Why is shot noise (in = √(2BIq)) zero in a pure passive resistor carrying no DC current, whereas thermal noise is still present?", a: "Shot noise requires discrete charge carriers crossing a potential barrier (DC current I), while thermal noise only requires T > 0 K" },
+          { q: "If bandwidth B is cut to one-quarter (B/4), by how many dB does thermal noise power Pn drop?", a: "−6.02 dB (10 log(1/4) = −6.02 dB)" },
+          { q: "Why is thermal noise power Pn = kTB independent of resistance R, even though noise voltage Vn = √(4kTBR) increases with R?", a: "Because maximum available noise power Vn²/(4R) = 4kTBR/(4R) = kTB, so R cancels out" }
         ],
         enumerations: [],
         calculations: [
+          {
+            q: "Ex 3.3: Find the thermal noise voltage Vn of a 50-kΩ resistor at 290 K over a 20-kHz audio bandwidth (in µV).",
+            expected: 4.00, unit: "µV", tol: 0.08,
+            formula: "$V_n = \\sqrt{4kTBR}$",
+            given: "$T = 290\\text{ K}$, &nbsp; $B = 20\\times 10^3\\text{ Hz}$, &nbsp; $R = 50\\times 10^3\\,\\Omega$",
+            work: "1. Substitute into Johnson noise voltage formula:\n   $V_n = \\sqrt{4(1.38\\times 10^{-23})(290)(20\\times 10^3)(50\\times 10^3)} = 4.00\\,\\mu\\text{V}$",
+            answer: "$4.00\\,\\mu\\text{V}$"
+          },
+          {
+            q: "Ex 3.8: Two stages have R₁ = 100 Ω, R₂ = 600 Ω, R₃ = 1800 Ω with A₁ = 2 and A₂ = 3. Find Req (in Ω).",
+            expected: 300, unit: "Ω", tol: 2,
+            formula: "$R_{eq} = R_1 + \\frac{R_2}{A_1^2} + \\frac{R_3}{A_1^2 A_2^2}$",
+            given: "$R_1=100\\,\\Omega$, $R_2=600\\,\\Omega$, $R_3=1800\\,\\Omega$, $A_1=2$, $A_2=3$",
+            work: "1. Divide each stage's noise resistance by the square of all preceding voltage gains:\n   $R_{eq} = 100 + \\frac{600}{2^2} + \\frac{1800}{2^2\\cdot 3^2} = 100 + 150 + 50 = 300\\,\\Omega$",
+            answer: "$300\\,\\Omega$"
+          },
           {
             q: "P3.3: Find the thermal noise power at 300 K over a 6-MHz TV channel in dBm.",
             expected: -106.0, unit: "dBm", tol: 0.2,
@@ -2341,11 +2390,11 @@ const MODULES = [
     id: "mod4",
     title: "Module 4: Signal-to-Noise Power Ratio (SNR, NF, Teq & Friis)",
     recap: [
-      "SNR = Ps/Pn (or 10 log Ps/Pn = 20 log Vs/Vn); minimum targets are Data 15 dB, Voice 30 dB, Video 45 dB, speech 10 dB, CD 90+ dB.",
-      "Every practical amplifier adds internal noise Nd, lowering SNR: Noise Factor F = (S/N)i/(S/N)o ≥ 1, and Noise Figure NF = 10 log F = SNRi(dB) − SNRo(dB) ≥ 0 dB.",
-      "For a passive lossy device (cable/attenuator/mixer), F = L (its linear loss ratio) and NF equals its loss in dB.",
-      "Equivalent noise temperature Te = T(F − 1) (290 K default) is additive in series (Teq,T = Te1 + Te2 + ···) and magnifies small differences in low-noise systems.",
-      "Friis' formula FT = F₁ + (F₂−1)/A₁ + (F₃−1)/(A₁A₂) + ··· (RATIOS ONLY) proves stage 1 must have the lowest noise factor and high gain; sensitivity Smin = FkTB(S/N)o."
+      "SNR = Ps/Pn (10 log Ps/Pn = 20 log Vs/Vn at the same point); minimum targets are Speech 10 dB, Data 15 dB, Voice 30 dB, Video 45 dB, CD 90+ dB.",
+      "Practical amplifiers add internal noise Nd: Noise Factor F = (S/N)i/(S/N)o = 1 + Nd/(ANin) ≥ 1, and Noise Figure NF = 10 log F = SNRi(dB) − SNRo(dB) ≥ 0 dB.",
+      "For a passive lossy device (cable/attenuator/mixer), F = L (linear loss ratio) and NF equals its loss in dB.",
+      "Equivalent noise temperature Te = T(F − 1) (290 K default) is additive in unamplified series (antenna + line + Rx) and magnifies small differences in low-noise systems.",
+      "Friis' formula FT = F₁ + (F₂−1)/A₁ + (F₃−1)/(A₁A₂) + ··· (RATIOS ONLY) proves stage 1 needs lowest NF and high gain; lab checks use Tangential (scope) and Comparison (+3 dB noise diode) methods."
     ],
     sections: [
       {
@@ -2354,7 +2403,7 @@ const MODULES = [
         learnHtml: `
           <p><strong>SNR:</strong> $S/N = P_S/P_N$ at the same point; $\\text{SNR}_{\\text{dB}} = 10\\log(P_S/P_N) = 20\\log(V_S/V_N)$. Targets: Speech 10 dB, Data 15 dB, Voice 30 dB, Video 45 dB, CD 90+ dB.</p>
           <p><strong>Non-Ideal Amplifier:</strong> $\\frac{S_o}{N_o} = \\frac{A S_{in}}{N_d + A N_{in}}$. Ideal has $N_d = 0 \\implies F = 1, NF = 0\\text{ dB}$. Practical has $F = \\frac{(S/N)_i}{(S/N)_o} = 1 + \\frac{N_d}{A N_{in}} \\ge 1$, $NF = 10\\log F = \\text{SNR}_{i,\\text{dB}} - \\text{SNR}_{o,\\text{dB}}$.</p>
-                    <table class="data-table">
+          <table class="data-table">
             <thead><tr><th>NF (dB)</th><th>Teq (K)</th><th>NF (dB)</th><th>Teq (K)</th></tr></thead>
             <tbody>
               <tr><td>0.5 dB</td><td>35.4 K</td><td>3.0 dB</td><td>289 K</td></tr>
@@ -2370,6 +2419,12 @@ const MODULES = [
             meaning: "Between NF = 0.5 dB and NF = 1.0 dB, NF only changes by 0.5 dB, whereas Te jumps from 35.4 K to 75 K—more than doubling! Plus Te is directly additive like noise power.",
             matters: "Explains why satellite/LNA specs use Kelvin (Te) instead of dB (NF).",
             trap: "A noiseless network has NF = 0 dB, F = 1, and Te = 0 K—never F = 0!"
+          },
+          {
+            phrase: "Why a passive 6-dB cable has NF = 6 dB even though it has no active transistors",
+            meaning: "The cable attenuates the signal by 6 dB while leaving the thermal noise floor at kTB (at 290 K). Losing 6 dB of signal relative to the same noise drops SNR by 6 dB, so F = L = 10^(6/10) = 3.981.",
+            matters: "Explains why long coax runs before an antenna pre-amp kill weak-signal reception.",
+            trap: "Never treat a passive cable as 'noiseless' (NF = 0 dB)—its NF equals its loss in dB!"
           }
         ],
         identifications: [
@@ -2379,7 +2434,8 @@ const MODULES = [
           { q: "A voice link has input SNR = 40 dB and passes through an amplifier with NF = 9 dB. What is the output SNR, and does it meet the voice target?", a: "31 dB (40 − 9); yes, it barely clears the 30-dB minimum for voice" },
           { q: "When measuring a receiver's noise with a power meter, why does turning the signal ON give (S + N)/N instead of pure S/N?", a: "The receiver's internal and input noise are still present when the signal is on, so the meter reads Signal + Noise together" },
           { q: "Why can you add noise temperatures directly (Teq,T = Te1 + Te2) for an antenna + feed line, but NOT for an LNA followed by a mixer?", a: "Antenna and feed line have no gain between them; once an amplifier has gain A₁, later stages are divided by A₁ in Friis' formula" },
-          { q: "Why does doubling receiver bandwidth B worsen receiver sensitivity Smin = FkTB(S/N)o by 3 dB?", a: "Twice the bandwidth admits twice the thermal noise power kTB, requiring 2× (+3 dB) more input signal to maintain the same output SNR" }
+          { q: "Why does doubling receiver bandwidth B worsen receiver sensitivity Smin = FkTB(S/N)o by 3 dB?", a: "Twice the bandwidth admits twice the thermal noise power kTB, requiring 2× (+3 dB) more input signal to maintain the same output SNR" },
+          { q: "What is the Noise Factor F, Noise Figure NF, and Noise Temperature Te of an ideal noiseless amplifier?", a: "F = 1, NF = 0 dB, Te = 0 K" }
         ],
         enumerations: [
           {
@@ -2442,6 +2498,14 @@ const MODULES = [
             answer: "$T = 185\\text{ K}$, $NF = 2.14\\text{ dB}$"
           },
           {
+            q: "P4.10: Convert NF = 0.8 dB to equivalent noise temperature Teq at 290 K (in K).",
+            expected: 58.7, unit: "K", tol: 0.6,
+            formula: "$F = 10^{NF/10}$ &nbsp;|&nbsp; $T_{eq} = 290(F - 1)$",
+            given: "$NF = 0.8\\text{ dB}$",
+            work: "1. Convert to ratio:\n   $F = 10^{0.08} = 1.2023$\n2. Multiply excess by 290 K:\n   $T_{eq} = 290(1.2023 - 1) = 58.7\\text{ K}$",
+            answer: "$58.7\\text{ K}$"
+          },
+          {
             q: "P4.12: A receiver output is 80 mW with no signal and 4 W with a signal. Find (S + N)/N in dB.",
             expected: 16.99, unit: "dB", tol: 0.1,
             formula: "$\\frac{S+N}{N}(\\text{dB}) = 10\\log\\left(\\frac{P_{\\text{on}}}{P_{\\text{off}}}\\right)$",
@@ -2453,11 +2517,16 @@ const MODULES = [
       },
       {
         id: "m4-s2",
-        title: "4.6–4.7 Friis' Formula, Stage Order & Receiver Sensitivity",
+        title: "4.6–4.7 Friis' Formula, Sensitivity & Noise Measurements",
         learnHtml: `
           ${SVGS.cascadeOrder}
           <p><strong>Friis' Formula (Ratios ONLY!):</strong> $F_T = F_1 + \\frac{F_2 - 1}{A_1} + \\frac{F_3 - 1}{A_1 A_2} + \\dots$ and $T_{eq,T} = T_{e1} + \\frac{T_{e2}}{A_1} + \\frac{T_{e3}}{A_1 A_2} + \\dots = 290(F_T - 1)$.</p>
           <p><strong>Receiver Sensitivity:</strong> $S_{\\min} = F\\,kTB\\,(S/N)_o$ (all linear ratios).</p>
+          <p><strong>Lab Noise Measurement Techniques:</strong></p>
+          <ul>
+            <li><strong>Tangential Method:</strong> Uses an <em>oscilloscope + signal generator</em>. Adjust the generator until the bottom of the noisy signal trace aligns with the top of the noise-only trace (signal just visible above noise).</li>
+            <li><strong>Comparison Method:</strong> Uses a <em>calibrated noise generator (noise diode) + power meter</em>. Turn on the noise diode and adjust until output noise power <strong>doubles (+3 dB)</strong>; at that point, added diode noise equals the system's own internal noise.</li>
+          </ul>
         `,
         explains: [
           {
@@ -2465,13 +2534,21 @@ const MODULES = [
             meaning: "In Friis' formula, F₁ enters in full with nothing dividing it. A 3-dB cable first sets F₁ = 2 (+3 dB) and halves A₁ = 0.5, doubling the LNA's excess noise! Putting the LNA first keeps F₁ low and divides cable noise by A₁ = 100.",
             matters: "The single most important conceptual takeaway of Module 4 (P4.7, P4.8, P4.14, P4.15).",
             trap: "NEVER plug dB values into Friis' formula—always convert every NF and Gain (G) to linear power ratios first!"
+          },
+          {
+            phrase: "Why the Comparison Method looks for a +3 dB (2×) power jump",
+            meaning: "Before turning on the noise diode, the meter reads P_sys. If you add an equal amount of noise (P_diode = P_sys), total output becomes 2 × P_sys (+3 dB). Since you know the diode's calibrated noise, you now know P_sys!",
+            matters: "Frequently tested in lab/measurement identification and conceptual questions (Section 4.7).",
+            trap: "Tangential uses an oscilloscope; Comparison uses a calibrated noise diode + power meter."
           }
         ],
         identifications: [
           { q: "Why should the first stage of a receiver have both the lowest possible Noise Factor AND high power gain?", a: "F₁ enters Friis' formula unreduced, while a high A₁ divides the excess noise (F₂−1, F₃−1) of all later stages so they barely matter" },
           { q: "What happens to total system Noise Figure if a 6-dB passive mixer is placed BEFORE a 20-dB LNA instead of after it?", a: "Total NF jumps dramatically (from ~2.18 dB to ~7.66 dB) because the mixer's lossy NF enters unreduced and its 0.251 gain multiplies LNA noise" },
           { q: "What fatal error occurs if you plug dB values directly into Friis' formula?", a: "Friis' formula is derived from linear power ratios; plugging dB in gives completely wrong results" },
-          { q: "If Stage 1 of a receiver has gain A₁ = 100 (20 dB) and Stage 2 has NF₂ = 10 dB (F₂ = 10), how much does Stage 2 add to FT?", a: "Only (10 − 1)/100 = 0.09 — Stage 1's gain shrinks Stage 2's excess noise by 100×" }
+          { q: "If Stage 1 of a receiver has gain A₁ = 100 (20 dB) and Stage 2 has NF₂ = 10 dB (F₂ = 10), how much does Stage 2 add to FT?", a: "Only (10 − 1)/100 = 0.09 — Stage 1's gain shrinks Stage 2's excess noise by 100×" },
+          { q: "Which lab noise measurement technique uses an oscilloscope and signal generator to align the bottom of the signal trace with the top of the noise trace?", a: "Tangential method" },
+          { q: "In the Comparison Method of noise measurement, why do you adjust the calibrated noise diode until the power meter reads a +3 dB (doubled) output?", a: "Doubling the output noise power means the known noise added by the diode equals the system's own unknown noise" }
         ],
         enumerations: [
           {
@@ -2482,9 +2559,25 @@ const MODULES = [
               { label: "High gain in Stage 1", aliases: ["high a1", "high g1", "high first stage gain"] },
               { label: "Convert all dB values to linear ratios", aliases: ["linear ratios", "ratios only"] }
             ]
+          },
+          {
+            q: "Enumerate the 2 lab noise measurement techniques in Section 4.7.",
+            ordered: false,
+            items: [
+              { label: "Tangential method", aliases: ["tangential"] },
+              { label: "Comparison method", aliases: ["comparison"] }
+            ]
           }
         ],
         calculations: [
+          {
+            q: "Ex 4.x: Stage 1 is an amplifier (NF₁ = 9 dB, G₁ = 16 dB) followed by a mixer (NF₂ = 20 dB). Find overall NFT (in dB).",
+            expected: 10.2, unit: "dB", tol: 0.15,
+            formula: "$F_T = F_1 + \\frac{F_2 - 1}{A_1}$ &nbsp;|&nbsp; $NF_T = 10\\log F_T$",
+            given: "$F_1 = 10^{0.9} = 7.94$, &nbsp; $A_1 = 10^{1.6} = 39.8$, &nbsp; $F_2 = 10^{2.0} = 100$",
+            work: "1. Apply Friis' formula:\n   $F_T = 7.94 + \\frac{100 - 1}{39.8} = 7.94 + 2.49 = 10.43$\n2. Convert to dB:\n   $NF_T = 10\\log(10.43) = 10.2\\text{ dB}$ ($T_{eq,T} = 290(9.43) = 2735\\text{ K}$).",
+            answer: "$10.2\\text{ dB}$ ($T_{eq,T} = 2735\\text{ K}$)"
+          },
           {
             q: "P4.6: A receiver has B = 10 kHz and NF = 6 dB. Find the minimum input signal Sin (in dBm) for output SNR = 10 dB at 290 K.",
             expected: -118, unit: "dBm", tol: 0.3,
@@ -3507,6 +3600,14 @@ function buildSourceRefHtml(modId) {
 }
 
 const TRUE_FALSE_BANK = [
+  { sec: "m3-s1", q: "Intermodulation cross products (such as 2f₁ − f₂) are often more troublesome than pure harmonics because they can fall inside the receiver's passband.", ans: true, why: "True — while harmonics (2f, 3f) sit far out of band, difference products like 2f₁ − f₂ can land right on the desired channel." },
+  { sec: "m3-s1", q: "Increasing transmitter power, narrowing receiver bandwidth, and using a low-noise amplifier are three standard ways to reduce the effect of noise.", ans: true, why: "True — these are the three noise-reduction methods in Section 3.1.1." },
+  { sec: "m3-s2", q: "Thermal noise power Pn = kTB doubles when you double the resistor value R while keeping T and B constant.", ans: false, why: "False — Pn = kTB depends only on temperature T and bandwidth B, not on resistance R." },
+  { sec: "m3-s2", q: "The noise bandwidth Bn = 1/(4RC) of an RC low-pass filter is slightly wider than its −3 dB cutoff frequency fc = 1/(2πRC).", ans: true, why: "True — Bn is π/2 (≈1.57×) wider than fc because a first-order filter rolls off gradually." },
+  { sec: "m4-s1", q: "A passive 6-dB attenuator at room temperature has a Noise Figure of 0 dB because it contains no active transistors.", ans: false, why: "False — a passive lossy device attenuates the signal while keeping the thermal noise floor at kTB, so NF equals its loss (6 dB)." },
+  { sec: "m4-s1", q: "An ideal noiseless amplifier has F = 1, NF = 0 dB, and Te = 0 K.", ans: true, why: "True — it adds zero internal noise (Nd = 0), preserving (S/N)o = (S/N)i." },
+  { sec: "m4-s2", q: "In the Comparison Method of noise measurement, you adjust a calibrated noise diode until the output noise power doubles (+3 dB).", ans: true, why: "True — doubling the output noise means the known diode noise equals the system's own noise." },
+  { sec: "m4-s2", q: "The Tangential Method of noise measurement uses a power meter and a calibrated noise diode without an oscilloscope.", ans: false, why: "False — the Tangential Method uses an oscilloscope and signal generator; the Comparison Method uses a noise diode and power meter." },
   { sec: "m1-s3", q: "A 6-MHz TV channel moved from VHF to UHF keeps the exact same 6-MHz bandwidth, even though its carrier frequency is much higher.", ans: true, why: "True — bandwidth depends on the span f₂ − f₁, not on the center/carrier frequency." },
   { sec: "m2-s2", q: "An all-pass filter attenuates high frequencies at 20 dB/decade to remove hiss.", ans: false, why: "False — an all-pass filter passes all frequencies with flat amplitude and only adjusts phase (phase equalizer)." },
   { sec: "m2-s2", q: "At the −3 dB cutoff frequency of an RC low-pass filter, the capacitive reactance XC equals the resistance R.", ans: true, why: "True — when XC = R, output voltage is 1/√2 (70.7%) and power is half (−3 dB)." },
