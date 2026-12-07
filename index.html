@@ -3199,7 +3199,9 @@ const MODULES = [
         ],
         identifications: [
           { q: "A form of AM where the carrier is completely suppressed and both upper and lower sidebands are transmitted.", a: "Double Sideband Suppressed Carrier (DSBSC / DSB)" },
-          { q: "By how many degrees does the DSBSC carrier phase flip each time the modulating signal crosses zero?", a: "180 degrees (180°)" }
+          { q: "By how many degrees does the DSBSC carrier phase flip each time the modulating signal crosses zero?", a: "180 degrees (180°)" },
+          { q: "Why does DSBSC save 66.7% power at 100% modulation yet save 0% bandwidth compared to conventional AM?", a: "Because it removes only the carrier (which wastes 2/3 of the power), while still transmitting both USB and LSB (BW = 2fm)" },
+          { q: "Why can a simple diode envelope detector NOT demodulate a DSBSC signal?", a: "Because without the carrier, the envelope flips 180° in phase at zero crossings and no longer traces the original modulating waveform" }
         ],
         enumerations: [
           {
@@ -3462,9 +3464,21 @@ const MODULES = [
         ],
         identifications: [
           { q: "The condition that the total modulation index mT must satisfy to prevent overmodulation in multi-tone AM.", a: "mT ≤ 1" },
-          { q: "For n equal-amplitude modulating tones each with index m, the simplified formula for total modulation index mT.", a: "mT = m√n" }
+          { q: "For n equal-amplitude modulating tones each with index m, the simplified formula for total modulation index mT.", a: "mT = m√n" },
+          { q: "Why is total multi-tone modulation index mT = √(m₁² + m₂²) smaller than the simple sum m₁ + m₂?", a: "Independent tones at different frequencies add by power (m₁² + m₂²) rather than by peak voltage" },
+          { q: "If two tones modulate a carrier at m₁ = 0.6 and m₂ = 0.8, why does the transmitter NOT overmodulate even though 0.6 + 0.8 = 1.4?", a: "Because mT = √(0.6² + 0.8²) = √(0.36 + 0.64) = 1.0 ≤ 1" }
         ],
-        enumerations: [],
+        enumerations: [
+          {
+            q: "Enumerate the 3 steps to find the second tone's index m₂ when given I₁ (at m₁) and I₂ (with both tones).",
+            ordered: true,
+            items: [
+              { label: "Find unmodulated carrier current Ic", aliases: ["find ic", "ic"] },
+              { label: "Find total modulation index mT from I₂ / Ic", aliases: ["find mt", "mt"] },
+              { label: "Compute m₂ = √(mT² − m₁²)", aliases: ["find m2", "m2"] }
+            ]
+          }
+        ],
         calculations: [
           {
             q: "A 500-W carrier is modulated simultaneously by tones giving m1 = 0.4 and m2 = 0.3. Find the total transmitted power (PT) in watts.",
@@ -3502,9 +3516,20 @@ const MODULES = [
           }
         ],
         identifications: [
-          { q: "In multi-tone AM, which modulating frequency determines the total transmitted bandwidth?", a: "The highest modulating frequency, fm(max) (BW = 2fm(max))" }
+          { q: "In multi-tone AM, which modulating frequency determines the total transmitted bandwidth?", a: "The highest modulating frequency, fm(max) (BW = 2fm(max))" },
+          { q: "Why does adding a 2-kHz tone to an AM transmitter already modulated by a 5-kHz tone leave the bandwidth at 10 kHz?", a: "Because 5 kHz ± 2 kHz sidebands sit inside the 10-kHz span already set by 2 × fm(highest)" },
+          { q: "Compare the AM broadcast channel spacing and maximum modulating audio frequency in the Philippines vs. the US FCC.", a: "Philippines: 9 kHz spacing (4.5 kHz max audio); US FCC: 10 kHz spacing (5 kHz max audio)" }
         ],
-        enumerations: [],
+        enumerations: [
+          {
+            q: "Enumerate the 2 AM broadcast channel spacing standards (Philippines and US FCC).",
+            ordered: false,
+            items: [
+              { label: "9 kHz (Philippines)", aliases: ["9 khz", "9"] },
+              { label: "10 kHz (US FCC)", aliases: ["10 khz", "10"] }
+            ]
+          }
+        ],
         calculations: [
           {
             q: "Tones of 1 kHz, 2 kHz, and 3 kHz modulate a 1.5-MHz carrier simultaneously. What is the bandwidth in kHz?",
@@ -3648,6 +3673,10 @@ function buildSourceRefHtml(modId) {
 }
 
 const TRUE_FALSE_BANK = [
+  { sec: "m7-s1", q: "Although DSBSC suppresses the carrier to save 66.7% power at m = 1, it still requires the exact same 2fm bandwidth as conventional AM.", ans: true, why: "True — both upper and lower sidebands are still transmitted, so BW = 2fm." },
+  { sec: "m7-s4", q: "In a lattice (ring) balanced modulator, the carrier is applied to the center taps of the input and output transformers so equal and opposite carrier currents cancel.", ans: true, why: "True — matched diodes and symmetric center-tapped windings balance out the carrier." },
+  { sec: "m8-s1", q: "Two independent tones with m₁ = 0.6 and m₂ = 0.8 will overmodulate an AM transmitter because 0.6 + 0.8 = 1.4 > 1.", ans: false, why: "False — total modulation index is mT = √(0.6² + 0.8²) = 1.0, which is 100% modulation without overmodulation." },
+  { sec: "m8-s3", q: "In a trapezoidal oscilloscope pattern, the modulated RF wave goes to the vertical plates and the modulating audio signal goes to the horizontal plates.", ans: true, why: "True — vertical deflection shows the RF envelope and horizontal deflection sweeps with the modulating signal." },
   { sec: "m5-s1", q: "In an AM envelope detector, making the RC time constant much too long causes diagonal clipping because the capacitor cannot discharge fast enough.", ans: true, why: "True — the RC time constant must satisfy 1/fc << RC << 1/fm(max) to avoid both RF ripple and diagonal clipping." },
   { sec: "m5-s3", q: "A conventional AM wave consists of three spectral components for a single modulating tone: the carrier fc, the USB (fc + fm), and the LSB (fc − fm).", ans: true, why: "True — nonlinear mixing produces the carrier plus upper and lower side frequencies." },
   { sec: "m6-s1", q: "In conventional AM, increasing the modulation index m from 0.5 to 1.0 leaves the unmodulated carrier power Pc completely unchanged.", ans: true, why: "True — Pc is fixed; only the sideband power (Pcm²/2) grows with m." },
