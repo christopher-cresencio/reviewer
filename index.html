@@ -1161,6 +1161,30 @@
   .module-panel:not(.is-focus-mode) .focus-deck {
     display: none !important;
   }
+  .module-panel.is-focus-mode .sec-jump-bar { display: none !important; }
+  .sec-jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .sec-jump-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .sec-jump-pill:hover {
+    border-color: var(--mod-accent, var(--ok));
+    background: var(--surface-2);
+  }
   .focus-deck {
     background: var(--card);
     border: 2px solid var(--border);
@@ -5581,6 +5605,9 @@ function renderAll() {
             </span>
           </div>
           <div class="mastery-track"><div class="mastery-fill"></div></div>
+        </div>
+        <div class="sec-jump-bar">
+          ${mod.sections.map(s => `<a href="#${s.id}" class="sec-jump-pill">${s.title}</a>`).join("")}
         </div>
         ${sectionsHtml}
       </div>
