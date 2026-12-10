@@ -620,6 +620,16 @@
 
   .sub-view { display: none; }
   .sub-view.active { display: block; }
+  .module-panel.is-solving-only .recap-box,
+  .module-panel.is-solving-only details.source-ref,
+  .module-panel.is-solving-only .q-item:not(.q-calc),
+  .module-panel.is-solving-only .show-sec-id,
+  .module-panel.is-solving-only .hide-sec-id,
+  .module-panel.is-solving-only .show-page-id,
+  .module-panel.is-solving-only .hide-page-id,
+  .module-panel.is-solving-only section.topic:not(:has(.q-calc)) {
+    display: none !important;
+  }
 
   .scroll-progress-bar {
     position: fixed;
@@ -5356,6 +5366,7 @@ function renderAll() {
         <div class="sub-tabs" role="tablist">
           <button type="button" class="sub-tab-btn active" data-view="focus">Focus Mode</button>
           <button type="button" class="sub-tab-btn" data-view="practice">Practice (Full List)</button>
+          <button type="button" class="sub-tab-btn" data-view="solving">Problem Solving Only</button>
           <button type="button" class="sub-tab-btn" data-view="learn">Notes (Learn)</button>
           <button type="button" class="sub-tab-btn" data-view="explain">Explain It</button>
           <button type="button" class="sub-tab-btn" data-view="all">All Together</button>
@@ -5568,23 +5579,26 @@ document.getElementById("appRoot").addEventListener("toggle", (e) => {
 document.getElementById("appRoot").addEventListener("click", (e) => {
   const t = e.target;
 
-  // Module Sub-Tabs (Focus Mode | Practice | Notes | Explain It | All Together)
+  // Module Sub-Tabs (Focus Mode | Practice | Problem Solving Only | Notes | Explain It | All Together)
   if (t.matches(".sub-tab-btn")) {
     const panel = t.closest(".module-panel");
     const view = t.dataset.view;
     panel.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
     t.classList.add("active");
     if (view === "focus") {
+      panel.classList.remove("is-solving-only");
       panel.classList.add("is-focus-mode");
       renderFocusStage(panel);
     } else {
       restoreFocusCard(panel);
       panel.classList.remove("is-focus-mode");
+      panel.classList.toggle("is-solving-only", view === "solving");
+      const targetView = view === "solving" ? "practice" : view;
       panel.querySelectorAll(".sub-view").forEach(v => {
-        if (view === "all") {
+        if (targetView === "all") {
           v.classList.add("active");
         } else {
-          v.classList.toggle("active", v.classList.contains("sub-" + view));
+          v.classList.toggle("active", v.classList.contains("sub-" + targetView));
         }
       });
     }
