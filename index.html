@@ -4807,11 +4807,181 @@ const EXTRA_IDS = {
   ]
 };
 
+const MORE_MODULATION_CALCS = {
+  "m5-s3": [
+    {
+      q: "Drill 5.1: A 40-V peak carrier is amplitude-modulated at m = 0.65. Find the peak amplitude of each sideband frequency Vsb (in V).",
+      expected: 13.0, unit: "V", tol: 0.1,
+      formula: "$V_{sb} = \\frac{m E_c}{2}$",
+      given: "$E_c = 40\\text{ V peak}$, &nbsp; $m = 0.65$",
+      work: "1. Multiply carrier peak $E_c$ by modulation index $m$ and divide by 2:\n   $V_{sb} = \\frac{0.65 \\times 40}{2} = \\frac{26}{2} = 13.0\\text{ V}$",
+      answer: "$13.0\\text{ V}$ (for both USB and LSB)"
+    }
+  ],
+  "m5-s4": [
+    {
+      q: "Drill 5.2: An AM envelope on an oscilloscope measures Vmax(p-p) = 24 V peak-to-peak and Vmin(p-p) = 8 V peak-to-peak. Find the modulation index m.",
+      expected: 0.5, unit: "", tol: 0.01,
+      formula: "$m = \\frac{V_{\\max} - V_{\\min}}{V_{\\max} + V_{\\min}}$ (valid for peak OR peak-to-peak)",
+      given: "$V_{\\max(p\\text{-}p)} = 24\\text{ V}$, &nbsp; $V_{\\min(p\\text{-}p)} = 8\\text{ V}$",
+      work: "1. Because both are peak-to-peak, the factor of 2 cancels in the ratio:\n   $m = \\frac{24 - 8}{24 + 8} = \\frac{16}{32} = 0.5$",
+      answer: "$0.5$ ($50\\%$)"
+    },
+    {
+      q: "Drill 5.3: A 20-V peak carrier is overmodulated so its positive envelope peak reaches Vmax = 45 V. Find the true modulation index m.",
+      expected: 1.25, unit: "", tol: 0.02,
+      formula: "$E_m = V_{\\max} - E_c$ &nbsp;|&nbsp; $m = \\frac{E_m}{E_c}$",
+      given: "$E_c = 20\\text{ V peak}$, &nbsp; $V_{\\max} = 45\\text{ V peak}$ (overmodulated)",
+      work: "1. Do NOT use $(V_{\\max}-V_{\\min})/(V_{\\max}+V_{\\min})$ during overmodulation! Instead find $E_m$ from the positive crest:\n   $E_m = 45 - 20 = 25\\text{ V}$\n2. Divide by $E_c$:\n   $m = \\frac{25}{20} = 1.25$ ($125\\%$)",
+      answer: "$1.25$ ($125\\%$ overmodulation)"
+    },
+    {
+      q: "Drill 5.4: An AM carrier has an RMS voltage of 10 V and is modulated by a sine wave with RMS voltage 7.5 V. Find the percent modulation (%M).",
+      expected: 75, unit: "%", tol: 0.5,
+      formula: "$m = \\frac{E_m}{E_c}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$",
+      given: "$E_c = 10\\text{ V rms}$, &nbsp; $E_m = 7.5\\text{ V rms}$",
+      work: "1. Both are RMS, so divide directly:\n   $m = \\frac{7.5}{10} = 0.75$\n2. Convert to percent:\n   $\\%M = 0.75 \\times 100\\% = 75\\%$",
+      answer: "$75\\%$"
+    }
+  ],
+  "m6-s1": [
+    {
+      q: "Drill 6.1: An AM transmitter outputs PT = 660 W total power at 80% modulation (m = 0.8). Find the unmodulated carrier power Pc (in W).",
+      expected: 500, unit: "W", tol: 1,
+      formula: "$P_c = \\frac{P_T}{1 + \\frac{m^2}{2}}$",
+      given: "$P_T = 660\\text{ W}$, &nbsp; $m = 0.8$",
+      work: "1. Compute the modulation factor $1 + m^2/2$:\n   $1 + \\frac{0.8^2}{2} = 1 + 0.32 = 1.32$\n2. Divide $P_T$ by $1.32$:\n   $P_c = \\frac{660}{1.32} = 500\\text{ W}$",
+      answer: "$500\\text{ W}$"
+    },
+    {
+      q: "Drill 6.2: A 1000-W total AM signal is 100% modulated (m = 1). Find the power in the Upper Sideband PUSB alone (in W).",
+      expected: 166.67, unit: "W", tol: 0.5,
+      formula: "$P_c = \\frac{P_T}{1 + \\frac{m^2}{2}}$ &nbsp;|&nbsp; $P_{USB} = \\frac{P_c m^2}{4}$",
+      given: "$P_T = 1000\\text{ W}$, &nbsp; $m = 1.0$",
+      work: "1. First find carrier power $P_c$:\n   $P_c = \\frac{1000}{1 + 1^2/2} = \\frac{1000}{1.5} = 666.67\\text{ W}$\n2. Compute single sideband power $P_{USB}$:\n   $P_{USB} = \\frac{666.67(1)^2}{4} = 166.67\\text{ W}$ (1/6 of $P_T$)",
+      answer: "$166.67\\text{ W}$"
+    },
+    {
+      q: "Drill 6.3: An AM modulator achieves a modulation efficiency of η = 25%. Find the modulation index m.",
+      expected: 0.8165, unit: "", tol: 0.01,
+      formula: "$\\eta = \\frac{m^2}{2 + m^2} \\implies m = \\sqrt{\\frac{2\\eta}{1 - \\eta}}$",
+      given: "$\\eta = 25\\% = 0.25$",
+      work: "1. Rearrange $\\eta = \\frac{m^2}{2+m^2}$:\n   $0.25(2 + m^2) = m^2 \\implies 0.5 = 0.75m^2$\n2. Solve for $m$:\n   $m = \\sqrt{\\frac{0.5}{0.75}} = \\sqrt{0.6667} = 0.8165$",
+      answer: "$0.8165$ ($81.65\\%$)"
+    }
+  ],
+  "m6-s2": [
+    {
+      q: "Drill 6.4: An AM transmitter's modulated antenna current is IT = 12 A at m = 0.8. Find the unmodulated carrier current Ic (in A).",
+      expected: 10.44, unit: "A", tol: 0.08,
+      formula: "$I_c = \\frac{I_T}{\\sqrt{1 + \\frac{m^2}{2}}}$",
+      given: "$I_T = 12\\text{ A}$, &nbsp; $m = 0.8$",
+      work: "1. Compute $\\sqrt{1 + m^2/2}$:\n   $\\sqrt{1 + \\frac{0.8^2}{2}} = \\sqrt{1.32} = 1.1489$\n2. Divide $I_T$ by $1.1489$:\n   $I_c = \\frac{12}{1.1489} = 10.44\\text{ A}$",
+      answer: "$10.44\\text{ A}$"
+    }
+  ],
+  "m7-s2": [
+    {
+      q: "Drill 7.1: An AM transmitter has Pc = 800 W at m = 0.8. If converted to SSBSC (J3E) keeping the same sideband intelligence strength, find the required SSB power PSSB (in W).",
+      expected: 128, unit: "W", tol: 0.5,
+      formula: "$P_{SSB} = \\frac{P_c m^2}{4}$",
+      given: "$P_c = 800\\text{ W}$, &nbsp; $m = 0.8$",
+      work: "1. Compute one sideband's power:\n   $P_{SSB} = \\frac{800 \\times 0.8^2}{4} = \\frac{800 \\times 0.64}{4} = 128\\text{ W}$ (saving $87.8\\%$ vs $P_{T(AM)} = 1056\\text{ W}$!).",
+      answer: "$128\\text{ W}$"
+    },
+    {
+      q: "Drill 7.2: An SSB transmitter operates from a 28-V DC collector supply and draws 10 A peak current on voice crests. Find its Peak Envelope Power PEP (in W).",
+      expected: 280, unit: "W", tol: 1,
+      formula: "$PEP = V_{dc} \\cdot I_{\\max}$",
+      given: "$V_{dc} = 28\\text{ V}$, &nbsp; $I_{\\max} = 10\\text{ A}$",
+      work: "1. Multiply DC supply voltage by peak current:\n   $PEP = 28 \\times 10 = 280\\text{ W}$",
+      answer: "$280\\text{ W}$"
+    }
+  ],
+  "m7-s3": [
+    {
+      q: "Drill 7.3: A 1000-W carrier is modulated at m = 0.6 using H3E (SSB Full Carrier). Find the total transmitted power PT (in W).",
+      expected: 1090, unit: "W", tol: 1,
+      formula: "$P_{T(H3E)} = P_c + \\frac{P_c m^2}{4}$",
+      given: "$P_c = 1000\\text{ W}$, &nbsp; $m = 0.6$",
+      work: "1. Compute single sideband power:\n   $P_{sb} = \\frac{1000 \\times 0.6^2}{4} = \\frac{360}{4} = 90\\text{ W}$\n2. Add full carrier power $P_c$:\n   $P_T = 1000 + 90 = 1090\\text{ W}$",
+      answer: "$1090\\text{ W}$"
+    }
+  ],
+  "m8-s1": [
+    {
+      q: "Drill 8.1: Four equal-amplitude tones modulate an AM carrier simultaneously. Find the maximum modulation index m allowed per tone without overmodulating.",
+      expected: 0.5, unit: "", tol: 0.01,
+      formula: "$m_T = m\\sqrt{n} \\le 1$",
+      given: "$n = 4$ equal tones, &nbsp; $m_{T(\\max)} = 1$",
+      work: "1. Solve $m\\sqrt{4} \\le 1$:\n   $2m \\le 1 \\implies m \\le 0.5$ ($50\\%$ per tone).",
+      answer: "$0.5$ ($50\\%$)"
+    },
+    {
+      q: "Drill 8.2: A 10-A unmodulated AM carrier current is modulated simultaneously by three tones with m₁ = 0.3, m₂ = 0.4, and m₃ = 0.5. Find total antenna current IT (in A).",
+      expected: 11.18, unit: "A", tol: 0.08,
+      formula: "$m_T^2 = m_1^2 + m_2^2 + m_3^2$ &nbsp;|&nbsp; $I_T = I_c\\sqrt{1 + \\frac{m_T^2}{2}}$",
+      given: "$I_c = 10\\text{ A}$, &nbsp; $m_1=0.3$, $m_2=0.4$, $m_3=0.5$",
+      work: "1. Compute $m_T^2$:\n   $m_T^2 = 0.3^2 + 0.4^2 + 0.5^2 = 0.09 + 0.16 + 0.25 = 0.50$\n2. Substitute into total current formula:\n   $I_T = 10\\sqrt{1 + \\frac{0.50}{2}} = 10\\sqrt{1.25} = 11.18\\text{ A}$",
+      answer: "$11.18\\text{ A}$"
+    }
+  ],
+  "m8-s3": [
+    {
+      q: "Drill 8.3: A trapezoidal oscilloscope pattern has larger vertical height A = 10 divisions and shows 60% modulation (%M = 60%). Find the smaller vertical height B (in divisions).",
+      expected: 2.5, unit: "div", tol: 0.05,
+      formula: "$m = \\frac{A - B}{A + B} \\implies B = A\\left(\\frac{1 - m}{1 + m}\\right)$",
+      given: "$A = 10\\text{ div}$, &nbsp; $m = 0.60$",
+      work: "1. Rearrange $m = (A-B)/(A+B)$ for $B$:\n   $B = 10\\left(\\frac{1 - 0.6}{1 + 0.6}\\right) = 10\\left(\\frac{0.4}{1.6}\\right) = 2.5\\text{ div}$",
+      answer: "$2.5\\text{ div}$"
+    }
+  ],
+  "m9-s2": [
+    {
+      q: "Drill 9.1: An FM modulator produces δf = 15 kHz frequency deviation when driven by a 2-V modulating signal. What deviation δf (in kHz) occurs when the modulating amplitude rises to 5 V?",
+      expected: 37.5, unit: "kHz", tol: 0.2,
+      formula: "$\\delta f = k_1 E_m \\implies \\frac{\\delta f_2}{\\delta f_1} = \\frac{E_{m2}}{E_{m1}}$",
+      given: "$\\delta f_1 = 15\\text{ kHz}$ at $E_{m1} = 2\\text{ V}$, &nbsp; $E_{m2} = 5\\text{ V}$",
+      work: "1. Frequency deviation is directly proportional to modulating amplitude $E_m$:\n   $\\delta f_2 = 15\\text{ kHz} \\times \\frac{5}{2} = 37.5\\text{ kHz}$",
+      answer: "$37.5\\text{ kHz}$"
+    }
+  ],
+  "m9-s3": [
+    {
+      q: "Drill 9.2: A commercial FM broadcast station (FCC max ±75 kHz) operates with an actual frequency deviation of ±45 kHz. Find its percent modulation (%M).",
+      expected: 60, unit: "%", tol: 0.2,
+      formula: "$\\%M_{FM} = \\frac{\\delta f_{\\text{actual}}}{\\delta f_{\\max}} \\times 100\\%$",
+      given: "$\\delta f_{\\text{actual}} = 45\\text{ kHz}$, &nbsp; $\\delta f_{\\max(\\text{FM})} = 75\\text{ kHz}$",
+      work: "1. Divide actual deviation by FCC maximum deviation:\n   $\\%M = \\frac{45}{75} \\times 100\\% = 0.60 \\times 100\\% = 60\\%$",
+      answer: "$60\\%$"
+    },
+    {
+      q: "Drill 9.3: An FM wave has a total carrier swing CS = 90 kHz when modulated by a 15-kHz tone. Find its modulation index mf.",
+      expected: 3.0, unit: "", tol: 0.05,
+      formula: "$CS = 2\\delta f \\implies \\delta f = \\frac{CS}{2}$ &nbsp;|&nbsp; $m_f = \\frac{\\delta f}{f_m}$",
+      given: "$CS = 90\\text{ kHz}$, &nbsp; $f_m = 15\\text{ kHz}$",
+      work: "1. Find peak deviation $\\delta f$ from carrier swing:\n   $\\delta f = \\frac{90\\text{ kHz}}{2} = 45\\text{ kHz}$\n2. Divide by modulating frequency $f_m$:\n   $m_f = \\frac{45\\text{ kHz}}{15\\text{ kHz}} = 3.0$",
+      answer: "$m_f = 3.0$"
+    }
+  ],
+  "m9-s5": [
+    {
+      q: "Drill 9.4: An FM signal has peak deviation δf = 60 kHz and modulating frequency fm = 12 kHz. Estimate its bandwidth using Carson's Rule (in kHz).",
+      expected: 144, unit: "kHz", tol: 0.5,
+      formula: "$BW_{\\text{Carson}} = 2(\\delta f + f_m)$",
+      given: "$\\delta f = 60\\text{ kHz}$, &nbsp; $f_m = 12\\text{ kHz}$",
+      work: "1. Add peak deviation and modulating frequency, then multiply by 2:\n   $BW = 2(60 + 12) = 2(72) = 144\\text{ kHz}$",
+      answer: "$144\\text{ kHz}$"
+    }
+  ]
+};
+
 TRUE_FALSE_BANK.push(...EXTRA_TFS);
 
 MODULES.forEach(m => {
   m.sections.forEach(s => {
     if (EXTRA_CALCS[s.id]) s.calculations.push(...EXTRA_CALCS[s.id]);
+    if (MORE_MODULATION_CALCS[s.id]) s.calculations.push(...MORE_MODULATION_CALCS[s.id]);
     if (EXTRA_IDS[s.id]) s.identifications.push(...EXTRA_IDS[s.id]);
     s.trueFalse = TRUE_FALSE_BANK.filter(tf => tf.sec === s.id);
   });
