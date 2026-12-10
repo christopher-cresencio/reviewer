@@ -3596,12 +3596,6 @@ const MODULES = [
             meaning: "Individual sidebands at different frequencies are orthogonal in power—their powers add linearly (PsbT = Psb1 + Psb2), so the modulation indices add in quadrature.",
             matters: "Allows two tones of m1 = 0.6 and m2 = 0.8 to combine to mT = √(0.36 + 0.64) = 1.0 without overmodulating.",
             trap: "Never add m1 + m2 directly! Also remember: if given IT1 at m1 and IT2 with a second tone, first solve for unmodulated Ic, then find mT, then m2 = √(mT² − m1²)."
-          },
-          {
-            phrase: "The 30-Pt Exam Trick: Solving 3 Unknown Indices (m₁, m₂, m₃) from Pairwise Powers",
-            meaning: "When given Pc and three pairwise powers (P₁₂, P₂₃, P₁₃), first convert each power into mₐ² + mᵦ² = 2(Pₐᵦ/Pc − 1). Add all three equations to get 2(m₁² + m₂² + m₃²), divide by 2 to get mT², then subtract each pair from mT² to isolate m₁², m₂², and m₃²!",
-            matters: "Turns a scary 3-variable system into 4 lines of simple addition and subtraction—worth 30 points on the exam.",
-            trap: "Remember to take the square root at the end to get m₁, m₂, m₃ (not m₁², m₂², m₃²), and use mT² = m₁² + m₂² + m₃² to find total power PT."
           }
         ],
         identifications: [
@@ -3622,16 +3616,6 @@ const MODULES = [
           }
         ],
         calculations: [
-          {
-            q: "30-pt Exam Problem: An AM transmitter has Pc = 100 W and is simultaneously modulated by m₁, m₂, and m₃. Output power is 122.31 W for (m₁, m₂), 127.765 W for (m₂, m₃), and 117.645 W for (m₁, m₃). Find m₁, m₂, m₃, and total power PT (enter PT in W).",
-            expected: 133.86,
-            unit: "W",
-            tol: 0.2,
-            formula: "$P_{ab} = P_c\\left(1 + \\frac{m_a^2 + m_b^2}{2}\\right) \\implies m_a^2 + m_b^2 = 2\\left(\\frac{P_{ab}}{P_c} - 1\\right)$ &nbsp;|&nbsp; $P_T = P_c\\left(1 + \\frac{m_1^2 + m_2^2 + m_3^2}{2}\\right)$",
-            given: "$P_c = 100\\text{ W}$, &nbsp; $P_{12} = 122.31\\text{ W}$, &nbsp; $P_{23} = 127.765\\text{ W}$, &nbsp; $P_{13} = 117.645\\text{ W}$",
-            work: "1. Convert each pairwise power into the sum of squared indices ($m_a^2 + m_b^2$):\n   • $m_1^2 + m_2^2 = 2\\left(\\frac{122.31}{100} - 1\\right) = 2(0.2231) = 0.4462$\n   • $m_2^2 + m_3^2 = 2\\left(\\frac{127.765}{100} - 1\\right) = 2(0.27765) = 0.5553$\n   • $m_1^2 + m_3^2 = 2\\left(\\frac{117.645}{100} - 1\\right) = 2(0.17645) = 0.3529$\n2. Add all three equations together (each $m_i^2$ appears twice) and divide by 2 to get $m_T^2$:\n   $2(m_1^2 + m_2^2 + m_3^2) = 0.4462 + 0.5553 + 0.3529 = 1.3544$\n   $m_T^2 = m_1^2 + m_2^2 + m_3^2 = \\frac{1.3544}{2} = 0.6772$\n3. Subtract each pair from $m_T^2$ to isolate each index squared, then take $\\sqrt{\\phantom{x}}$:\n   • $m_1^2 = 0.6772 - 0.5553 = 0.1219 \\implies m_1 = \\sqrt{0.1219} = 0.3491$ ($34.91\\%$)\n   • $m_2^2 = 0.6772 - 0.3529 = 0.3243 \\implies m_2 = \\sqrt{0.3243} = 0.5695$ ($56.95\\%$)\n   • $m_3^2 = 0.6772 - 0.4462 = 0.2310 \\implies m_3 = \\sqrt{0.2310} = 0.4806$ ($48.06\\%$)\n4. Compute total transmitted power $P_T$ with all three tones ($m_T^2 = 0.6772$):\n   $P_T = 100\\left(1 + \\frac{0.6772}{2}\\right) = 100(1 + 0.3386) = 133.86\\text{ W}$",
-            answer: "$m_1 = 0.3491$, &nbsp; $m_2 = 0.5695$, &nbsp; $m_3 = 0.4806$, &nbsp; $P_T = 133.86\\text{ W}$"
-          },
           {
             q: "A 500-W carrier is modulated simultaneously by tones giving m1 = 0.4 and m2 = 0.3. Find the total transmitted power (PT) in watts.",
             expected: 562.5,
@@ -3743,6 +3727,74 @@ const MODULES = [
             expected: 50,
             unit: "%",
             tol: 0.2, formula: "$m = \\frac{A - B}{A + B}$ &nbsp;|&nbsp; $\\%M = m \\times 100\\%$", given: "$A = 9\\\\text{ div}$, &nbsp; $B = 3\\\\text{ div}$", work: "1. Compute $m$:\n   $m = \\frac{9 - 3}{9 + 3} = \\frac{6}{12} = 0.5$\n2. Convert to percent:\n   $\\%M = 0.5 \\times 100\\% = 50\\%$", answer: "$50\\%$"
+          }
+        ]
+      },
+      {
+        id: "m8-s4",
+        title: "8.4 30-Pt Exam Mega-Problem: 3-Tone Pairwise Power",
+        learnHtml: `
+          <p><strong>How to Solve Any 3-Tone Pairwise Power Problem (30 pts):</strong> When an AM transmitter with carrier power $P_c$ is modulated by three unknown indices $m_1, m_2, m_3$ and you are given the three pairwise output powers $P_{12}, P_{23}, P_{13}$, follow these 4 clean steps:</p>
+          <ol>
+            <li><strong>Convert each pairwise power into $m_a^2 + m_b^2$:</strong> Using $P_{ab} = P_c\\left(1 + \\frac{m_a^2 + m_b^2}{2}\\right)$, rearrange to $m_a^2 + m_b^2 = 2\\left(\\frac{P_{ab}}{P_c} - 1\\right)$.</li>
+            <li><strong>Add all three equations and divide by 2:</strong> Adding $(m_1^2+m_2^2) + (m_2^2+m_3^2) + (m_1^2+m_3^2)$ gives $2(m_1^2 + m_2^2 + m_3^2)$, so dividing by 2 immediately gives $m_T^2 = m_1^2 + m_2^2 + m_3^2$.</li>
+            <li><strong>Subtract each pair from $m_T^2$ and take $\\sqrt{\\phantom{x}}$:</strong> $m_1 = \\sqrt{m_T^2 - (m_2^2 + m_3^2)}$, $m_2 = \\sqrt{m_T^2 - (m_1^2 + m_3^2)}$, $m_3 = \\sqrt{m_T^2 - (m_1^2 + m_2^2)}$.</li>
+            <li><strong>Compute total power $P_T$ with all three tones:</strong> $P_T = P_c\\left(1 + \\frac{m_T^2}{2}\\right)$.</li>
+          </ol>
+        `,
+        explains: [
+          {
+            phrase: "The 30-Pt Exam Trick: Solving 3 Unknown Indices (m₁, m₂, m₃) from Pairwise Powers",
+            meaning: "When given Pc and three pairwise powers (P₁₂, P₂₃, P₁₃), first convert each power into mₐ² + mᵦ² = 2(Pₐᵦ/Pc − 1). Add all three equations to get 2(m₁² + m₂² + m₃²), divide by 2 to get mT², then subtract each pair from mT² to isolate m₁², m₂², and m₃²!",
+            matters: "Turns a scary 3-variable system into 4 lines of simple addition and subtraction—worth 30 points on the exam.",
+            trap: "Remember to take the square root at the end to get m₁, m₂, m₃ (not m₁², m₂², m₃²), and use mT² = m₁² + m₂² + m₃² to find total power PT."
+          }
+        ],
+        identifications: [
+          { q: "In a 3-tone pairwise power problem (given P₁₂, P₂₃, P₁₃ and Pc), what formula converts each pairwise power Pₐᵦ into mₐ² + mᵦ²?", a: "mₐ² + mᵦ² = 2(Pₐᵦ/Pc − 1)" },
+          { q: "After finding m₁²+m₂², m₂²+m₃², and m₁²+m₃², how do you find mT² = m₁² + m₂² + m₃²?", a: "Add all three pairwise equations together and divide by 2" }
+        ],
+        enumerations: [],
+        calculations: [
+          {
+            q: "30-pt Exam (Part a): An AM transmitter has Pc = 100 W and is modulated by m₁, m₂, and m₃. Output power is 122.31 W for (m₁, m₂), 127.765 W for (m₂, m₃), and 117.645 W for (m₁, m₃). Find m₁.",
+            expected: 0.3491,
+            unit: "",
+            tol: 0.005,
+            formula: "$m_a^2 + m_b^2 = 2\\left(\\frac{P_{ab}}{P_c} - 1\\right)$ &nbsp;|&nbsp; $m_T^2 = \\frac{(m_1^2+m_2^2)+(m_2^2+m_3^2)+(m_1^2+m_3^2)}{2}$ &nbsp;|&nbsp; $m_1 = \\sqrt{m_T^2 - (m_2^2 + m_3^2)}$",
+            given: "$P_c = 100\\text{ W}$, &nbsp; $P_{12} = 122.31\\text{ W}$, &nbsp; $P_{23} = 127.765\\text{ W}$, &nbsp; $P_{13} = 117.645\\text{ W}$",
+            work: "1. Convert each pairwise power into $m_a^2 + m_b^2$:\n   • $m_1^2 + m_2^2 = 2\\left(\\frac{122.31}{100} - 1\\right) = 0.4462$\n   • $m_2^2 + m_3^2 = 2\\left(\\frac{127.765}{100} - 1\\right) = 0.5553$\n   • $m_1^2 + m_3^2 = 2\\left(\\frac{117.645}{100} - 1\\right) = 0.3529$\n2. Add all three and divide by 2 to get $m_T^2$:\n   $m_T^2 = \\frac{0.4462 + 0.5553 + 0.3529}{2} = \\frac{1.3544}{2} = 0.6772$\n3. Subtract $(m_2^2 + m_3^2)$ from $m_T^2$ and take $\\sqrt{\\phantom{x}}$:\n   $m_1^2 = 0.6772 - 0.5553 = 0.1219 \\implies m_1 = \\sqrt{0.1219} = 0.3491$ ($34.91\\%$)",
+            answer: "$m_1 = 0.3491$ ($34.91\\%$)"
+          },
+          {
+            q: "30-pt Exam (Part b): Using the same transmitter (Pc = 100 W, P₁₂ = 122.31 W, P₂₃ = 127.765 W, P₁₃ = 117.645 W), find m₂.",
+            expected: 0.5695,
+            unit: "",
+            tol: 0.005,
+            formula: "$m_2 = \\sqrt{m_T^2 - (m_1^2 + m_3^2)}$",
+            given: "$m_T^2 = 0.6772$, &nbsp; $m_1^2 + m_3^2 = 0.3529$",
+            work: "1. Subtract $(m_1^2 + m_3^2)$ from $m_T^2$:\n   $m_2^2 = 0.6772 - 0.3529 = 0.3243$\n2. Take the square root:\n   $m_2 = \\sqrt{0.3243} = 0.5695$ ($56.95\\%$)",
+            answer: "$m_2 = 0.5695$ ($56.95\\%$)"
+          },
+          {
+            q: "30-pt Exam (Part c): Using the same transmitter (Pc = 100 W, P₁₂ = 122.31 W, P₂₃ = 127.765 W, P₁₃ = 117.645 W), find m₃.",
+            expected: 0.4806,
+            unit: "",
+            tol: 0.005,
+            formula: "$m_3 = \\sqrt{m_T^2 - (m_1^2 + m_2^2)}$",
+            given: "$m_T^2 = 0.6772$, &nbsp; $m_1^2 + m_2^2 = 0.4462$",
+            work: "1. Subtract $(m_1^2 + m_2^2)$ from $m_T^2$:\n   $m_3^2 = 0.6772 - 0.4462 = 0.2310$\n2. Take the square root:\n   $m_3 = \\sqrt{0.2310} = 0.4806$ ($48.06\\%$)",
+            answer: "$m_3 = 0.4806$ ($48.06\\%$)"
+          },
+          {
+            q: "30-pt Exam (Part d): Find the total transmitted power PT (in W) when all three tones (m₁, m₂, m₃) modulate the 100-W carrier simultaneously.",
+            expected: 133.86,
+            unit: "W",
+            tol: 0.2,
+            formula: "$P_T = P_c\\left(1 + \\frac{m_T^2}{2}\\right)$",
+            given: "$P_c = 100\\text{ W}$, &nbsp; $m_T^2 = m_1^2 + m_2^2 + m_3^2 = 0.6772$",
+            work: "1. Substitute $P_c$ and $m_T^2$ into the total AM power formula:\n   $P_T = 100\\left(1 + \\frac{0.6772}{2}\\right) = 100(1 + 0.3386) = 133.86\\text{ W}$",
+            answer: "$P_T = 133.86\\text{ W}$"
           }
         ]
       }
