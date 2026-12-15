@@ -5002,10 +5002,312 @@ const MORE_MODULATION_CALCS = {
 
 TRUE_FALSE_BANK.push(...EXTRA_TFS);
 
+
+const M9_10_EXPLAINS = {
+  "m9-s2": [
+    {
+      phrase: "FM vs. PM when modulating frequency fm doubles (Em constant)",
+      meaning: "In FM, δf = k₁Em depends ONLY on modulating amplitude Em, so δf stays constant and mf = δf/fm is HALVED. In PM, mp = kEm stays constant, so equivalent frequency deviation δf = mp·fm DOUBLES.",
+      matters: "Classic conceptual trap on exams comparing FM and PM behavior.",
+      trap: "On an oscilloscope, FM hits max compression at the +Vmax peak and max expansion at −Vmax, whereas PM hits max compression/expansion at the zero-crossings where slope de_m/dt is steepest."
+    }
+  ],
+  "m9-s4": [
+    {
+      phrase: "Bessel Carrier Nulls (mf ≈ 2.4, 5.5, 8.65) & Power Conservation",
+      meaning: "FM total transmitted power Pt = Ec²/(2R) NEVER increases with modulation—it stays constant. As mf rises, the carrier component J₀(mf) shrinks and even hits zero at mf ≈ 2.4, 5.5, and 8.65, sending 100% of the power into the sidebands.",
+      matters: "Explains how engineers calibrate FM deviation in the lab using a spectrum analyzer (watch for the carrier null at mf = 2.405!).",
+      trap: "In AM, modulating adds sideband power on top of constant Pc. In FM, Pt is fixed and sidebands borrow power from the carrier."
+    }
+  ],
+  "m9-s5": [
+    {
+      phrase: "Why 75-µs Pre-Emphasis & De-Emphasis Boosts High-Frequency FM SNR",
+      meaning: "FM demodulators produce a triangular noise spectrum where noise rises linearly with modulating frequency. A 75-µs HPF (+6 dB/oct above 2.12 kHz) pre-boosts high audio before noise enters; a matching 75-µs LPF (−6 dB/oct) at the receiver cuts both back down, restoring flat audio while crushing high-frequency noise.",
+      matters: "Essential for clean treble in commercial FM broadcasting (88–108 MHz).",
+      trap: "fc = 1/(2π · 75 µs) ≈ 2122 Hz (2.12 kHz). Commercial FM stations in the same city are spaced 800 kHz (4 channels) apart to prevent adjacent-channel interference."
+    }
+  ],
+  "m10-s1": [
+    {
+      phrase: "Why CE-VDB Coupling & Bypass Capacitors are DC Open / AC Short",
+      meaning: "Capacitive reactance XC = 1/(2πfC). At DC (f = 0), XC → ∞ (open circuit) so the DC Q-point stays isolated. At midband AC, XC ≈ 0 (short circuit), passing the signal and bypassing RE to maximize AC voltage gain Av ≈ (RC || RL)/r'e.",
+      matters: "Foundation of RF/IF small-signal amplifier analysis.",
+      trap: "VDB stiffness requires β·RE ≥ 10·R₂ so base voltage VB stays rock-steady."
+    }
+  ],
+  "m10-s2": [
+    {
+      phrase: "Why Narrowing from BW_RF to BW_IF Improves Noise Figure (NFI)",
+      meaning: "Thermal noise power is proportional to bandwidth (Pn = kTB). Translating a wide RF passband into a narrow IF passband cuts out-of-band noise by BI = BW_RF / BW_IF, giving NFI = 10 log₁₀(BW_RF / BW_IF) dB of SNR improvement.",
+      matters: "Explains why superheterodynes have vastly better sensitivity than wide-band front ends.",
+      trap: "Shape Factor SF = BW(−60 dB) / BW(−3 dB) has an ideal value of 1.0 (steep skirt selectivity); typical values are 2–4."
+    }
+  ],
+  "m10-s3": [
+    {
+      phrase: "Why TRF (ARDAS) Bandwidth Triples Across the AM Band, and How Superhet Fixes It",
+      meaning: "In a TRF receiver, Q is roughly constant while fR tunes from 540 kHz to 1600 kHz, so BW = fR/Q nearly triples (~10 kHz to ~30 kHz), letting adjacent stations bleed in at the top of the band. Superheterodynes mix every station to a fixed f_IF (455 kHz) so fixed high-Q IF filters give uniform selectivity everywhere.",
+      matters: "The #1 reason superheterodynes replaced TRF receivers.",
+      trap: "TRF = ARDAS (5 blocks); AM Superhet = ARMIDAS (7 blocks); FM Superhet = ARMILDAS (8 blocks, adding Limiter)."
+    }
+  ],
+  "m10-s4": [
+    {
+      phrase: "High-Side Injection (f_LO = f_s + f_IF) & the High-f_IF Trade-Off",
+      meaning: "AM/FM receivers use high-side injection because low-side on 535–1605 kHz would need f_LO from 80–1150 kHz (>14:1 frequency ratio, >200:1 capacitance ratio!). Meanwhile, raising f_IF pushes the image frequency f_si = f_s + 2f_IF farther away (better IFRR), but makes narrow IF selectivity harder.",
+      matters: "Explains both why standard IFs are 455 kHz (AM) / 10.7 MHz (FM) and what causes Double Spotting (picking up the same station at two dial points).",
+      trap: "Once an image enters the mixer, |f_si − f_LO| = f_IF—the IF filter CANNOT reject it! Only the RF preselector before the mixer can stop images."
+    }
+  ],
+  "m10-s5": [
+    {
+      phrase: "Receiver Control Circuits: AGC, AFC, Squelch & S-Meter",
+      meaning: "AGC automatically adjusts RF/IF gain to keep volume steady during signal fading. AFC locks the FM local oscillator against frequency drift. Squelch mutes the audio stage when no carrier is present (blocking inter-station hiss). S-Meter displays relative signal strength.",
+      matters: "Frequently tested in identification and True/False questions.",
+      trap: "FM uses a Limiter before the Discriminator to strip amplitude noise; SSB uses a BFO + Product Detector to reinsert the suppressed carrier."
+    }
+  ]
+};
+
+const M9_10_IDS = {
+  "m9-s1": [
+    { q: "In FM, what stays constant while the instantaneous frequency varies in proportion to the modulating voltage?", a: "Carrier amplitude (Ec)" },
+    { q: "How does FM differ from AM in terms of where the intelligence resides and how power behaves with modulation?", a: "FM varies frequency/angle with constant total power Pt = Ec²/(2R), whereas AM varies amplitude and adds sideband power on top of Pc" }
+  ],
+  "m9-s2": [
+    { q: "If you double the modulating frequency fm while keeping Em constant, what happens to δf and mf in FM?", a: "δf stays constant; mf = δf/fm is halved" },
+    { q: "If you double the modulating frequency fm while keeping Em constant, what happens to mp and equivalent δf in PM?", a: "mp stays constant; equivalent δf = mp·fm doubles" },
+    { q: "On an oscilloscope displaying both a modulating sine wave and an angle-modulated wave, how do you tell FM from PM?", a: "FM has max compression at +Vmax and max expansion at −Vmax; PM has max compression/expansion at the zero-crossings" },
+    { q: "Define Carrier Swing (CS) vs. Frequency Swing (FS) in FM.", a: "CS = 2δf = fmax − fmin (peak-to-peak); FS = ±δf (signed deviation from fc)" }
+  ],
+  "m9-s3": [
+    { q: "What are the FCC maximum frequency deviations (δf_max) for (a) commercial FM broadcast, (b) TV sound, and (c) two-way mobile radio?", a: "(a) ±75 kHz (DR=5), (b) ±25 kHz (DR=1.67), (c) ±5 kHz (DR=1.67)" },
+    { q: "What is Deviation Ratio (DR) in FM?", a: "The worst-case modulation index: DR = δf_max / fm(max) (equals 5 for commercial FM)" }
+  ],
+  "m9-s4": [
+    { q: "At what values of modulation index mf (up to 10) does the FM carrier component J0(mf) drop to zero (carrier nulls)?", a: "mf ≈ 2.4, 5.5, and 8.65" },
+    { q: "When an FM carrier hits a Bessel null (J0 = 0), where does the carrier's power go?", a: "It is completely redistributed into the sidebands (total power Pt remains constant)" },
+    { q: "Compare the approximate bandwidth of Narrowband FM (mf << 1) vs. Wideband FM (mf >> 1).", a: "Narrowband FM: BW ≈ 2fm (like AM); Wideband FM: BW ≈ 2δf = Carrier Swing" },
+    { q: "What percentage of total FM power is covered by Carson's Rule BW = 2(δf + fm)?", a: "Approximately 98%" }
+  ],
+  "m9-s5": [
+    { q: "What FM phenomenon allows a receiver to lock onto the stronger of two co-channel signals and suppress the weaker one?", a: "Capture effect" },
+    { q: "Why are local commercial FM stations in the same city typically spaced 800 kHz (4 channels) apart?", a: "To provide strong isolation against receiver selectivity limits and capture-effect overlap" },
+    { q: "What are the time constant τ, cutoff frequency fc, and slope of standard FM pre-emphasis/de-emphasis networks?", a: "τ = 75 µs, fc ≈ 2122 Hz (2.12 kHz), ±6 dB/octave" },
+    { q: "Why does FM noise disproportionately degrade high modulating frequencies if pre-emphasis is not used?", a: "FM demodulated noise voltage rises linearly with frequency (triangular noise spectrum)" }
+  ],
+  "m10-s1": [
+    { q: "What is the VDB stiffness condition that keeps base bias voltage VB stable regardless of transistor β variations?", a: "β·RE ≥ 10·R₂" },
+    { q: "What is the formula for dynamic emitter resistance r'e at room temperature, and midband AC voltage gain Av (with CE bypass)?", a: "r'e ≈ 26 mV / IE; Av ≈ (RC || RL) / r'e" },
+    { q: "Why are coupling and bypass capacitors treated as open circuits in DC analysis and short circuits in midband AC?", a: "XC = 1/(2πfC) is infinite at DC (f=0) and near zero at midband AC frequencies" }
+  ],
+  "m10-s2": [
+    { q: "What is the ideal value of a receiver's Shape Factor SF = BW(−60 dB) / BW(−3 dB), and what is a typical practical value?", a: "Ideal SF = 1.0; typical practical SF ≈ 2–4" },
+    { q: "Define Receiver Dynamic Range (DR) in terms of input signal limits.", a: "The dB span from Minimum Discernible Signal (MDS / noise floor) to the 1-dB compression (overload) point" },
+    { q: "What is the mnemonic for the 8 receiver performance parameters (Selectivity, Shape Factor, Sensitivity, BW Improvement, Adjacent-channel, Noise Figure Improvement, Dynamic Range, Fidelity/Insertion Loss/Noise Temp)?", a: "SSS-BAND-FIN" }
+  ],
+  "m10-s3": [
+    { q: "What do the letters in ARDAS (TRF receiver) stand for in signal-flow order?", a: "Antenna → RF Amp → Detector → Audio Amp → Speaker" },
+    { q: "Why does a TRF receiver suffer poor adjacent-channel selectivity at the high end (1600 kHz) of the AM band?", a: "Because Q is roughly constant, so BW = fR/Q triples from 540 kHz to 1600 kHz" },
+    { q: "What do the letters in ARMIDAS (AM Superheterodyne) stand for?", a: "Antenna → RF Amp → Mixer (+LO) → IF Amp → Detector → Audio Amp → Speaker" }
+  ],
+  "m10-s4": [
+    { q: "Why do standard AM and FM broadcast receivers use high-side LO injection (f_LO = f_s + f_IF) instead of low-side?", a: "High-side requires a much smaller tuning capacitance ratio (Cmax/Cmin) across wide bands" },
+    { q: "What is Double Spotting in a superheterodyne receiver?", a: "Receiving the same strong station at two different dial settings (at f_s and via its image frequency)" },
+    { q: "What is the main disadvantage of choosing an Intermediate Frequency (f_IF) that is too high?", a: "Narrow adjacent-channel selectivity becomes harder (requires higher-Q IF filters since BW = f_IF/Q)" },
+    { q: "What are the standard Intermediate Frequencies (f_IF) for (a) AM broadcast, (b) FM broadcast, and (c) analog TV?", a: "(a) 455 kHz, (b) 10.7 MHz, (c) 41–47 MHz (45.75 MHz pix / 41.25 MHz sound)" }
+  ],
+  "m10-s5": [
+    { q: "Distinguish the roles of AGC, AFC, Squelch, and S-Meter in a radio receiver.", a: "AGC stabilizes volume during fading; AFC corrects FM LO drift; Squelch mutes audio with no carrier; S-Meter shows signal strength" },
+    { q: "Why does an FM superheterodyne (ARMILDAS) place a Limiter right before the Discriminator?", a: "To strip off amplitude-modulated noise spikes before the discriminator converts frequency deviations into audio" },
+    { q: "Which two stages in an SSB superheterodyne replace the AM diode envelope detector?", a: "Beat Frequency Oscillator (BFO) and Product Detector" }
+  ]
+};
+
+const M9_10_ENUMS = {
+  "m9-s3": [
+    {
+      q: "Enumerate the 3 FCC maximum frequency deviations (Commercial FM, TV Sound, Two-Way Mobile).",
+      ordered: true,
+      items: [
+        { label: "±75 kHz (Commercial FM)", aliases: ["75 khz", "75"] },
+        { label: "±25 kHz (TV Sound)", aliases: ["25 khz", "25"] },
+        { label: "±5 kHz (Two-Way Mobile)", aliases: ["5 khz", "5"] }
+      ]
+    }
+  ],
+  "m9-s4": [
+    {
+      q: "Enumerate the first 3 Bessel carrier null modulation indices (mf up to 10 where J0 = 0).",
+      ordered: true,
+      items: [
+        { label: "2.4", aliases: ["2.405"] },
+        { label: "5.5", aliases: ["5.52"] },
+        { label: "8.65", aliases: ["8.654", "8.6"] }
+      ]
+    }
+  ],
+  "m10-s2": [
+    {
+      q: "Enumerate the 4 basic functions of a radio receiver.",
+      ordered: false,
+      items: [
+        { label: "Reception", aliases: ["receive"] },
+        { label: "Selection", aliases: ["selectivity", "tuning"] },
+        { label: "Detection", aliases: ["demodulation"] },
+        { label: "Reproduction", aliases: ["audio output", "amplification"] }
+      ]
+    }
+  ],
+  "m10-s5": [
+    {
+      q: "Enumerate the 4 receiver control / indicator circuits (AGC, AFC, Squelch, S-Meter).",
+      ordered: false,
+      items: [
+        { label: "AGC (Automatic Gain Control)", aliases: ["agc"] },
+        { label: "AFC (Automatic Frequency Control)", aliases: ["afc"] },
+        { label: "Squelch", aliases: ["squelch"] },
+        { label: "S-Meter", aliases: ["s meter", "s-meter"] }
+      ]
+    }
+  ]
+};
+
+const M9_10_CALCS = {
+  "m9-s3": [
+    {
+      q: "Text 9.7(a): An FM transmitter has rest frequency fc = 98.5 MHz and deviation δf = 45 kHz. Find the maximum instantaneous frequency fmax (in MHz).",
+      expected: 98.545, unit: "MHz", tol: 0.005,
+      formula: "$f_{\\max} = f_c + \\delta f$",
+      given: "$f_c = 98.5\\text{ MHz}$, &nbsp; $\\delta f = 45\\text{ kHz} = 0.045\\text{ MHz}$",
+      work: "1. Add deviation (in MHz) to rest frequency:\n   $f_{\\max} = 98.5 + 0.045 = 98.545\\text{ MHz}$ ($f_{\\min} = 98.455\\text{ MHz}$, $CS = 90\\text{ kHz}$).",
+      answer: "$98.545\\text{ MHz}$"
+    },
+    {
+      q: "Text 9.7(c): Using δf = 45 kHz and modulating tone fm = 5 kHz, find the FM modulation index mf.",
+      expected: 9.0, unit: "", tol: 0.05,
+      formula: "$m_f = \\frac{\\delta f}{f_m}$",
+      given: "$\\delta f = 45\\text{ kHz}$, &nbsp; $f_m = 5\\text{ kHz}$",
+      work: "1. Divide frequency deviation by modulating frequency:\n   $m_f = \\frac{45\\text{ kHz}}{5\\text{ kHz}} = 9.0$",
+      answer: "$m_f = 9.0$"
+    }
+  ],
+  "m9-s4": [
+    {
+      q: "Text 9.8(a): An FM signal has fm = 8 kHz and δf = 24 kHz (mf = 3.0, where Table 4-1 gives n = 6 significant pairs for |Jn| ≥ 0.01). Find the exact Bessel bandwidth (in kHz).",
+      expected: 96, unit: "kHz", tol: 0.5,
+      formula: "$BW_{\\text{exact}} = 2 n f_m$",
+      given: "$n = 6$ pairs ($|J_n| \\ge 0.01$ at $m_f = 3.0$), &nbsp; $f_m = 8\\text{ kHz}$",
+      work: "1. Multiply $2 \\times n \\times f_m$:\n   $BW = 2(6)(8\\text{ kHz}) = 96\\text{ kHz}$ (Carson's rule gives $2(24+8) = 64\\text{ kHz}$).",
+      answer: "$96\\text{ kHz}$"
+    },
+    {
+      q: "Text 9.9(a): An FM transmitter outputs Pt = 20 kW at mf = 2.0 (where J₀ = 0.22). Find the carrier power P₀ (in kW).",
+      expected: 0.968, unit: "kW", tol: 0.02,
+      formula: "$P_0 = J_0^2 \\cdot P_t$",
+      given: "$P_t = 20\\text{ kW}$, &nbsp; $J_0 = 0.22$",
+      work: "1. Square $J_0$ and multiply by $P_t$:\n   $P_0 = (0.22)^2 (20\\text{ kW}) = 0.0484 \\times 20 = 0.968\\text{ kW}$ ($968\\text{ W}$).",
+      answer: "$0.968\\text{ kW}$ ($968\\text{ W}$)"
+    },
+    {
+      q: "Text 9.9(b): For the same 20-kW FM transmitter at mf = 2.0 (where J₁ = 0.58), find the total power in the first sideband pair 2P₁ (in kW).",
+      expected: 13.456, unit: "kW", tol: 0.1,
+      formula: "$P_{\\text{pair},1} = 2 J_1^2 \\cdot P_t$",
+      given: "$P_t = 20\\text{ kW}$, &nbsp; $J_1 = 0.58$",
+      work: "1. Compute $2 J_1^2 P_t$:\n   $2(0.58)^2 (20\\text{ kW}) = 2(0.3364)(20) = 13.456\\text{ kW}$",
+      answer: "$13.456\\text{ kW}$"
+    }
+  ],
+  "m9-s5": [
+    {
+      q: "Text 9.10: Calculate the cutoff frequency fc (in Hz) of a standard FM pre-emphasis/de-emphasis RC network with τ = RC = 75 µs.",
+      expected: 2122, unit: "Hz", tol: 15,
+      formula: "$f_c = \\frac{1}{2\\pi RC} = \\frac{1}{2\\pi\\tau}$",
+      given: "$\\tau = RC = 75\\,\\mu\\text{s} = 75\\times 10^{-6}\\text{ s}$",
+      work: "1. Divide $1$ by $2\\pi\\tau$:\n   $f_c = \\frac{1}{2\\pi(75\\times 10^{-6})} = 2122\\text{ Hz}$ ($2.12\\text{ kHz}$).",
+      answer: "$2122\\text{ Hz}$"
+    }
+  ],
+  "m10-s2": [
+    {
+      q: "Text 10.10: A receiver has an RF passband of BW_RF = 150 kHz and an IF passband of BW_IF = 10 kHz. Find the Noise Figure Improvement NFI (in dB).",
+      expected: 11.76, unit: "dB", tol: 0.1,
+      formula: "$BI = \\frac{BW_{RF}}{BW_{IF}}$ &nbsp;|&nbsp; $NFI_{\\text{dB}} = 10\\log_{10}(BI)$",
+      given: "$BW_{RF} = 150\\text{ kHz}$, &nbsp; $BW_{IF} = 10\\text{ kHz}$",
+      work: "1. Find Bandwidth Improvement ratio $BI$:\n   $BI = \\frac{150}{10} = 15$\n2. Convert to dB:\n   $NFI = 10\\log_{10}(15) = 11.76\\text{ dB}$",
+      answer: "$11.76\\text{ dB}$ ($BI = 15$)"
+    }
+  ],
+  "m10-s3": [
+    {
+      q: "Text 10.7(a): A parallel tuned RF circuit has L = 12 µH and C = 84.4 pF. Find its resonant frequency fR (in MHz).",
+      expected: 5.00, unit: "MHz", tol: 0.05,
+      formula: "$f_R = \\frac{1}{2\\pi\\sqrt{LC}}$",
+      given: "$L = 12\\,\\mu\\text{H} = 12\\times 10^{-6}\\text{ H}$, &nbsp; $C = 84.4\\text{ pF} = 84.4\\times 10^{-12}\\text{ F}$",
+      work: "1. Substitute into LC resonance formula:\n   $f_R = \\frac{1}{2\\pi\\sqrt{(12\\times 10^{-6})(84.4\\times 10^{-12})}} = 5.00\\text{ MHz}$",
+      answer: "$5.00\\text{ MHz}$"
+    },
+    {
+      q: "Text 10.7(c): For the 5.00-MHz RF circuit above (L = 12 µH, effective series R = 15 Ω, giving Q = 25.13), find its 3-dB bandwidth BW (in kHz).",
+      expected: 198.9, unit: "kHz", tol: 2,
+      formula: "$X_L = 2\\pi f_R L$, &nbsp; $Q = \\frac{X_L}{R}$ &nbsp;|&nbsp; $BW = \\frac{f_R}{Q}$",
+      given: "$f_R = 5.00\\text{ MHz}$, &nbsp; $L = 12\\,\\mu\\text{H}$, &nbsp; $R = 15\\,\\Omega$",
+      work: "1. Find $X_L$ and $Q$:\n   $X_L = 2\\pi(5\\times 10^6)(12\\times 10^{-6}) = 377.0\\,\\Omega$, &nbsp; $Q = \\frac{377.0}{15} = 25.13$\n2. Compute bandwidth:\n   $BW = \\frac{5.00\\text{ MHz}}{25.13} = 198.9\\text{ kHz}$",
+      answer: "$198.9\\text{ kHz}$ ($Q = 25.13$)"
+    }
+  ],
+  "m10-s4": [
+    {
+      q: "Text 10.8(b): An AM receiver (f_IF = 455 kHz, high-side injection) is tuned to fs = 720 kHz. Find the image frequency fsi (in kHz).",
+      expected: 1630, unit: "kHz", tol: 1,
+      formula: "$f_{LO} = f_s + f_{IF}$ &nbsp;|&nbsp; $f_{si} = f_s + 2f_{IF}$",
+      given: "$f_s = 720\\text{ kHz}$, &nbsp; $f_{IF} = 455\\text{ kHz}$",
+      work: "1. High-side LO: $f_{LO} = 720 + 455 = 1175\\text{ kHz}$.\n2. Image frequency: $f_{si} = 720 + 2(455) = 1630\\text{ kHz}$.",
+      answer: "$1630\\text{ kHz}$ ($f_{LO} = 1175\\text{ kHz}$)"
+    },
+    {
+      q: "Text 10.8(c): For the AM receiver above (fs = 720 kHz, fsi = 1630 kHz) with RF front-end Q = 60, find the Image Frequency Rejection Ratio IFRR in dB.",
+      expected: 40.78, unit: "dB", tol: 0.2,
+      formula: "$\\rho = \\frac{f_{si}}{f_s} - \\frac{f_s}{f_{si}}$ &nbsp;|&nbsp; $IFRR = \\sqrt{1 + Q^2\\rho^2}$ &nbsp;|&nbsp; $IFRR_{\\text{dB}} = 20\\log_{10}(IFRR)$",
+      given: "$f_s = 720\\text{ kHz}$, &nbsp; $f_{si} = 1630\\text{ kHz}$, &nbsp; $Q = 60$",
+      work: "1. Compute $\\rho$:\n   $\\rho = \\frac{1630}{720} - \\frac{720}{1630} = 2.2639 - 0.4417 = 1.8222$\n2. Compute linear $IFRR$:\n   $IFRR = \\sqrt{1 + (60\\times 1.8222)^2} = 109.34$\n3. Convert to dB:\n   $IFRR_{\\text{dB}} = 20\\log_{10}(109.34) = 40.78\\text{ dB}$",
+      answer: "$40.78\\text{ dB}$ ($IFRR = 109.34$)"
+    },
+    {
+      q: "Text 10.9: An FM receiver (f_IF = 10.7 MHz, high-side injection) is tuned to fs = 99.5 MHz. Find the image frequency fsi (in MHz).",
+      expected: 120.9, unit: "MHz", tol: 0.1,
+      formula: "$f_{si} = f_s + 2f_{IF}$",
+      given: "$f_s = 99.5\\text{ MHz}$, &nbsp; $f_{IF} = 10.7\\text{ MHz}$",
+      work: "1. $f_{LO} = 99.5 + 10.7 = 110.2\\text{ MHz}$.\n2. $f_{si} = 99.5 + 2(10.7) = 120.9\\text{ MHz}$.",
+      answer: "$120.9\\text{ MHz}$"
+    }
+  ]
+};
+
+const M9_10_TFS = [
+  { sec: "m9-s2", q: "In Phase Modulation (PM), doubling the modulating frequency fm while keeping Em constant leaves the modulation index mp unchanged and doubles the equivalent frequency deviation δf.", ans: true, why: "True — mp = kEm is independent of fm, while δf = mp·fm doubles." },
+  { sec: "m9-s2", q: "On an oscilloscope displaying an FM wave alongside its modulating sine wave, maximum frequency compression occurs at the zero-crossings.", ans: false, why: "False — in FM, max compression is at +Vmax and max expansion is at −Vmax; PM hits extremes at the zero-crossings." },
+  { sec: "m9-s4", q: "In Narrowband FM (mf << 1), only J0 and the first sideband pair J1 are significant, giving a bandwidth of roughly 2fm (similar to AM).", ans: true, why: "True — Narrowband FM BW ≈ 2fm, whereas Wideband FM (mf >> 1) approaches BW ≈ 2δf = Carrier Swing." },
+  { sec: "m9-s4", q: "Carson's Rule BW = 2(δf + fm) captures approximately 98% of the total transmitted FM power.", ans: true, why: "True — Carson's rule is the standard 98%-power approximation." },
+  { sec: "m9-s5", q: "In commercial FM broadcasting, local stations in the same city are typically spaced 800 kHz (4 channels) apart to avoid capture-effect overlap and adjacent-channel interference.", ans: true, why: "True — 4 × 200 kHz = 800 kHz local spacing." },
+  { sec: "m9-s5", q: "An FM pre-emphasis network is a 75-µs low-pass filter at the transmitter that cuts high audio frequencies.", ans: false, why: "False — pre-emphasis is a 75-µs HIGH-PASS filter (+6 dB/oct above 2.12 kHz) at the transmitter; de-emphasis is the matching LPF at the receiver." },
+  { sec: "m10-s1", q: "In a CE-VDB amplifier, coupling and emitter bypass capacitors act as open circuits at DC and short circuits at midband AC frequencies.", ans: true, why: "True — XC = 1/(2πfC) is infinite at DC and near zero at midband AC." },
+  { sec: "m10-s2", q: "An ideal bandpass filter has a Shape Factor (SF) equal to 1.0.", ans: true, why: "True — SF = BW(−60 dB)/BW(−3 dB) = 1.0 for a vertical-skirt ideal filter." },
+  { sec: "m10-s2", q: "Narrowing the passband from a wide RF front end (150 kHz) to a narrow IF filter (10 kHz) degrades the receiver's Noise Figure.", ans: false, why: "False — narrowing bandwidth cuts thermal noise power, giving NFI = 10 log(150/10) = +11.76 dB of improvement." },
+  { sec: "m10-s4", q: "Double Spotting occurs when a superheterodyne receiver picks up the same strong station at two different dial positions (its real frequency and its image).", ans: true, why: "True — weak front-end preselection lets the image mix to f_IF at a second dial setting." }
+];
+
+TRUE_FALSE_BANK.push(...M9_10_TFS);
+
 MODULES.forEach(m => {
   m.sections.forEach(s => {
+    if (M9_10_EXPLAINS[s.id]) s.explains.push(...M9_10_EXPLAINS[s.id]);
+    if (M9_10_IDS[s.id]) s.identifications.push(...M9_10_IDS[s.id]);
+    if (M9_10_ENUMS[s.id]) s.enumerations.push(...M9_10_ENUMS[s.id]);
     if (EXTRA_CALCS[s.id]) s.calculations.push(...EXTRA_CALCS[s.id]);
     if (MORE_MODULATION_CALCS[s.id]) s.calculations.push(...MORE_MODULATION_CALCS[s.id]);
+    if (M9_10_CALCS[s.id]) s.calculations.push(...M9_10_CALCS[s.id]);
     if (EXTRA_IDS[s.id]) s.identifications.push(...EXTRA_IDS[s.id]);
     s.trueFalse = TRUE_FALSE_BANK.filter(tf => tf.sec === s.id);
   });
